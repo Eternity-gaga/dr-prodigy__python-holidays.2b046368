@@ -150,7 +150,6 @@ class Canada(HolidayBase, ChristianHolidays, InternationalHolidays):
             self._add_family_day()
 
         if self._year >= 1953:
-            dt = _get_nth_weekday_from(-1, MON, date(self._year, MAY, 24))
             # Victoria Day.
             self._add_holiday(tr("Victoria Day"), dt)
 
