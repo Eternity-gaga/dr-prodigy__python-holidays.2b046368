@@ -38,9 +38,6 @@ class Malawi(HolidayBase, ChristianHolidays, InternationalHolidays):
             )
 
     def _populate(self, year):
-        # Observed since 2000
-        if year <= 1999:
-            return None
 
         super()._populate(year)
 
