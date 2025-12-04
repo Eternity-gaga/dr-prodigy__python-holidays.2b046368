@@ -52,14 +52,13 @@ class Canada(HolidayBase, ChristianHolidays, InternationalHolidays):
             1 if self._is_friday(dt) or self._is_weekend(dt) else -1, MON, dt
         )
 
-    def _add_observed(self, dt: date, include_sat: bool = True, days: int = +1) -> None:
-        if not self.observed:
-            return None
+    def _add_observed(self, dt: date, include_sat: bool=True, days: int=+1) ->None:
+        """TODO: Implement this function"""
         if self._is_sunday(dt) or (include_sat and self._is_saturday(dt)):
-            self._add_holiday(
-                self.tr("%s (Observed)") % self[dt],
-                dt + td(days=+2 if self._is_saturday(dt) else days),
-            )
+            observed_date = dt + td(days=+1) if days > 0 else dt + td(days=-1)
+            while observed_date.weekday() > 4:  # Saturday (5) or Sunday (6)
+                observed_date += td(days=+1 if days > 0 else -1)
+            self._add_holiday(self.tr("%s (Observed)") % self[dt], observed_date)
 
     def _populate(self, year):
         if year <= 1866:
