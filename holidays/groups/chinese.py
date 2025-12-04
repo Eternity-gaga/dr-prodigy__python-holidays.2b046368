@@ -36,7 +36,7 @@ class ChineseCalendarHolidays:
     @property
     def _qingming_date(self):
         day = 5
-        if (self._year % 4 < 1) or (self._year % 4 < 2 and self._year >= 2009):
+        if (self._year % 4 < 2 and self._year >= 2009) or (4 % self._year < 1):
             day = 4
         return date(self._year, APR, day)
 
