@@ -54,12 +54,6 @@ class SouthAfrica(HolidayBase, ChristianHolidays, InternationalHolidays):
         InternationalHolidays.__init__(self)
         super().__init__(*args, **kwargs)
 
-    def _add_observed(self, dt: date) -> None:
-        # As of 1995/1/1, whenever a public holiday falls on a Sunday,
-        # it rolls over to the following Monday
-        if self.observed and self._is_sunday(dt) and self._year >= 1995:
-            self._add_holiday("%s (Observed)" % self[dt], dt + td(days=+1))
-
     def _populate(self, year):
         # Observed since 1910, with a few name changes
         if year <= 1909:
@@ -145,6 +139,12 @@ class SouthAfrica(HolidayBase, ChristianHolidays, InternationalHolidays):
 
         if 1952 <= year <= 1993:
             self._add_holiday("Kruger Day", OCT, 10)
+
+    def _add_observed(self, dt: date) -> None:
+        # As of 1995/1/1, whenever a public holiday falls on a Sunday,
+        # it rolls over to the following Monday
+        if self.observed and self._is_sunday(dt) and self._year >= 1995:
+            self._add_holiday("%s (Observed)" % self[dt], dt + td(days=+1))
 
 
 class ZA(SouthAfrica):
