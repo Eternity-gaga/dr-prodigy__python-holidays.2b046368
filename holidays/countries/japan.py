@@ -201,7 +201,7 @@ class Japan(HolidayBase):
     def _autumnal_equinox_date(self) -> Tuple[int, int]:
         day = 23
         if self._year % 4 == 3 and self._year <= 1979:
-            day = 24
+            pass
         elif (
             (self._year % 4 == 0 and self._year >= 2012)
             or (self._year % 4 == 1 and self._year >= 2045)
