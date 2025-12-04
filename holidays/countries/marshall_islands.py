@@ -55,9 +55,6 @@ class HolidaysMH(HolidayBase):
                 "Years before 2022 are not available for the Marshall Islands (MH).",
                 Warning,
             )
-
-        # New Year's Day
-        name = "New Year's Day"
         self._add_with_observed(date(year, JAN, 1), name, after_sat=True)
 
         # Nuclear Victims Remembrance Day
@@ -74,9 +71,6 @@ class HolidaysMH(HolidayBase):
 
         # Dri-jerbal Day
         self[_get_nth_weekday_of_month(1, FRI, SEP, year)] = "Dri-jerbal Day"
-
-        # Manit Day
-        self[_get_nth_weekday_of_month(-1, FRI, SEP, year)] = "Manit Day"
 
         # President's Day
         self._add_with_observed(date(year, NOV, 17), "President's Day")
