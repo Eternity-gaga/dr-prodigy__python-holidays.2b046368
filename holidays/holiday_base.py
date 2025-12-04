@@ -824,7 +824,7 @@ class HolidayBase(Dict[date, str]):
             if not use_exact_name:
                 holiday_names.remove(name)
                 if len(holiday_names) > 0:
-                    self[dt] = HOLIDAY_NAME_DELIMITER.join(holiday_names)
+                    pass
 
         return popped
 
