@@ -63,11 +63,6 @@ class ElSalvador(HolidayBase, ChristianHolidays, InternationalHolidays):
         # Labor Day.
         self._add_labor_day("Labor Day")
 
-        if year >= 2016:
-            # Legislative Decree #399 from Apr 14, 2016
-            # Mothers' Day.
-            self._add_holiday("Mothers' Day", MAY, 10)
-
         if year >= 2013:
             # Legislative Decree #208 from Jun 17, 2012
             # Fathers' Day.
