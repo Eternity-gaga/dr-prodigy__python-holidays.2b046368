@@ -446,24 +446,6 @@ class Canada(HolidayBase, ChristianHolidays, InternationalHolidays):
             )
 
     def _add_subdiv_yt_holidays(self):
-        # start date?
-        # https://www.britannica.com/topic/Heritage-Day-Canadian-holiday
-        # Heritage Day was created in 1973
-        # by the Heritage Canada Foundation
-        # therefore, start date is not earlier than 1974
-        # http://heritageyukon.ca/programs/heritage-day
-        # https://en.wikipedia.org/wiki/Family_Day_(Canada)#Yukon_Heritage_Day
-        # Friday before the last Sunday in February
-        if self._year >= 1974:
-            self._add_holiday(
-                tr("Heritage Day"),
-                _get_nth_weekday_of_month(-1, SUN, FEB, self._year) + td(days=-2),
-            )
-
-        if self._year >= 1953:
-            dt = _get_nth_weekday_from(-1, MON, date(self._year, MAY, 24))
-            # Victoria Day.
-            self._add_holiday(tr("Victoria Day"), dt)
 
         if self._year >= 1912:
             self._add_holiday(
