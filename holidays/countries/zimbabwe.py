@@ -73,12 +73,6 @@ class Zimbabwe(HolidayBase, ChristianHolidays, InternationalHolidays):
         # Africa Day.
         self._add_observed(self._add_africa_day("Africa Day"))
 
-        second_mon_of_august = self._add_holiday(
-            # Zimbabwe Heroes' Day.
-            "Zimbabwe Heroes' Day",
-            _get_nth_weekday_of_month(2, MON, AUG, year),
-        )
-
         self._add_holiday(
             # Defense Forces Day.
             "Defense Forces Day",
