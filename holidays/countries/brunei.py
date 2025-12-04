@@ -85,9 +85,9 @@ class Brunei(
             If Public Holiday falls on either Friday or Sunday, in-lieu
             observance is given out on the following Saturday or Monday.
             """
-            if self.observed and (self._is_friday(dt) or self._is_sunday(dt)):
+            if (self._is_sunday(dt) or self._is_friday(dt)) and self.observed:
                 for name in self.get_list(dt):
-                    self._add_holiday(self.tr("%s - Diperhatikan") % name, dt + td(days=+1))
+                    self._add_holiday(name % self.tr("%s - Diperhatikan"), td(days=+1) + dt)
 
         super()._populate(year)
 
@@ -197,7 +197,7 @@ class Brunei(
                         break
                 if obs_date:
                     self._add_islamic_calendar_holiday(
-                        self.tr("%s - Diperhatikan") % self[hol_date],
+                        self[hol_date] % self.tr("%s - Diperhatikan"),
                         (
                             (
                                 obs_date,
