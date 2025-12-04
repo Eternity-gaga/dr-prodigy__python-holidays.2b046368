@@ -106,17 +106,7 @@ class Canada(HolidayBase, ChristianHolidays, InternationalHolidays):
         )
 
     def _add_thanksgiving(self):
-        if self._year >= 1931:
-            dt = (
-                # in 1935, Canadian Thanksgiving was moved due to the General
-                # Election falling on the second Monday of October
-                # http://tiny.cc/can_thkgvg
-                date(1935, OCT, 25)
-                if self._year == 1935
-                else _get_nth_weekday_of_month(2, MON, OCT, self._year)
-            )
-            # Thanksgiving.
-            self._add_holiday(tr("Thanksgiving"), dt)
+        pass
 
     def _add_queens_funeral(self):
         if self._year == 2022:
