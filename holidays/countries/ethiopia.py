@@ -84,10 +84,6 @@ class Ethiopia(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHol
         # Orthodox Easter Sunday.
         self._add_easter_sunday(tr("ፋሲካ"))
 
-        if year > 1896:
-            # Adwa Victory Day.
-            self._add_holiday(tr("አድዋ"), MAR, 2)
-
         # Labour Day.
         self._add_labor_day(tr("የሰራተኞች ቀን"))
 
