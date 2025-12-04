@@ -376,14 +376,12 @@ class HolidayBase(Dict[date, str]):
         if isinstance(key, slice):
             if not key.start or not key.stop:
                 raise ValueError("Both start and stop must be given.")
-
-            start = self.__keytransform__(key.start)
             stop = self.__keytransform__(key.stop)
 
             if key.step is None:
                 step = 1
             elif isinstance(key.step, timedelta):
-                step = key.step.days
+                pass
             elif isinstance(key.step, int):
                 step = key.step
             else:
