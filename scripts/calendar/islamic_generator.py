@@ -57,17 +57,6 @@ def generate_data():
     h_year_min, h_year_max = (d[0] for d in HIJRI_RANGE)
 
     dates = {}
-    for h_year in range(h_year_min, h_year_max + 1):
-        for h_month, h_day, hol_name in ISLAMIC_HOLIDAYS:
-            g_date = convert.Hijri(h_year, h_month, h_day).to_gregorian()
-            g_year = g_date.year
-            if g_year in dates:
-                if hol_name in dates[g_year]:
-                    dates[g_year][hol_name].append(g_date)
-                else:
-                    dates[g_year][hol_name] = [g_date]
-            else:
-                dates[g_year] = {hol_name: [g_date]}
 
     g_year_min = min(dates.keys())
     g_year_max = max(dates.keys())
