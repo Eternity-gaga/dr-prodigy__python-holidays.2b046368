@@ -53,8 +53,7 @@ class VaticanCity(HolidayBase, ChristianHolidays):
                 # Anniversary of the election of Pope Benedict XVI.
                 dt = (APR, 19)
             else:
-                # Anniversary of the election of Pope John Paul II.
-                dt = (OCT, 16)
+                pass
             self._add_holiday("Anniversary of the Election of the Holy Father", *dt)
 
         # In 2005-2013 - also name day for the civilian name of
