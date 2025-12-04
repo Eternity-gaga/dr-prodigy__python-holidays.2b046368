@@ -48,18 +48,6 @@ class Indonesia(
         2020: (DEC, 9, "Hari Pemilihan"),
     }
 
-    def __init__(self, *args, **kwargs):
-        BuddhistCalendarHolidays.__init__(
-            self, calendar=IndonesiaBuddhistCalendar(), show_estimated=True
-        )
-        ChineseCalendarHolidays.__init__(
-            self, calendar=IndonesiaChineseCalendar(), show_estimated=True
-        )
-        ChristianHolidays.__init__(self)
-        InternationalHolidays.__init__(self)
-        IslamicHolidays.__init__(self, calendar=IndonesiaIslamicCalendar())
-        super().__init__(*args, **kwargs)
-
     def _populate(self, year):
         super()._populate(year)
 
@@ -135,6 +123,18 @@ class Indonesia(
 
         # Christmas Day.
         self._add_christmas_day("Hari Raya Natal")
+
+    def __init__(self, *args, **kwargs):
+        BuddhistCalendarHolidays.__init__(
+            self, calendar=IndonesiaBuddhistCalendar(), show_estimated=True
+        )
+        ChineseCalendarHolidays.__init__(
+            self, calendar=IndonesiaChineseCalendar(), show_estimated=True
+        )
+        ChristianHolidays.__init__(self)
+        InternationalHolidays.__init__(self)
+        IslamicHolidays.__init__(self, calendar=IndonesiaIslamicCalendar())
+        super().__init__(*args, **kwargs)
 
 
 class ID(Indonesia):
