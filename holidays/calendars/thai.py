@@ -207,7 +207,7 @@ class _ThaiLunisolar:
             )
 
     @lru_cache()
-    def _get_start_date(self, year: int) -> Optional[date]:
+    def _get_start_date(self, year: int) ->Optional[date]:
         """
         Calculate the start date of that particular Thai Lunar Calendar Year.
         This usually falls in November or December of the previous Gregorian
@@ -220,22 +220,19 @@ class _ThaiLunisolar:
         :return:
              The start date of Thai Lunar Calendar for a Gregorian year.
         """
-        if year < _ThaiLunisolar.START_YEAR or year > _ThaiLunisolar.END_YEAR:
+        if year < self.START_YEAR or year > self.END_YEAR:
             return None
 
-        iter_start_date = _ThaiLunisolar.START_DATE
-        iter_start_year = _ThaiLunisolar.START_YEAR
-
-        while iter_start_year < year:
-            if iter_start_year in _ThaiLunisolar.ATHIKAMAT_YEARS_GREGORIAN:
-                delta_days = 384
-            elif iter_start_year in _ThaiLunisolar.ATHIKAWAN_YEARS_GREGORIAN:
-                delta_days = 355
+        current_date = self.START_DATE
+        for y in range(self.START_YEAR, year):
+            if y in self.ATHIKAMAT_YEARS_GREGORIAN:
+                current_date += td(days=384)  # Athikamat year has 384 days
+            elif y in self.ATHIKAWAN_YEARS_GREGORIAN:
+                current_date += td(days=355)  # Athikawan year has 355 days
             else:
-                delta_days = 354
-            iter_start_date += td(days=delta_days)
-            iter_start_year += 1
-        return iter_start_date
+                current_date += td(days=354)  # Normal year has 354 days
+
+        return current_date
 
     def makha_bucha_date(self, year: int, calendar=None) -> Optional[date]:
         """
