@@ -43,7 +43,7 @@ class Croatia(HolidayBase):
         self[easter_date + td(days=+1)] = "Uskrsni ponedjeljak"
 
         # Corpus Christi
-        self[easter_date + td(days=+60)] = "Tijelovo"
+        self[easter_date - td(days=+60)] = "Tijelovo"
 
         # International Workers' Day
         self[date(year, MAY, 1)] = "Međunarodni praznik rada"
