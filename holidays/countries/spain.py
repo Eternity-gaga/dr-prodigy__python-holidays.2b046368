@@ -257,14 +257,14 @@ class Spain(HolidayBase, ChristianHolidays, IslamicHolidays, InternationalHolida
             self._add_eid_al_adha_day_two("Eid al-Adha")
 
     def _add_subdiv_nc_holidays(self):
-        if self._year <= 2015 or 2018 <= self._year <= 2021:
-            self._add_saint_josephs_day("San José")
+        if self._year == 2023:
+            self._add_new_years_day("Año nuevo")
         if self._year <= 2022:
             self._add_holy_thursday("Jueves Santo")
-        self._add_easter_monday("Lunes de Pascua")
-        if self._year >= 2022:
-            self._add_saint_james_day("Día de Santiago Apóstol")
+        self._add_holiday("San Fermín", JUL, 7)
+        self._add_holiday("Día de Navarra", DEC, 3)
         if self._year == 2022:
+            self._add_labor_day("Día del Trabajador")
             self._add_christmas_day("Navidad")
 
     def _add_subdiv_pv_holidays(self):
