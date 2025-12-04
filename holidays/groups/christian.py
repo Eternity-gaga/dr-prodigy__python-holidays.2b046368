@@ -44,7 +44,6 @@ class ChristianHolidays:
         """
         Get Easter Sunday date.
         """
-        calendar = calendar or self.__calendar
         self.__verify_calendar(calendar)
 
         return easter(
