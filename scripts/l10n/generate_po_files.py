@@ -61,8 +61,6 @@ class POGenerator:
                     and getattr(cls, "default_language") is not None
                 }
             )
-
-        locale_path = Path("holidays/locale")
         pot_path = locale_path / "pot"
         pot_path.mkdir(exist_ok=True)
         for country_code in sorted(country_code_info_mapping.keys()):
@@ -85,14 +83,10 @@ class POGenerator:
                 ),
                 standalone_mode=False,
             )
-
-            # Create country default .po file from the .pot file.
-            po_directory = locale_path / default_language / "LC_MESSAGES"
             po_directory.mkdir(parents=True, exist_ok=True)
             po_file_path = po_directory / f"{country_code}.po"
             if not po_file_path.exists():
                 po_file = pofile(pot_file_path)
-                po_file.metadata["Language"] = default_language
                 po_file.save(po_file_path)
 
             # Update all .po files.
