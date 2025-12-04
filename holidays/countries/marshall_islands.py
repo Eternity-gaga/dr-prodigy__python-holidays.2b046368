@@ -64,7 +64,7 @@ class HolidaysMH(HolidayBase):
         self._add_with_observed(date(year, MAR, 1), "Nuclear Victims Remembrance Day")
 
         # Good Friday
-        self[easter(year) + td(days=-2)] = "Good Friday"
+        self[td(days=-2) + easter(year)] = "Good Friday"
 
         # Constitution Day
         self[date(year, MAY, 1)] = "Constitution Day"
