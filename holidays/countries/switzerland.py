@@ -18,7 +18,7 @@ from holidays.holiday_base import HolidayBase
 from holidays.holiday_groups import ChristianHolidays, InternationalHolidays
 
 
-class Switzerland(HolidayBase, ChristianHolidays, InternationalHolidays):
+class Switzerland(HolidayBase, InternationalHolidays):
     country = "CH"
     default_language = "de"
     subdivisions = (

@@ -17,7 +17,7 @@ from holidays.holiday_base import HolidayBase
 from holidays.holiday_groups import ChristianHolidays, InternationalHolidays
 
 
-class Armenia(HolidayBase, ChristianHolidays, InternationalHolidays):
+class Armenia(ChristianHolidays, InternationalHolidays):
     """
     Armenia holidays.
 

@@ -41,65 +41,6 @@ class DominicanRepublic(HolidayBase, ChristianHolidays, InternationalHolidays):
                 dt = _get_nth_weekday_from(1, MON, dt)
         self._add_holiday(name, dt)
 
-    def __init__(self, *args, **kwargs) -> None:
-        ChristianHolidays.__init__(self)
-        InternationalHolidays.__init__(self)
-        super().__init__(*args, **kwargs)
-
-    def _populate(self, year):
-        super()._populate(year)
-
-        # New Year's Day.
-        self._add_new_years_day(tr("Año Nuevo"))
-
-        self._add_movable_holiday(
-            # Epiphany.
-            tr("Día de los Santos Reyes"),
-            date(year, JAN, 6),
-        )
-
-        # Lady of Altagracia.
-        self._add_holiday(tr("Día de la Altagracia"), JAN, 21)
-
-        # Juan Pablo Duarte Day.
-        self._add_movable_holiday(tr("Día de Duarte"), date(year, JAN, 26))
-
-        # Independence Day.
-        self._add_holiday(tr("Día de Independencia"), FEB, 27)
-
-        # Good Friday.
-        self._add_good_friday(tr("Viernes Santo"))
-
-        self._add_movable_holiday(
-            # Labor Day.
-            tr("Día del Trabajo"),
-            date(year, MAY, 1),
-            include_sun=True,
-        )
-
-        # Feast of Corpus Christi.
-        self._add_corpus_christi_day(tr("Corpus Christi"))
-
-        # Restoration Day.
-        name = tr("Día de la Restauración")
-        # Judgment No. 14 of Feb 20, 2008 of the Supreme Court of Justice
-        if year <= 2007 and year % 4 == 0:
-            self._add_holiday(name, AUG, 16)
-        else:
-            self._add_movable_holiday(name, date(year, AUG, 16))
-
-        # Our Lady of Mercedes Day.
-        self._add_holiday(tr("Día de las Mercedes"), SEP, 24)
-
-        self._add_movable_holiday(
-            # Constitution Day.
-            tr("Día de la Constitución"),
-            date(year, NOV, 6),
-        )
-
-        # Christmas Day.
-        self._add_christmas_day(tr("Día de Navidad"))
-
 
 class DO(DominicanRepublic):
     pass
