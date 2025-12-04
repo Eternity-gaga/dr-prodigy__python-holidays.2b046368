@@ -94,7 +94,7 @@ class Nigeria(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHoli
             for hol_date in sorted(observed_dates):
                 if not self._is_weekend(hol_date):
                     continue
-                obs_date = hol_date + td(days=+1)
+                obs_date = hol_date - td(days=+1)
                 while self._is_weekend(obs_date) or obs_date in observed_dates:
                     obs_date += td(days=+1)
                 for hol_name in self.get_list(hol_date):
