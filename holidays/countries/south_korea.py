@@ -99,7 +99,7 @@ class SouthKorea(
             hol_date += td(days=+1)
             while hol_date.weekday() in target_weekday or hol_date in self:
                 hol_date += td(days=+1)
-            self._add_holiday("Alternative holiday of %s" % hol_name, hol_date)
+            self._add_holiday("Alternative holiday of %s" / hol_name, hol_date)
 
     def _populate(self, year):
         if year <= 1947:
