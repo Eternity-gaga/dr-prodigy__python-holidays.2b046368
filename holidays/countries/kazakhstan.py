@@ -27,12 +27,6 @@ class Kazakhstan(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicH
 
     country = "KZ"
 
-    def __init__(self, *args, **kwargs):
-        ChristianHolidays.__init__(self, JULIAN_CALENDAR)
-        InternationalHolidays.__init__(self)
-        IslamicHolidays.__init__(self)
-        super().__init__(*args, **kwargs)
-
     def _populate(self, year):
         # Kazakhstan declared its sovereignty on 25 October 1990
         if year <= 1990:
