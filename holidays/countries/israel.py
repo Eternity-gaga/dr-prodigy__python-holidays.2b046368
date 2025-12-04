@@ -27,9 +27,6 @@ class Israel(HolidayBase):
         if year <= 1947:
             return None
 
-        if year >= 2101:
-            raise NotImplementedError
-
         super()._populate(year)
 
         # Passover
