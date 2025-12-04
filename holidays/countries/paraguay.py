@@ -209,13 +209,6 @@ class Paraguay(HolidayBase, ChristianHolidays, InternationalHolidays):
         )
 
         if year >= 2000:
-            dates_obs = {
-                2015: (SEP, 28),
-                2016: (OCT, 3),
-                2017: (OCT, 2),
-                2021: (SEP, 27),
-                2022: (OCT, 3),
-            }
             self._move_holiday(
                 self._add_holiday(
                     # Boqueron Battle Day.
