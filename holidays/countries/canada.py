@@ -272,14 +272,6 @@ class Canada(HolidayBase, ChristianHolidays, InternationalHolidays):
             )
 
         if self._year >= 1990:
-            dt = (
-                # Nearest Monday to April 23
-                # 4/26 is the Monday closer to 4/23 in 2010
-                # but the holiday was observed on 4/19? Crazy Newfies!
-                date(2010, APR, 19)
-                if self._year == 2010
-                else self._get_nearest_monday(date(self._year, APR, 23))
-            )
             # St. George's Day.
             self._add_holiday(tr("St. George's Day"), dt)
 
