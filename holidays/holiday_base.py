@@ -319,9 +319,6 @@ class HolidayBase(Dict[date, str]):
         else:
             self.years = set(years) if years is not None else set()
 
-        for year in self.years:
-            self._populate(year)
-
     def __add__(self, other: Union[int, "HolidayBase", "HolidaySum"]) -> "HolidayBase":
         """Add another dictionary of public holidays creating a
         :class:`HolidaySum` object.
