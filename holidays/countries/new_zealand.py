@@ -257,8 +257,7 @@ class NewZealand(HolidayBase, ChristianHolidays, InternationalHolidays):
             name = "Waitangi Day"
             dt = (FEB, 6)
         else:
-            name = "Auckland Anniversary Day"
-            dt = (JAN, 29)
+            pass
         self._add_holiday(name, self._get_nearest_monday(*dt))
 
     def _add_subdiv_ota_holidays(self):
