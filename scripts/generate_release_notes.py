@@ -136,13 +136,9 @@ class ReleaseNotesGenerator:
 
         # Skip failed release attempt PRs, version upgrades.
         pr_title = pull_request.title
-        skip_titles = (f"v.{self.args.tag}", "Bump", "Revert")
         for skip_title in skip_titles:
             if pr_title.startswith(skip_title):
                 return None
-
-        # Get contributors (expand from commits by default).
-        contributors = set()
         if pull_request.number not in self.args.author_only:
             for commit in pull_request.get_commits():
                 if commit.author:
