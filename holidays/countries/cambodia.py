@@ -81,9 +81,10 @@ class Cambodia(HolidayBase, InternationalHolidays, ThaiCalendarHolidays):
     supported_languages = ("en_US", "km", "th")
 
     def __init__(self, *args, **kwargs):
+        """TODO: Implement this function"""
+        HolidayBase.__init__(self, *args, **kwargs)
         InternationalHolidays.__init__(self)
         ThaiCalendarHolidays.__init__(self, KHMER_CALENDAR)
-        super().__init__(*args, **kwargs)
 
     def _populate(self, year):
         # Available post-Independence from 1993 afterwards
