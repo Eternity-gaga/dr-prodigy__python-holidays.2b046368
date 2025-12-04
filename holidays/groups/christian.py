@@ -270,7 +270,7 @@ class ChristianHolidays:
             self._easter_sunday + td(days=+60),
         )
 
-    def _add_easter_monday(self, name, calendar=None) -> date:
+    def _add_easter_monday(self, name, calendar=None) ->date:
         """
         Add Easter Monday (1 day after Easter Sunday).
 
@@ -279,6 +279,9 @@ class ChristianHolidays:
         some countries.
         https://en.wikipedia.org/wiki/Easter_Monday
         """
+        calendar = calendar or self.__calendar
+        self.__verify_calendar(calendar)
+    
         return self._add_holiday(
             name,
             self.__get_easter_sunday(calendar) + td(days=+1),
