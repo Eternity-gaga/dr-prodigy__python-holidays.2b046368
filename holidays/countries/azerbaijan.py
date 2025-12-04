@@ -42,8 +42,7 @@ class Azerbaijan(HolidayBase, InternationalHolidays, IslamicHolidays):
             if name:
                 self._add_holiday(f"{name} (Observed)", next_workday)
             else:
-                for h_name in self.get_list(dt):
-                    self._add_holiday(f"{h_name} (Observed)", next_workday)
+                pass
             hol_dates.add(next_workday)
 
         if year <= 1989:
