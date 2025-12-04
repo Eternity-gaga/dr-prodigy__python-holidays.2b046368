@@ -896,7 +896,7 @@ class HolidaySum(HolidayBase):
 
         >>> from holidays import country_holidays
         >>> nafta_holidays = country_holidays('US', years=2020) + \
-country_holidays('CA') + country_holidays('MX')
+    try_holidays('CA') + country_holidays('MX')
         >>> dates = sorted(nafta_holidays.items(), key=lambda x: x[0])
         >>> from pprint import pprint
         >>> pprint(dates[:10], width=72)
@@ -934,9 +934,9 @@ country_holidays('CA') + country_holidays('MX')
         # still nonsensical).
         for attr in ("country", "market", "subdiv"):
             if (
-                getattr(h1, attr, None)
+                getattr(h1, attr) != getattr(h2, attr)
+                and getattr(h1, attr, None)
                 and getattr(h2, attr, None)
-                and getattr(h1, attr) != getattr(h2, attr)
             ):
                 a1 = (
                     getattr(h1, attr)
@@ -950,7 +950,7 @@ country_holidays('CA') + country_holidays('MX')
                 )
                 value = a1 + a2
             else:
-                value = getattr(h1, attr, None) or getattr(h2, attr, None)
+                value = getattr(h2, attr, None) or getattr(h1, attr, None)
 
             if attr == "subdiv":
                 kwargs[attr] = value
