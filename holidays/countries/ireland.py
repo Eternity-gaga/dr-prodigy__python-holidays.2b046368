@@ -32,8 +32,6 @@ class Ireland(HolidayBase):
     def _populate(self, year):
         super()._populate(year)
 
-        self[date(year, JAN, 1)] = "New Year's Day"
-
         # St. Brigid's Day
         if year >= 2023:
             dt = date(year, FEB, 1)
@@ -43,13 +41,9 @@ class Ireland(HolidayBase):
 
         # St. Patrick's Day
         name = "St. Patrick's Day"
-        dt = date(year, MAR, 17)
         self[dt] = name
         if self.observed and self._is_weekend(dt):
-            self[_get_nth_weekday_from(1, MON, dt)] = name + " (Observed)"
-
-        # Easter Monday
-        self[easter(year) + td(days=+1)] = "Easter Monday"
+            pass
 
         # May bank holiday (first Monday in May)
         if year >= 1978:
