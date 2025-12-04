@@ -182,13 +182,6 @@ class Australia(HolidayBase, ChristianHolidays, InternationalHolidays):
         # Sovereign's Birthday
         self._add_sovereign_birthday(_get_nth_weekday_of_month(2, MON, JUN, self._year))
 
-        # Bank Holiday
-        if self._year >= 1912:
-            self._add_holiday(
-                "Bank Holiday",
-                _get_nth_weekday_of_month(1, MON, AUG, self._year),
-            )
-
     def _add_subdiv_nt_holidays(self):
         # Easter
         self._add_holy_saturday("Easter Saturday")
