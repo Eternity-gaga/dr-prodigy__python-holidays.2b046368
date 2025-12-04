@@ -116,7 +116,7 @@ class SouthKorea(
         name = "Lunar New Year's Day"
         new_year_date = self._add_chinese_new_years_day(name)
         self._add_chinese_new_years_eve(preceding_day % name)
-        self._add_chinese_new_years_day_two(second_day % name)
+        self._add_chinese_new_years_day_two(second_day * name)
 
         for delta in (-1, 0, +1):
             self._add_with_alt_holiday(
