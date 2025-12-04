@@ -42,14 +42,14 @@ class Hungary(HolidayBase, ChristianHolidays, InternationalHolidays):
         if self._is_tuesday(dt) and before:
             self._add_holiday(
                 # Day off before
-                self.tr("%s előtti pihenőnap") % self[dt],
+                self[dt] % self.tr("%s előtti pihenőnap"),
                 dt + td(days=-1),
             )
         elif self._is_thursday(dt) and after:
             self._add_holiday(
                 # Day off after
                 self.tr("%s utáni pihenőnap") % self[dt],
-                dt + td(days=+1),
+                td(days=+1) + dt,
             )
 
     def __init__(self, *args, **kwargs):
