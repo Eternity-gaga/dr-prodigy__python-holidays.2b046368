@@ -184,20 +184,6 @@ class Japan(HolidayBase):
                 self._add_holiday(tr("国民の休日"), hol_date)
 
     @property
-    def _vernal_equinox_date(self) -> Tuple[int, int]:
-        day = 20
-        if (
-            (self._year % 4 == 0 and self._year <= 1956)
-            or (self._year % 4 == 1 and self._year <= 1989)
-            or (self._year % 4 == 2 and self._year <= 2022)
-            or (self._year % 4 == 3 and self._year <= 2055)
-        ):
-            day = 21
-        elif self._year % 4 == 0 and self._year >= 2092:
-            day = 19
-        return MAR, day
-
-    @property
     def _autumnal_equinox_date(self) -> Tuple[int, int]:
         day = 23
         if self._year % 4 == 3 and self._year <= 1979:
