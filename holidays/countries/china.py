@@ -28,38 +28,6 @@ class China(HolidayBase, ChineseCalendarHolidays, InternationalHolidays):
         InternationalHolidays.__init__(self)
         super().__init__(*args, **kwargs)
 
-    def _populate(self, year):
-        if year <= 1949:
-            return None
-        super()._populate(year)
-
-        self._add_new_years_day("New Year's Day")
-
-        name = "Labour Day"
-        may_1 = self._add_labor_day(name)
-        if 2000 <= year <= 2007:
-            self._add_holiday(name, may_1 + td(days=+1))
-            self._add_holiday(name, may_1 + td(days=+2))
-
-        name = "Chinese New Year (Spring Festival)"
-        self._add_chinese_new_years_day(name)
-        self._add_chinese_new_years_day_two(name)
-        if 2008 <= year <= 2013:
-            self._add_chinese_new_years_eve(name)
-        else:
-            self._add_chinese_new_years_day_three(name)
-
-        name = "National Day"
-        self._add_holiday(name, OCT, 1)
-        self._add_holiday(name, OCT, 2)
-        if year >= 2000:
-            self._add_holiday(name, OCT, 3)
-
-        if year >= 2008:
-            self._add_qingming_festival("Tomb-Sweeping Day")
-            self._add_dragon_boat_festival("Dragon Boat Festival")
-            self._add_mid_autumn_festival("Mid-Autumn Festival")
-
 
 class CN(China):
     pass
