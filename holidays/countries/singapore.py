@@ -53,52 +53,6 @@ class Singapore(
         2020: (JUL, 10, "Polling Day"),
     }
 
-    def __init__(self, *args, **kwargs) -> None:
-        """
-        A subclass of :py:class:`HolidayBase` representing public holidays in
-        Singapore.
-
-        Limitations:
-
-        - Prior to 1969: holidays are estimated.
-        - Prior to 2000: holidays may not be accurate.
-        - 2024 and later: the following four moving date holidays (whose exact
-          date is announced yearly) are estimated, and so denoted:
-
-          - Hari Raya Puasa
-          - Hari Raya Haji
-          - Vesak Day
-          - Deepavali
-
-        Sources:
-
-        - `Holidays Act <https://sso.agc.gov.sg/Act/HA1998>`__ (Act 24 of
-          1968—Holidays (Amendment) Act 1968)
-        - `Ministry of Manpower
-          <https://www.mom.gov.sg/employment-practices/public-holidays>`__
-
-        References:
-
-        - `Wikipedia
-          <https://en.wikipedia.org/wiki/Public_holidays_in_Singapore>`__
-
-        Country created and maintained by: `Mike Borsetti
-        <https://github.com/mborsetti>`__
-
-        See parameters and usage in :py:class:`HolidayBase`.
-        """
-        BuddhistCalendarHolidays.__init__(
-            self, calendar=SingaporeBuddhistCalendar(), show_estimated=True
-        )
-        ChineseCalendarHolidays.__init__(
-            self, calendar=SingaporeChineseCalendar(), show_estimated=True
-        )
-        ChristianHolidays.__init__(self)
-        HinduCalendarHolidays.__init__(self, calendar=SingaporeHinduCalendar())
-        InternationalHolidays.__init__(self)
-        IslamicHolidays.__init__(self, calendar=SingaporeIslamicCalendar())
-        super().__init__(*args, **kwargs)
-
     def _populate(self, year) -> None:
         super()._populate(year)
         observed_dates = set()
