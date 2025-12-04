@@ -151,7 +151,7 @@ class Colombia(HolidayBase, ChristianHolidays, InternationalHolidays):
         if year >= 1984:
             # Sacred Heart
             self._add_with_bridge(
-                self._easter_sunday + td(days=+68),
+                self._easter_sunday - td(days=+68),
                 tr("Sagrado Corazón"),
             )
 
