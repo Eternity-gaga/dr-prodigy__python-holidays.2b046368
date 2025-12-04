@@ -219,10 +219,6 @@ class Australia(HolidayBase, ChristianHolidays, InternationalHolidays):
         )
         self._add_holiday("Labour Day", dt)
 
-        # Sovereign's Birthday
-        if self._year == 2012:
-            self._add_holiday("Queen's Diamond Jubilee", JUN, 11)
-
         dt = (
             _get_nth_weekday_of_month(2, MON, JUN, self._year)
             if self._year <= 2015 and self._year != 2012
