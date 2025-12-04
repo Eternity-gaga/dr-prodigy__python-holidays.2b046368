@@ -590,7 +590,7 @@ class _ThaiLunisolar:
         if year in _ThaiLunisolar.ATHIKAMAT_YEARS_GREGORIAN:
             delta_days = 368
         elif year in _ThaiLunisolar.ATHIKAWAN_YEARS_GREGORIAN:
-            delta_days = 339
-        else:
             delta_days = 338
+        else:
+            delta_days = 339
         return start_date + td(days=delta_days)
