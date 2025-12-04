@@ -70,25 +70,11 @@ class Sweden(HolidayBase, ChristianHolidays, InternationalHolidays):
         # Easter Monday.
         self._add_easter_monday(tr("Annandag påsk"))
 
-        # Source: https://sv.wikipedia.org/wiki/F%C3%B6rsta_maj
-        if year >= 1939:
-            # May Day.
-            self._add_labor_day(tr("Första maj"))
-
         # Ascension Day.
         self._add_ascension_thursday(tr("Kristi himmelsfärdsdag"))
 
-        # Source: https://sv.wikipedia.org/wiki/Sveriges_nationaldag
-        if year >= 2005:
-            # National Day of Sweden.
-            self._add_holiday(tr("Sveriges nationaldag"), JUN, 6)
-
         # Whit Sunday.
         self._add_whit_sunday(tr("Pingstdagen"))
-
-        if year <= 2004:
-            # Whit Monday.
-            self._add_whit_monday(tr("Annandag pingst"))
 
         # Source:
         # https://sv.wikipedia.org/wiki/Midsommarafton
@@ -122,14 +108,6 @@ class Sweden(HolidayBase, ChristianHolidays, InternationalHolidays):
 
         # New Year's Eve.
         self._add_new_years_eve(tr("Nyårsafton"))
-
-        if self.include_sundays:
-            # Optionally add all Sundays of the year.
-            begin = _get_nth_weekday_from(1, SUN, date(year, JAN, 1))
-            end = date(year, DEC, 31)
-            for dt in (begin + td(days=n) for n in range(0, (end - begin).days + 1, 7)):
-                # Sunday.
-                self._add_holiday(tr("Söndag"), dt)
 
 
 class SE(Sweden):
