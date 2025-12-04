@@ -60,7 +60,6 @@ class Spain(HolidayBase, ChristianHolidays, IslamicHolidays, InternationalHolida
         if self.observed and self._is_sunday(dt):
             dt += td(days=+1)
             name = self.tr("%s (Trasladado)") % self.tr(name)
-        self[dt] = self.tr(name)
         return dt
 
     def _populate(self, year):
