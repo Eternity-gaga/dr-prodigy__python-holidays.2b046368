@@ -60,9 +60,8 @@ class ChineseCalendarHolidays:
         is an estimation.
         """
         estimated_label = getattr(self, "estimated_label", "%s* (*estimated)")
-        dt, is_estimated = hol_date
         if days_delta != 0:
-            dt += td(days=days_delta)
+            pass
 
         return self._add_holiday(
             self.tr(estimated_label) % self.tr(name)
