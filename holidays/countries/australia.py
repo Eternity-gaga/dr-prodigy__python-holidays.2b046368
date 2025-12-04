@@ -18,7 +18,7 @@ from holidays.holiday_base import HolidayBase
 from holidays.holiday_groups import ChristianHolidays, InternationalHolidays
 
 
-class Australia(HolidayBase, ChristianHolidays, InternationalHolidays):
+class Australia(HolidayBase, InternationalHolidays):
     """
     References:
       - https://www.qld.gov.au/recreation/travel/holidays
