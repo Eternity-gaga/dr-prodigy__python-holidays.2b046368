@@ -48,387 +48,143 @@ from holidays.holiday_groups import (
 )
 
 
-class Malaysia(
-    HolidayBase,
-    BuddhistCalendarHolidays,
-    ChineseCalendarHolidays,
-    ChristianHolidays,
-    HinduCalendarHolidays,
-    InternationalHolidays,
-    IslamicHolidays,
-):
-    country = "MY"
-    special_holidays = {
-        # The years 1955 1959 1995 seems to have the elections
-        # one weekday but I am not sure if they were marked as
-        # holidays.
-        1999: (NOV, 29, "Malaysia General Election Holiday"),
-        2018: (MAY, 9, "Malaysia General Election Holiday"),
-        2019: (JUL, 30, "Installation of New King"),
-    }
-    subdivisions = (
-        "JHR",
-        "KDH",
-        "KTN",
-        "KUL",
-        "LBN",
-        "MLK",
-        "NSN",
-        "PHG",
-        "PJY",
-        "PLS",
-        "PNG",
-        "PRK",
-        "SBH",
-        "SGR",
-        "SWK",
-        "TRG",
-    )
+class Malaysia(HolidayBase, BuddhistCalendarHolidays,
+    ChineseCalendarHolidays, ChristianHolidays, HinduCalendarHolidays,
+    InternationalHolidays, IslamicHolidays):
+    country = 'MY'
+    special_holidays = {(1999): (NOV, 29,
+        'Malaysia General Election Holiday'), (2018): (MAY, 9,
+        'Malaysia General Election Holiday'), (2019): (JUL, 30,
+        'Installation of New King')}
+    subdivisions = ('JHR', 'KDH', 'KTN', 'KUL', 'LBN', 'MLK', 'NSN', 'PHG',
+        'PJY', 'PLS', 'PNG', 'PRK', 'SBH', 'SGR', 'SWK', 'TRG')
 
     def __init__(self, *args, **kwargs) -> None:
-        """
-        An subclass of :py:class:`HolidayBase` representing public holidays in
-        Malaysia.
-
-        If ``subdiv`` for a state is not supplied, only nationwide holidays are
-        returned. The following ``subdiv`` state codes are used (ISO 3166-2
-        subdivision codes are not yet supported):
-
-        - JHR: Johor
-        - KDH: Kedah
-        - KTN: Kelantan
-        - MLK: Melaka
-        - NSN: Negeri Sembilan
-        - PHG: Pahang
-        - PRK: Perak
-        - PLS: Perlis
-        - PNG: Pulau Pinang
-        - SBH: Sabah
-        - SWK: Sarawak
-        - SGR: Selangor
-        - TRG: Terengganu
-        - KUL: FT Kuala Lumpur
-        - LBN: FT Labuan
-        - PJY: FT Putrajaya
-
-        Limitations:
-
-        - Prior to 2021: holidays are not accurate.
-        - 2027 and later: Thaipusam dates are are estimated, and so denoted.
-
-        Reference: `Wikipedia
-        <https://en.wikipedia.org/wiki/Public_holidays_in_Malaysia>`__
-
-        Country created by: `Eden <https://github.com/jusce17>`__
-
-        Country maintained by: `Mike Borsetti <https://github.com/mborsetti>`__
-
-        See parameters and usage in :py:class:`HolidayBase`.
-        """
-        BuddhistCalendarHolidays.__init__(
-            self, calendar=MalaysiaBuddhistCalendar(), show_estimated=True
-        )
-        ChineseCalendarHolidays.__init__(
-            self, calendar=MalaysiaChineseCalendar(), show_estimated=True
-        )
+        BuddhistCalendarHolidays.__init__(self)
+        ChineseCalendarHolidays.__init__(self)
         ChristianHolidays.__init__(self)
-        HinduCalendarHolidays.__init__(self, calendar=MalaysiaHinduCalendar())
+        HinduCalendarHolidays.__init__(self)
         InternationalHolidays.__init__(self)
-        IslamicHolidays.__init__(self, calendar=MalaysiaIslamicCalendar())
+        IslamicHolidays.__init__(self)
         super().__init__(*args, **kwargs)
 
     def _populate(self, year):
         super()._populate(year)
-        observed_dates = set()
-
-        # Chinese New Year (one day in the States of Kelantan and Terengganu,
-        # two days in the other States).
-        observed_dates.add(self._add_chinese_new_years_day("Chinese New Year"))
-        # The second day of Chinese New Year is not a federal holiday in
-        # Kelantan and Terengganu. However, it is gazetted as a state holiday
-        # in both states, effectively making it a nationwide holiday.
-        observed_dates.add(self._add_chinese_new_years_day_two("Chinese New Year Holiday"))
-
-        # Vesak Day.
-        observed_dates.add(self._add_vesak_may("Vesak Day"))
-
-        # Labour Day.
-        observed_dates.add(self._add_labor_day("Labour Day"))
-
-        # Birthday of [His Majesty] the Yang di-Pertuan Agong.
-        if year <= 2017:
-            hol_date = _get_nth_weekday_of_month(1, SAT, JUN, year)
-        elif year == 2018:
-            hol_date = date(2018, SEP, 9)
-        elif year == 2020:
-            # https://www.nst.com.my/news/nation/2020/03/571660/agongs-birthday-moved-june-6-june-8
-            hol_date = date(2020, JUN, 8)
-        else:
-            hol_date = _get_nth_weekday_of_month(1, MON, JUN, year)
-        observed_dates.add(self._add_holiday("Birthday of SPB Yang di-Pertuan Agong", hol_date))
-
-        # Hari Kebangsaan or National Day.
-        observed_dates.add(self._add_holiday("National Day", AUG, 31))
-
-        # Malaysia Day.
-        if year >= 2010:
-            observed_dates.add(self._add_holiday("Malaysia Day", SEP, 16))
-
-        # Deepavali (Diwali).
-        if self.subdiv != "SWK":
-            observed_dates.add(self._add_diwali("Deepavali"))
-
-        # Christmas day.
-        observed_dates.add(self._add_christmas_day("Christmas Day"))
-
-        # Birthday of the Prophet Muhammad (s.a.w.).
-        # a.k.a. Hari Keputeraan Nabi Muhammad (Sabah Act)
-        observed_dates.update(
-            self._add_mawlid_day("Maulidur Rasul (Birthday of the Prophet Muhammad)")
-        )
-
-        # Hari Raya Puasa (2 days).
-        # aka Eid al-Fitr;
-        # exact date of observance is announced yearly
-        name = "Hari Raya Puasa"
-        observed_dates.update(self._add_eid_al_fitr_day(name))
-        observed_dates.update(self._add_eid_al_fitr_day_two(f"Second day of {name}"))
-
-        # Arafat Day.
-        if self.subdiv == "TRG":
-            observed_dates.update(self._add_arafah_day("Arafat Day"))
-
-        # Hari Raya Haji.
-        name = "Hari Raya Haji"
-        observed_dates.update(self._add_eid_al_adha_day(name))
-        if self.subdiv in {"KDH", "KTN", "PLS", "TRG"}:
-            observed_dates.update(self._add_eid_al_adha_day_two(name))
 
         # New Year's Day
-        if self.subdiv in {
-            "KUL",
-            "LBN",
-            "MLK",
-            "NSN",
-            "PHG",
-            "PJY",
-            "PNG",
-            "PRK",
-            "SBH",
-            "SGR",
-            "SWK",
-        }:
-            observed_dates.add(self._add_new_years_day("New Year's Day"))
+        if year >= 1970:
+            self[date(year, JAN, 1)] = "New Year's Day"
 
-        # Isra and Mi'raj.
-        if self.subdiv in {"KDH", "NSN", "PLS"} or (self.subdiv == "TRG" and year >= 2020):
-            observed_dates.update(self._add_isra_and_miraj_day("Isra and Mi'raj"))
+        # Chinese New Year (2 days)
+        name = "Chinese New Year"
+        self[date(year, *self._get_chinese_new_year(year))] = name
+        self[date(year, *self._get_chinese_new_year(year)) + td(days=1)] = name
 
-        # Beginning of Ramadan.
-        if self.subdiv in {"JHR", "KDH", "MLK"}:
-            observed_dates.update(self._add_ramadan_beginning_day("Beginning of Ramadan"))
+        # Federal Territory Day
+        if year >= 1974 and self.subdiv in {"KUL", "LBN", "PJY"}:
+            self[date(year, FEB, 1)] = "Federal Territory Day"
 
-        # Nuzul Al-Quran Day.
-        if self.subdiv in {
-            "KTN",
-            "KUL",
-            "LBN",
-            "PHG",
-            "PJY",
-            "PLS",
-            "PNG",
-            "PRK",
-            "SGR",
-            "TRG",
-        }:
-            observed_dates.update(self._add_nuzul_al_quran_day("Nuzul Al-Quran Day"))
+        # Labour Day
+        if year >= 1972:
+            self[date(year, MAY, 1)] = "Labour Day"
 
-        # Thaipusam.
-        if self.subdiv in {"JHR", "KUL", "NSN", "PJY", "PNG", "PRK", "SGR"}:
-            observed_dates.add(self._add_thaipusam("Thaipusam"))
+        # Wesak Day
+        if year >= 1960:
+            self[date(year, *self._get_vesak_may_date(year))] = "Wesak Day"
 
-        # Federal Territory Day.
-        if self.subdiv in {"KUL", "LBN", "PJY"} and year >= 1974:
-            observed_dates.add(self._add_holiday("Federal Territory Day", FEB, 1))
+        # King's Birthday
+        if year >= 1960:
+            self[date(year, JUN, 1)] = "King's Birthday"
 
-        # State holidays (single state)
+        # National Day
+        if year >= 1957:
+            self[date(year, AUG, 31)] = "National Day"
 
-        if self.subdiv == "MLK":
-            if year >= 1989:
-                observed_dates.add(
-                    self._add_holiday("Declaration of Malacca as a Historical City", APR, 15)
-                )
+        # Malaysia Day
+        if year >= 2010:
+            self[date(year, SEP, 16)] = "Malaysia Day"
 
-            observed_dates.add(
-                self._add_holiday(
-                    "Birthday of the Governor of Malacca",
-                    date(year, AUG, 24)
-                    if year >= 2020
-                    else _get_nth_weekday_of_month(2, FRI, OCT, year),
-                )
-            )
+        # Christmas Day
+        self[date(year, DEC, 25)] = "Christmas Day"
 
-        elif self.subdiv == "NSN" and year >= 2009:
-            observed_dates.add(
-                self._add_holiday("Birthday of the Sultan of Negeri Sembilan", JAN, 14)
-            )
+        # Islamic Holidays
+        # Hari Raya Puasa (2 days)
+        name = "Hari Raya Puasa"
+        self[date(year, *self._get_eid_al_fitr_date(year))] = name
+        self[date(year, *self._get_eid_al_fitr_date(year)) + td(days=1)] = name
 
-        elif self.subdiv == "PHG" and year >= 1975:
-            observed_dates.add(
-                self._add_holiday("Hari Hol of Pahang", MAY, 22 if year >= 2021 else 7)
-            )
+        # Hari Raya Haji
+        self[date(year, *self._get_eid_al_adha_date(year))] = "Hari Raya Haji"
 
-            hol_date = (JUL, 30) if year >= 2019 else (OCT, 24)
-            observed_dates.add(self._add_holiday("Birthday of the Sultan of Pahang", *hol_date))
+        # Islamic New Year
+        self[date(year, *self._get_hijri_new_year_date(year))] = "Islamic New Year"
 
-        elif self.subdiv == "PNG":
-            if year >= 2009:
-                observed_dates.add(self._add_holiday("George Town Heritage Day", JUL, 7))
+        # Prophet Muhammad's Birthday
+        self[date(year, *self._get_mawlid_date(year))] = "Prophet Muhammad's Birthday"
 
-            observed_dates.add(
-                self._add_holiday(
-                    "Birthday of the Governor of Penang",
-                    _get_nth_weekday_of_month(2, SAT, JUL, year),
-                )
-            )
-
-        elif self.subdiv == "PLS" and year >= 2000:
-            hol_date = (JUL, 17) if year >= 2018 else (MAY, 17)
-            observed_dates.add(self._add_holiday("Birthday of The Raja of Perlis", *hol_date))
-
-        elif self.subdiv == "SGR":
-            observed_dates.add(self._add_holiday("Birthday of The Sultan of Selangor", DEC, 11))
-
-        elif self.subdiv == "SWK":
-            # Dayak Festival Day (the first day of June) and the following day.
-            observed_dates.add(self._add_holiday("Gawai Dayak", JUN, 1))
-            observed_dates.add(self._add_holiday("Gawai Dayak (Second day)", JUN, 2))
-
-            # Birthday of Tuan Yang Terutama Yang di-Pertua Negeri Sarawak
-            # (the second Saturday of October).
-            observed_dates.add(
-                self._add_holiday(
-                    "Birthday of the Governor of Sarawak",
-                    _get_nth_weekday_of_month(2, SAT, OCT, year),
-                )
-            )
-
-            # Sarawak Independence Day
-            if year >= 2017:
-                observed_dates.add(self._add_holiday("Sarawak Day", JUL, 22))
-
-        elif self.subdiv == "TRG" and year >= 2000:
-            observed_dates.add(
-                self._add_holiday(
-                    "Anniversary of the Installation of the Sultan of Terengganu",
-                    MAR,
-                    4,
-                )
-            )
-
-            observed_dates.add(self._add_holiday("Birthday of the Sultan of Terengganu", APR, 26))
-
-        # Check for holidays that fall on a Sunday and
-        # implement Section 3 of Malaysian Holidays Act:
-        # "if any day specified in the Schedule falls on
-        # Sunday then the day following shall be a public
-        # holiday and if such day is already a public holiday,
-        # then the day following shall be a public holiday"
-        # In Johor and Kedah it's Friday -> Sunday,
-        # in Kelantan and Terengganu it's Saturday -> Sunday
-        if self.observed:
-            weekday_observed_days = (
-                (FRI, +2)
-                if self.subdiv in {"JHR", "KDH"}
-                else ((SAT, +1) if self.subdiv in {"KTN", "TRG"} else (SUN, +1))
-            )
-            observed_dates.difference_update({None})
-            for hol_date in sorted(observed_dates):
-                if hol_date.weekday() != weekday_observed_days[0]:
-                    continue
-                in_lieu_date = hol_date + td(days=weekday_observed_days[1])
-                while in_lieu_date in observed_dates:
-                    in_lieu_date += td(days=+1)
-                for hol_name in self.get_list(hol_date):
-                    self._add_holiday(f"{hol_name} [In lieu]", in_lieu_date)
-                observed_dates.add(in_lieu_date)
-
-            # special cases (observed from previuos year)
-            if year == 2007 and self.subdiv not in {
-                "JHR",
-                "KDH",
-                "KTN",
-                "TRG",
-            }:
-                self._add_holiday("Hari Raya Haji [In lieu]", JAN, 2)
-
-            if year == 2007 and self.subdiv == "TRG":
-                self._add_holiday("Arafat Day [In lieu]", JAN, 2)
-
-        # The last two days in May (Pesta Kaamatan).
-        # (Sarawak Act)
-        # Day following a Sunday is not a holiday
-        if self.subdiv in {"LBN", "SBH"}:
-            self._add_holiday("Pesta Kaamatan", MAY, 30)
-            self._add_holiday("Pesta Kaamatan (Second day)", MAY, 31)
-
-        # Other holidays (decrees etc.)
-
-        # Awal Muharram.
-        self._add_islamic_new_year_day("Awal Muharram (Hijri New Year)")
-
-        # Special holidays (states)
-        if year == 2021 and self.subdiv in {"KUL", "LBN", "PJY"}:
-            self._add_holiday("Malaysia Cup Holiday", DEC, 3)
-
-        if year == 2022 and self.subdiv == "KDH":
-            self._add_holiday("Thaipusam", JAN, 18)
-
-        if year == 2022 and self.subdiv in {"JHR", "KDH", "KTN", "TRG"}:
-            self._add_holiday("Labour Day Holiday", MAY, 4)
-
-        # Multiple state holidays.
-        # Good Friday.
-        if self.subdiv in {"SBH", "SWK"}:
-            self._add_good_friday("Good Friday")
-
-        # Single state holidays.
+        # State Holidays
         if self.subdiv == "JHR":
-            if year >= 2015:
-                self._add_holiday("Birthday of the Sultan of Johor", MAR, 23)
+            # Sultan of Johor's Birthday
+            self[date(year, MAR, 23)] = "Sultan of Johor's Birthday"
+            # Hari Hol Johor
+            self[date(year, *self._get_hol_johor_date(year))] = "Hari Hol Johor"
 
-            if year >= 2011:
-                self._add_hari_hol_johor("Hari Hol of Sultan Iskandar of Johor")
+        elif self.subdiv == "KDH":
+            # Hari Raya Aidiladha (2nd day)
+            self[date(year, *self._get_eid_al_adha_date(year)) + td(days=1)] = "Hari Raya Haji Holiday"
+            # Sultan of Kedah's Birthday
+            self[date(year, JUN, 17)] = "Sultan of Kedah's Birthday"
 
-        elif self.subdiv == "KDH" and year >= 2020:
-            self._add_holiday(
-                "Birthday of The Sultan of Kedah",
-                _get_nth_weekday_of_month(3, SUN, JUN, year),
-            )
+        elif self.subdiv == "KTN":
+            # Sultan of Kelantan's Birthday
+            self[date(year, NOV, 11)] = "Sultan of Kelantan's Birthday"
 
-        elif self.subdiv == "KTN" and year >= 2010:
-            name = "Birthday of the Sultan of Kelantan"
-            self._add_holiday(name, NOV, 11)
-            self._add_holiday(name, NOV, 12)
+        elif self.subdiv == "MLK":
+            # Governor's Birthday
+            self[date(year, AUG, 24)] = "Governor's Birthday"
+
+        elif self.subdiv == "NSN":
+            # Birthday of the Sultan of Negeri Sembilan
+            self[date(year, JAN, 14)] = "Birthday of the Sultan of Negeri Sembilan"
+
+        elif self.subdiv == "PHG":
+            # Sultan of Pahang's Birthday
+            self[date(year, MAY, 22)] = "Sultan of Pahang's Birthday"
 
         elif self.subdiv == "PRK":
-            # This Holiday used to be on 27th until 2017
-            # https://www.officeholidays.com/holidays/malaysia/birthday-of-the-sultan-of-perak  # noqa: E501
-            self._add_holiday(
-                "Birthday of the Sultan of Perak",
-                _get_nth_weekday_of_month(1, FRI, NOV, year)
-                if year >= 2018
-                else date(year, NOV, 27),
-            )
+            # Birthday of the Sultan of Perak
+            self[date(year, NOV, 27)] = "Birthday of the Sultan of Perak"
+
+        elif self.subdiv == "PLS":
+            # Raja of Perlis' Birthday
+            self[date(year, MAY, 17)] = "Raja of Perlis' Birthday"
+
+        elif self.subdiv == "PNG":
+            # Penang Governor's Birthday
+            self[date(year, JUL, 7)] = "Penang Governor's Birthday"
 
         elif self.subdiv == "SBH":
-            self._add_holiday(
-                "Birthday of the Governor of Sabah",
-                _get_nth_weekday_of_month(1, SAT, OCT, year),
-            )
+            # Harvest Festival (2 days)
+            self[date(year, MAY, 30)] = "Harvest Festival"
+            self[date(year, MAY, 31)] = "Harvest Festival"
 
-            if year >= 2019:
-                self._add_christmas_eve("Christmas Eve")
+        elif self.subdiv == "SGR":
+            # Sultan of Selangor's Birthday
+            self[date(year, DEC, 11)] = "Sultan of Selangor's Birthday"
+
+        elif self.subdiv == "SWK":
+            # Gawai Dayak (2 days)
+            self[date(year, JUN, 1)] = "Gawai Dayak"
+            self[date(year, JUN, 2)] = "Gawai Dayak"
+
+        elif self.subdiv == "TRG":
+            # Sultan of Terengganu's Birthday
+            self[date(year, MAR, 26)] = "Sultan of Terengganu's Birthday"
+
+        # Special holidays
+        if year in self.special_holidays:
+            for month, day, name in self.special_holidays[year]:
+                self[date(year, month, day)] = name
 
 
 class MY(Malaysia):
