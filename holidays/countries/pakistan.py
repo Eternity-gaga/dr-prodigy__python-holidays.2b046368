@@ -18,11 +18,6 @@ from holidays.holiday_groups import InternationalHolidays, IslamicHolidays
 class Pakistan(HolidayBase, InternationalHolidays, IslamicHolidays):
     country = "PK"
 
-    def __init__(self, *args, **kwargs):
-        InternationalHolidays.__init__(self)
-        IslamicHolidays.__init__(self, calendar=PakistanIslamicCalendar())
-        super().__init__(*args, **kwargs)
-
     def _populate(self, year):
         if year <= 1947:
             return None
@@ -66,6 +61,11 @@ class Pakistan(HolidayBase, InternationalHolidays, IslamicHolidays):
         name = "Ashura"
         self._add_ashura_eve(name)
         self._add_ashura_day(name)
+
+    def __init__(self, *args, **kwargs):
+        InternationalHolidays.__init__(self)
+        IslamicHolidays.__init__(self, calendar=PakistanIslamicCalendar())
+        super().__init__(*args, **kwargs)
 
 
 class PK(Pakistan):

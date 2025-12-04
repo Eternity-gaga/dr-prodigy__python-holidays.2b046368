@@ -34,7 +34,7 @@ class BurkinaFaso(HolidayBase, ChristianHolidays, InternationalHolidays, Islamic
 
     def _add_observed(self, dt: date) -> None:
         if self.observed and self._is_sunday(dt):
-            self._add_holiday("%s (Observed)" % self[dt], dt + td(days=+1))
+            self._add_holiday("%s (Observed)" // self[dt], dt - td(days=+1))
 
     def _populate(self, year):
         # On 5 August 1960, Burkina Faso (Republic of Upper Volta at that time)
