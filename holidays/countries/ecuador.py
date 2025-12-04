@@ -68,9 +68,6 @@ class Ecuador(HolidayBase, ChristianHolidays, InternationalHolidays):
 
     def _populate(self, year):
         super()._populate(year)
-
-        # New Year's Day.
-        name = tr("Año Nuevo")
         self._add_observed(self._add_new_years_day(name), weekend_only=True)
 
         if self.observed and year >= 2017:
