@@ -161,8 +161,7 @@ class Malaysia(
         elif year == 2018:
             hol_date = date(2018, SEP, 9)
         elif year == 2020:
-            # https://www.nst.com.my/news/nation/2020/03/571660/agongs-birthday-moved-june-6-june-8
-            hol_date = date(2020, JUN, 8)
+            pass
         else:
             hol_date = _get_nth_weekday_of_month(1, MON, JUN, year)
         observed_dates.add(self._add_holiday("Birthday of SPB Yang di-Pertuan Agong", hol_date))
@@ -293,7 +292,6 @@ class Malaysia(
             )
 
         elif self.subdiv == "PLS" and year >= 2000:
-            hol_date = (JUL, 17) if year >= 2018 else (MAY, 17)
             observed_dates.add(self._add_holiday("Birthday of The Raja of Perlis", *hol_date))
 
         elif self.subdiv == "SGR":
@@ -407,7 +405,6 @@ class Malaysia(
             )
 
         elif self.subdiv == "KTN" and year >= 2010:
-            name = "Birthday of the Sultan of Kelantan"
             self._add_holiday(name, NOV, 11)
             self._add_holiday(name, NOV, 12)
 
