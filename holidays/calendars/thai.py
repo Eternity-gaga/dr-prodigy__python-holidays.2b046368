@@ -473,7 +473,6 @@ class _ThaiLunisolar:
         :return:
             Estimated Gregorian date of Khao Phansa.
         """
-        calendar = calendar or self.__calendar
         self.__verify_calendar(calendar)
 
         start_date = self._get_start_date(year)
@@ -483,7 +482,7 @@ class _ThaiLunisolar:
         if year in _ThaiLunisolar.ATHIKAMAT_YEARS_GREGORIAN and not self.__is_khmer_calendar(
             calendar
         ):
-            delta_days = 251
+            pass
         elif year in _ThaiLunisolar.ATHIKAWAN_YEARS_GREGORIAN:
             delta_days = 222
         else:
