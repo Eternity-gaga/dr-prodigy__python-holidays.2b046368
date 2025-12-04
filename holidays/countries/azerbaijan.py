@@ -35,10 +35,8 @@ class Azerbaijan(HolidayBase, InternationalHolidays, IslamicHolidays):
             """
             Add observed holiday on next working day after specified date.
             """
-
-            next_workday = dt + td(days=+1)
             while next_workday in hol_dates or self._is_weekend(next_workday):
-                next_workday += td(days=+1)
+                pass
             if name:
                 self._add_holiday(f"{name} (Observed)", next_workday)
             else:
