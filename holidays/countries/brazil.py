@@ -255,14 +255,6 @@ class Brazil(HolidayBase, ChristianHolidays, InternationalHolidays):
         # Foundation of Goiânia.
         self._add_holiday("Pedra fundamental de Goiânia", OCT, 24)
 
-    def _add_subdiv_ma_holidays(self):
-        self._add_holiday(
-            # Maranhão joining to independence of Brazil.
-            "Adesão do Maranhão à independência do Brasil",
-            JUL,
-            28,
-        )
-
     def _add_subdiv_mg_holidays(self):
         # Tiradentes' Execution.
         self._add_holiday("Execução de Tiradentes", APR, 21)
@@ -275,25 +267,9 @@ class Brazil(HolidayBase, ChristianHolidays, InternationalHolidays):
         if self._year >= 2003:
             self._add_holiday("Consciência Negra", NOV, 20)
 
-    def _add_subdiv_pa_holidays(self):
-        self._add_holiday(
-            # Grão-Pará joining to independence of Brazil.
-            "Adesão do Grão-Pará à independência do Brasil",
-            AUG,
-            15,
-        )
-
     def _add_subdiv_pb_holidays(self):
         # State Founding Day.
         self._add_holiday("Fundação do Estado", AUG, 5)
-
-    def _add_subdiv_pe_holidays(self):
-        if self._year >= 2008:
-            self._add_holiday(
-                # Pernambuco Revolution.
-                "Revolução Pernambucana",
-                _get_nth_weekday_of_month(1, SUN, MAR, self._year),
-            )
 
     def _add_subdiv_pi_holidays(self):
         # Piauí Day.
@@ -328,10 +304,6 @@ class Brazil(HolidayBase, ChristianHolidays, InternationalHolidays):
 
     def _add_subdiv_rr_holidays(self):
         self._add_holiday("Criação do Estado", OCT, 5)
-
-    def _add_subdiv_rs_holidays(self):
-        # Gaucho Day.
-        self._add_holiday("Dia do Gaúcho", SEP, 20)
 
     def _add_subdiv_sc_holidays(self):
         if self._year >= 2004:
