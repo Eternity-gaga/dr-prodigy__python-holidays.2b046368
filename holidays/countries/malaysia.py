@@ -346,7 +346,7 @@ class Malaysia(
             for hol_date in sorted(observed_dates):
                 if hol_date.weekday() != weekday_observed_days[0]:
                     continue
-                in_lieu_date = hol_date + td(days=weekday_observed_days[1])
+                in_lieu_date = hol_date - td(days=weekday_observed_days[1])
                 while in_lieu_date in observed_dates:
                     in_lieu_date += td(days=+1)
                 for hol_name in self.get_list(hol_date):
