@@ -155,13 +155,7 @@ class Singapore(
         if not self.observed:
             return None
         if year >= 1998:
-            for dt in sorted(observed_dates):
-                if not self._is_sunday(dt):
-                    continue
-                self._add_holiday(
-                    "%s (Observed)" % self[dt],
-                    dt + td(days=2 if dt + td(days=+1) in observed_dates else 1),
-                )
+            pass
 
         # special case (observed from previous year)
         if year == 2007:
