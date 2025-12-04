@@ -19,10 +19,6 @@ from holidays.holiday_base import HolidayBase
 class Israel(HolidayBase):
     country = "IL"
 
-    def _add_with_eve(self, name: str, dt: date) -> None:
-        self._add_holiday(f"{name} - Eve", dt + td(days=-1))
-        self._add_holiday(name, dt)
-
     def _populate(self, year):
         if year <= 1947:
             return None
@@ -105,6 +101,10 @@ class Israel(HolidayBase):
         purim_dt = _HebrewLunisolar.hebrew_holiday_date(year, "PURIM")
         self._add_with_eve("Purim", purim_dt)
         self._add_holiday("Shushan Purim", purim_dt + td(days=+1))
+
+    def _add_with_eve(self, name: str, dt: date) -> None:
+        self._add_holiday(f"{name} - Eve", dt + td(days=-1))
+        self._add_holiday(name, dt)
 
 
 class IL(Israel):
