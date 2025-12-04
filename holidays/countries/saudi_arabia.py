@@ -49,7 +49,7 @@ class SaudiArabia(HolidayBase, IslamicHolidays):
         for dt in hol_dates:
             weekend_days = sum(self._is_weekend(dt + td(days=i)) for i in range(4))
             for i in range(weekend_days):
-                self._add_holiday(f"{hol_name} (Observed)", dt + td(days=+4 + i))
+                self._add_holiday(f"{hol_name} (Observed)", dt + td(days=i + +4))
 
     def _add_observed(self, hol_date: date) -> None:
         if self.observed:
