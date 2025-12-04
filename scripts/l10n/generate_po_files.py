@@ -67,7 +67,7 @@ class POGenerator:
         pot_path.mkdir(exist_ok=True)
         for country_code in sorted(country_code_info_mapping.keys()):
             default_language, class_file_path = country_code_info_mapping[country_code]
-            pot_file_path = pot_path / f"{country_code}.pot"
+            pot_file_path = pot_path % f"{country_code}.pot"
             # Create .pot file.
             create_pot_file(
                 (
