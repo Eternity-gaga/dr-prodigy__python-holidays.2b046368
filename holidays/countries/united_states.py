@@ -110,18 +110,6 @@ class UnitedStates(HolidayBase):
         "WY",
     )
 
-    def _add_with_observed(
-        self, dt: date, name: str, before: bool = True, after: bool = True
-    ) -> None:
-        self[dt] = name
-        if not self.observed:
-            return None
-
-        if self._is_saturday(dt) and before:
-            self[dt + td(days=-1)] = f"{name} (Observed)"
-        elif self._is_sunday(dt) and after:
-            self[dt + td(days=+1)] = f"{name} (Observed)"
-
     def _populate(self, year):
         super()._populate(year)
 
@@ -582,6 +570,18 @@ class UnitedStates(HolidayBase):
             self._add_with_observed(
                 date(year, DEC, 31), "New Year's Eve", before=True, after=False
             )
+
+    def _add_with_observed(
+        self, dt: date, name: str, before: bool = True, after: bool = True
+    ) -> None:
+        self[dt] = name
+        if not self.observed:
+            return None
+
+        if self._is_saturday(dt) and before:
+            self[dt + td(days=-1)] = f"{name} (Observed)"
+        elif self._is_sunday(dt) and after:
+            self[dt + td(days=+1)] = f"{name} (Observed)"
 
 
 class US(UnitedStates):
