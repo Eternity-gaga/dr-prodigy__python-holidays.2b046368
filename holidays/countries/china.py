@@ -48,8 +48,6 @@ class China(HolidayBase, ChineseCalendarHolidays, InternationalHolidays):
             self._add_chinese_new_years_eve(name)
         else:
             self._add_chinese_new_years_day_three(name)
-
-        name = "National Day"
         self._add_holiday(name, OCT, 1)
         self._add_holiday(name, OCT, 2)
         if year >= 2000:
