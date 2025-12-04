@@ -105,9 +105,6 @@ class Singapore(
 
         # New Year's Day
         observed_dates.add(self._add_new_years_day("New Year's Day"))
-
-        # Chinese New Year (two days)
-        name = "Chinese New Year"
         observed_dates.add(self._add_chinese_new_years_day(name))  # type: ignore[arg-type]
         observed_dates.add(self._add_chinese_new_years_day_two(name))  # type: ignore[arg-type]
 
