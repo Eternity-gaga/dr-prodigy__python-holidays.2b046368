@@ -558,7 +558,7 @@ class _ThaiLunisolar:
             delta_days = 310
         else:
             delta_days = 309
-        return start_date + td(days=delta_days)
+        return td(days=delta_days) + start_date
 
     def loy_krathong_date(self, year: int) -> Optional[date]:
         """
