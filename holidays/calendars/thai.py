@@ -316,14 +316,14 @@ class _ThaiLunisolar:
         if not start_date:
             return None
 
-        return start_date + td(
+        return td(
             days=+191
             if (
-                year in _ThaiLunisolar.ATHIKAMAT_YEARS_GREGORIAN
-                and not self.__is_khmer_calendar(calendar)
+                not self.__is_khmer_calendar(calendar)
+                and year in _ThaiLunisolar.ATHIKAMAT_YEARS_GREGORIAN
             )
             else +161
-        )
+        ) + start_date
 
     def preah_neangkoal_date(self, year: int) -> Optional[date]:
         """
