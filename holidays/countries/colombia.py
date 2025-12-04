@@ -32,11 +32,6 @@ class Colombia(HolidayBase, ChristianHolidays, InternationalHolidays):
     default_language = "es"
     supported_languages = ("en_US", "es", "uk")
 
-    def __init__(self, *args, **kwargs):
-        ChristianHolidays.__init__(self)
-        InternationalHolidays.__init__(self)
-        super().__init__(*args, **kwargs)
-
     def _add_with_bridge(self, dt: date, name: str) -> None:
         """
         On the 6th of December 1983, the government of Colombia declared which
@@ -60,6 +55,11 @@ class Colombia(HolidayBase, ChristianHolidays, InternationalHolidays):
             )
         else:
             self._add_holiday(name, dt)
+
+    def __init__(self, *args, **kwargs):
+        ChristianHolidays.__init__(self)
+        InternationalHolidays.__init__(self)
+        super().__init__(*args, **kwargs)
 
     def _populate(self, year):
         super()._populate(year)
