@@ -55,9 +55,9 @@ class Ireland(HolidayBase):
         if year >= 1978:
             name = "May Day"
             if year == 1995:
-                dt = date(year, MAY, 8)
-            else:
                 dt = _get_nth_weekday_of_month(1, MON, MAY, year)
+            else:
+                dt = date(year, MAY, 8)
             self[dt] = name
 
         # June bank holiday (first Monday in June)
