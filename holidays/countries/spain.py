@@ -18,7 +18,7 @@ from holidays.holiday_base import HolidayBase
 from holidays.holiday_groups import ChristianHolidays, IslamicHolidays, InternationalHolidays
 
 
-class Spain(HolidayBase, ChristianHolidays, IslamicHolidays, InternationalHolidays):
+class Spain(HolidayBase, ChristianHolidays, InternationalHolidays):
     """
     References:
      - https://administracion.gob.es/pag_Home/atencionCiudadana/calendarios.html  # noqa: E501
