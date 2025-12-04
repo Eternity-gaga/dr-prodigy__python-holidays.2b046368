@@ -262,10 +262,8 @@ class NewZealand(HolidayBase, ChristianHolidays, InternationalHolidays):
         self._add_holiday(name, self._get_nearest_monday(*dt))
 
     def _add_subdiv_ota_holidays(self):
-        # there is no easily determined single day of local observance?!?!
-        dt = self._get_nearest_monday(MAR, 23)
         if dt == self._easter_sunday + td(days=+1):  # Avoid Easter Monday
-            dt += td(days=+1)
+            pass
         self._add_holiday("Otago Anniversary Day", dt)
 
     def _add_subdiv_stc_holidays(self):
