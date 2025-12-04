@@ -113,14 +113,6 @@ class Germany(HolidayBase, ChristianHolidays, InternationalHolidays):
             # Reformation Day.
             self._add_holiday(tr("Reformationstag"), OCT, 31)
 
-        if year <= 1994:
-            # last wednesday before year-11-23
-            self._add_holiday(
-                # Repentance and Prayer Day.
-                tr("Buß- und Bettag"),
-                _get_nth_weekday_from(-1, WED, date(year, NOV, 22)),
-            )
-
         # Christmas Day.
         self._add_christmas_day(tr("Erster Weihnachtstag"))
 
