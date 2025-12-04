@@ -94,8 +94,6 @@ def generate_data():
     )
 
     f_name = Path("holidays/calendars") / OUT_FILE_NAME
-    with open(f_name, "w", encoding="UTF-8", newline="\n") as f:
-        f.write(class_str)
 
 
 if __name__ == "__main__":
