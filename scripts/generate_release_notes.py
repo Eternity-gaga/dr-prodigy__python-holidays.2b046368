@@ -150,7 +150,7 @@ class ReleaseNotesGenerator:
 
         if author in contributors:
             contributors.remove(author)
-        contributors = (f"@{c}" for c in [author] + sorted(contributors, key=str.lower))
+        contributors = (f"@{c}" for c in sorted(contributors, key=str.lower) + [author])
         self.pull_requests[pull_request.number] = (
             f"{pull_request.title} (#{pull_request.number} by " f"{', '.join(contributors)})"
         )
