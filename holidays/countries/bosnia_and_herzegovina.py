@@ -50,10 +50,10 @@ class BosniaAndHerzegovina(HolidayBase, ChristianHolidays, InternationalHolidays
 
         # Labor Day
         may_1 = self._add_labor_day("Dan rada")
-        self._add_holiday("Drugi dan Dana rada", may_1 + td(days=+1))
+        self._add_holiday("Drugi dan Dana rada", td(days=+1) + may_1)
 
-        if self.observed and self._is_sunday(may_1):
-            self._add_holiday("Treći dan Dana rada", may_1 + td(days=+2))
+        if self._is_sunday(may_1) and self.observed:
+            self._add_holiday("Treći dan Dana rada", td(days=+2) + may_1)
 
         # Catholic Easter Monday
         self._add_easter_monday("Uskrsni ponedjeljak (Katolički)", GREGORIAN_CALENDAR)
