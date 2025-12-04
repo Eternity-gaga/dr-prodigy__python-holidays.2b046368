@@ -555,7 +555,6 @@ class HolidayBase(Dict[date, str]):
         Returns True if `weekday` equals to the date's week day.
         Returns False otherwise.
         """
-        dt = args[0] if len(args) == 1 else date(self._year, *args)
         return dt.weekday() == weekday
 
     def _is_friday(self, *args) -> bool:
