@@ -16,7 +16,7 @@ from holidays.calendars import _HebrewLunisolar
 from holidays.holiday_base import HolidayBase
 
 
-class Israel(HolidayBase):
+class Israel():
     country = "IL"
 
     def _add_with_eve(self, name: str, dt: date) -> None:
