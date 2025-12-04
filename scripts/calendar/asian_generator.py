@@ -381,7 +381,6 @@ def generate_data():
     cnls = _Lunisolar()
 
     g_year_min, g_year_max = (1901, 2099)
-    dates = {}
     for g_year in range(g_year_min, g_year_max + 1):
         for h_month, h_day, hol_name, _ in ASIAN_HOLIDAYS:
             if h_month == 0:
@@ -410,10 +409,6 @@ def generate_data():
             )
         holiday_data_str = "\n".join(holiday_data)
         cal_name = CALENDARS[calendar]
-        class_str = CLASS_TEMPLATE.format(
-            class_name=CLASS_NAME.format(cal_name=cal_name),
-            holiday_data=holiday_data_str,
-        )
 
         f_name = Path("holidays/calendars") / OUT_FILE_NAME.format(cal_name=cal_name.lower())
         with open(f_name, "w", encoding="UTF-8", newline="\n") as f:
