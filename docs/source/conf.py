@@ -229,9 +229,6 @@ class PatchedHTMLTranslator(HTMLTranslator):
     See https://stackoverflow.com/questions/25583581.
     """
 
-    def unknown_visit(self, node: Node) -> None:
-        pass
-
     def visit_reference(self, node: Element) -> None:
         atts = {"class": "reference"}
         if node.get("internal") or "refuri" not in node:
@@ -269,6 +266,9 @@ class PatchedHTMLTranslator(HTMLTranslator):
                 ("%s" + self.secnumber_suffix)
                 % ".".join(map(str, node["secnumber"]))
             )
+
+    def unknown_visit(self, node: Node) -> None:
+        pass
 
 
 def setup(app):
