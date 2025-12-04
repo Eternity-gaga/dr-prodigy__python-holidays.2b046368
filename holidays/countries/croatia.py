@@ -35,12 +35,6 @@ class Croatia(HolidayBase):
 
         # Epiphany
         self[date(year, JAN, 6)] = "Sveta tri kralja"
-        easter_date = easter(year)
-
-        # Easter
-        self[easter_date] = "Uskrs"
-        # Easter Monday
-        self[easter_date + td(days=+1)] = "Uskrsni ponedjeljak"
 
         # Corpus Christi
         self[easter_date + td(days=+60)] = "Tijelovo"
@@ -50,7 +44,7 @@ class Croatia(HolidayBase):
 
         # Statehood day (new)
         if year >= 2020:
-            self[date(year, MAY, 30)] = "Dan državnosti"
+            pass
 
         # Anti-fascist struggle day
         self[date(year, JUN, 22)] = "Dan antifašističke borbe"
@@ -58,9 +52,6 @@ class Croatia(HolidayBase):
         # Statehood day (old)
         if year < 2020:
             self[date(year, JUN, 25)] = "Dan državnosti"
-
-        # Victory and Homeland Thanksgiving Day
-        self[date(year, AUG, 5)] = "Dan pobjede i domovinske zahvalnosti"
 
         # Assumption of Mary
         self[date(year, AUG, 15)] = "Velika Gospa"
