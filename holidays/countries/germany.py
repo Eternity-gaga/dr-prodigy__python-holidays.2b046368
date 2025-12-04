@@ -81,6 +81,123 @@ class Germany(HolidayBase, ChristianHolidays, InternationalHolidays):
         InternationalHolidays.__init__(self)
         super().__init__(*args, **kwargs)
 
+    def _add_subdiv_by_holidays(self):
+        if self._year >= 1991:
+            self._add_epiphany_day(tr("Heilige Drei Könige"))
+            self._add_corpus_christi_day(tr("Fronleichnam"))
+
+            # Assumption Day.
+            self._add_assumption_of_mary_day(tr("Mariä Himmelfahrt"))
+
+        self._add_all_saints_day(tr("Allerheiligen"))
+
+    def _add_subdiv_bw_holidays(self):
+        if self._year >= 1991:
+            # Epiphany.
+            self._add_epiphany_day(tr("Heilige Drei Könige"))
+
+            # Corpus Christi.
+            self._add_corpus_christi_day(tr("Fronleichnam"))
+
+        # All Saints' Day.
+        self._add_all_saints_day(tr("Allerheiligen"))
+
+    def _add_subdiv_sn_holidays(self):
+        if self._year != 2017:
+            self._add_holiday(tr("Reformationstag"), OCT, 31)
+
+        if self._year >= 1995:
+            # last wednesday before year-11-23
+            self._add_holiday(
+                tr("Buß- und Bettag"),
+                _get_nth_weekday_from(-1, WED, date(self._year, NOV, 22)),
+            )
+
+    def _add_subdiv_st_holidays(self):
+        if self._year >= 1991:
+            self._add_epiphany_day(tr("Heilige Drei Könige"))
+
+        if self._year != 2017:
+            self._add_holiday(tr("Reformationstag"), OCT, 31)
+
+    def _add_subdiv_be_holidays(self):
+        if self._year >= 2019:
+            # International Women's Day.
+            self._add_womens_day(tr("Internationaler Frauentag"))
+
+        if self._year == 2020:
+            self._add_holiday(
+                # 75th anniversary of the liberation from Nazism and
+                # the end of the Second World War in Europe.
+                tr(
+                    "75. Jahrestag der Befreiung vom Nationalsozialismus "
+                    "und der Beendigung des Zweiten Weltkriegs in Europa"
+                ),
+                MAY,
+                8,
+            )
+
+    def _add_subdiv_hh_holidays(self):
+        if self._year >= 2018:
+            self._add_holiday(tr("Reformationstag"), OCT, 31)
+
+    def _add_subdiv_sh_holidays(self):
+        if self._year >= 2018:
+            self._add_holiday(tr("Reformationstag"), OCT, 31)
+
+    def _add_subdiv_sl_holidays(self):
+        if self._year >= 1991:
+            self._add_corpus_christi_day(tr("Fronleichnam"))
+            self._add_assumption_of_mary_day(tr("Mariä Himmelfahrt"))
+
+        self._add_all_saints_day(tr("Allerheiligen"))
+
+    def _add_subdiv_hb_holidays(self):
+        if self._year >= 2018:
+            self._add_holiday(tr("Reformationstag"), OCT, 31)
+
+    def _add_subdiv_he_holidays(self):
+        if self._year >= 1991:
+            self._add_corpus_christi_day(tr("Fronleichnam"))
+
+    def _add_subdiv_rp_holidays(self):
+        if self._year >= 1991:
+            self._add_corpus_christi_day(tr("Fronleichnam"))
+
+        self._add_all_saints_day(tr("Allerheiligen"))
+
+    def _add_subdiv_nw_holidays(self):
+        if self._year >= 1991:
+            self._add_corpus_christi_day(tr("Fronleichnam"))
+
+        self._add_all_saints_day(tr("Allerheiligen"))
+
+    def _add_subdiv_byp_holidays(self):
+        if self._year >= 1991:
+            self._add_epiphany_day(tr("Heilige Drei Könige"))
+            self._add_corpus_christi_day(tr("Fronleichnam"))
+
+        self._add_all_saints_day(tr("Allerheiligen"))
+
+    def _add_subdiv_ni_holidays(self):
+        if self._year >= 2018:
+            self._add_holiday(tr("Reformationstag"), OCT, 31)
+
+    def _add_subdiv_mv_holidays(self):
+        if self._year >= 2023:
+            self._add_womens_day(tr("Internationaler Frauentag"))
+
+        if self._year != 2017:
+            self._add_holiday(tr("Reformationstag"), OCT, 31)
+
+    def _add_subdiv_th_holidays(self):
+        if self._year >= 2019:
+            # World Children's Day.
+            self._add_holiday(tr("Weltkindertag"), SEP, 20)
+
+        if self._year != 2017:
+            self._add_holiday(tr("Reformationstag"), OCT, 31)
+
     def _populate(self, year):
         if year <= 1989:
             return None
@@ -134,123 +251,6 @@ class Germany(HolidayBase, ChristianHolidays, InternationalHolidays):
 
             # Whit Sunday.
             self._add_whit_sunday(tr("Pfingstsonntag"))
-
-        if self._year != 2017:
-            self._add_holiday(tr("Reformationstag"), OCT, 31)
-
-    def _add_subdiv_be_holidays(self):
-        if self._year >= 2019:
-            # International Women's Day.
-            self._add_womens_day(tr("Internationaler Frauentag"))
-
-        if self._year == 2020:
-            self._add_holiday(
-                # 75th anniversary of the liberation from Nazism and
-                # the end of the Second World War in Europe.
-                tr(
-                    "75. Jahrestag der Befreiung vom Nationalsozialismus "
-                    "und der Beendigung des Zweiten Weltkriegs in Europa"
-                ),
-                MAY,
-                8,
-            )
-
-    def _add_subdiv_bw_holidays(self):
-        if self._year >= 1991:
-            # Epiphany.
-            self._add_epiphany_day(tr("Heilige Drei Könige"))
-
-            # Corpus Christi.
-            self._add_corpus_christi_day(tr("Fronleichnam"))
-
-        # All Saints' Day.
-        self._add_all_saints_day(tr("Allerheiligen"))
-
-    def _add_subdiv_by_holidays(self):
-        if self._year >= 1991:
-            self._add_epiphany_day(tr("Heilige Drei Könige"))
-            self._add_corpus_christi_day(tr("Fronleichnam"))
-
-            # Assumption Day.
-            self._add_assumption_of_mary_day(tr("Mariä Himmelfahrt"))
-
-        self._add_all_saints_day(tr("Allerheiligen"))
-
-    def _add_subdiv_byp_holidays(self):
-        if self._year >= 1991:
-            self._add_epiphany_day(tr("Heilige Drei Könige"))
-            self._add_corpus_christi_day(tr("Fronleichnam"))
-
-        self._add_all_saints_day(tr("Allerheiligen"))
-
-    def _add_subdiv_hb_holidays(self):
-        if self._year >= 2018:
-            self._add_holiday(tr("Reformationstag"), OCT, 31)
-
-    def _add_subdiv_he_holidays(self):
-        if self._year >= 1991:
-            self._add_corpus_christi_day(tr("Fronleichnam"))
-
-    def _add_subdiv_hh_holidays(self):
-        if self._year >= 2018:
-            self._add_holiday(tr("Reformationstag"), OCT, 31)
-
-    def _add_subdiv_mv_holidays(self):
-        if self._year >= 2023:
-            self._add_womens_day(tr("Internationaler Frauentag"))
-
-        if self._year != 2017:
-            self._add_holiday(tr("Reformationstag"), OCT, 31)
-
-    def _add_subdiv_ni_holidays(self):
-        if self._year >= 2018:
-            self._add_holiday(tr("Reformationstag"), OCT, 31)
-
-    def _add_subdiv_nw_holidays(self):
-        if self._year >= 1991:
-            self._add_corpus_christi_day(tr("Fronleichnam"))
-
-        self._add_all_saints_day(tr("Allerheiligen"))
-
-    def _add_subdiv_rp_holidays(self):
-        if self._year >= 1991:
-            self._add_corpus_christi_day(tr("Fronleichnam"))
-
-        self._add_all_saints_day(tr("Allerheiligen"))
-
-    def _add_subdiv_sh_holidays(self):
-        if self._year >= 2018:
-            self._add_holiday(tr("Reformationstag"), OCT, 31)
-
-    def _add_subdiv_sl_holidays(self):
-        if self._year >= 1991:
-            self._add_corpus_christi_day(tr("Fronleichnam"))
-            self._add_assumption_of_mary_day(tr("Mariä Himmelfahrt"))
-
-        self._add_all_saints_day(tr("Allerheiligen"))
-
-    def _add_subdiv_sn_holidays(self):
-        if self._year != 2017:
-            self._add_holiday(tr("Reformationstag"), OCT, 31)
-
-        if self._year >= 1995:
-            # last wednesday before year-11-23
-            self._add_holiday(
-                tr("Buß- und Bettag"),
-                _get_nth_weekday_from(-1, WED, date(self._year, NOV, 22)),
-            )
-
-    def _add_subdiv_st_holidays(self):
-        if self._year >= 1991:
-            self._add_epiphany_day(tr("Heilige Drei Könige"))
-
-        if self._year != 2017:
-            self._add_holiday(tr("Reformationstag"), OCT, 31)
-
-    def _add_subdiv_th_holidays(self):
-        if self._year >= 2019:
-            # World Children's Day.
-            self._add_holiday(tr("Weltkindertag"), SEP, 20)
 
         if self._year != 2017:
             self._add_holiday(tr("Reformationstag"), OCT, 31)
