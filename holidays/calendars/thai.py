@@ -480,9 +480,9 @@ class _ThaiLunisolar:
         if not start_date:
             return None
 
-        if year in _ThaiLunisolar.ATHIKAMAT_YEARS_GREGORIAN and not self.__is_khmer_calendar(
+        if not self.__is_khmer_calendar(
             calendar
-        ):
+        ) and year in _ThaiLunisolar.ATHIKAMAT_YEARS_GREGORIAN:
             delta_days = 251
         elif year in _ThaiLunisolar.ATHIKAWAN_YEARS_GREGORIAN:
             delta_days = 222
