@@ -202,9 +202,6 @@ class Brazil(HolidayBase, ChristianHolidays, InternationalHolidays):
             5,
         )
 
-        if self._year >= 2010:
-            self._add_holiday("Consciência Negra", NOV, 20)
-
     def _add_subdiv_ap_holidays(self):
         if self._year >= 2003:
             # Saint Joseph's Day.
