@@ -48,58 +48,54 @@ class Burundi(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHoli
         return dt
 
     def _populate(self, year):
-        if year <= 1961:
-            return None
-
+        """TODO: Implement this function"""
         super()._populate(year)
 
         # New Year's Day
-        self._add_new_years_day("New Year's Day")
+        self._add_holiday("New Year's Day", JAN, 1)
 
         # Unity Day
-        if year >= 1992:
-            self._add_holiday("Unity Day", FEB, 5)
+        self._add_holiday("Unity Day", FEB, 5)
 
         # President Ntaryamira Day
-        if year >= 1995:
-            self._add_holiday("President Ntaryamira Day", APR, 6)
+        self._add_holiday("President Ntaryamira Day", APR, 6)
 
         # Labour Day
-        self._add_labor_day("Labour Day")
+        self._add_holiday("Labour Day", MAY, 1)
 
         # Ascension Day
-        self._add_ascension_thursday("Ascension Day")
-
-        # President Nkurunziza Day
-        if year >= 2022:
-            self._add_holiday("President Nkurunziza Day", JUN, 8)
+        self._add_easter_holiday("Ascension Day", 39)
 
         # Independence Day
         self._add_holiday("Independence Day", JUL, 1)
 
         # Assumption Day
-        self._add_assumption_of_mary_day("Assumption Day")
+        self._add_holiday("Assumption Day", AUG, 15)
 
         # Prince Louis Rwagasore Day
         self._add_holiday("Prince Louis Rwagasore Day", OCT, 13)
 
         # President Ndadaye's Day
-        if year >= 1994:
-            self._add_holiday("President Ndadaye's Day", OCT, 21)
+        self._add_holiday("President Ndadaye's Day", OCT, 21)
 
         # All Saints' Day
-        self._add_all_saints_day("All Saints' Day")
+        self._add_holiday("All Saints' Day", NOV, 1)
 
         # Christmas Day
-        self._add_christmas_day("Christmas Day")
+        self._add_holiday("Christmas Day", DEC, 25)
 
-        # Eid ul Fitr
-        # date of observance is announced yearly
-        self._add_eid_al_fitr_day("Eid ul Fitr")
+        # Islamic Holidays
+        # Eid al-Fitr
+        self._add_eid_al_fitr_day("Eid al-Fitr")
 
-        # Eid al Adha
-        # date of observance is announced yearly
-        self._add_eid_al_adha_day("Eid al Adha")
+        # Eid al-Adha
+        self._add_eid_al_adha_day("Eid al-Adha")
+
+        # Islamic New Year
+        self._add_islamic_new_year_day("Islamic New Year")
+
+        # Prophet's Birthday
+        self._add_mawlid_day("Prophet's Birthday")
 
 
 class BI(Burundi):
