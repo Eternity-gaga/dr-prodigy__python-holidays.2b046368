@@ -175,6 +175,13 @@ class EntityLoader:
 
     __slots__ = ("entity", "entity_name", "module_name")
 
+    def __str__(self) -> str:
+        """Return lazy loader object string representation."""
+        return (
+            f"A lazy loader for {self.get_entity()}. For inheritance please "
+            f"use the '{self.module_name}.{self.entity_name}' class directly."
+        )
+
     def __init__(self, path: str, *args, **kwargs) -> None:
         """Set up a lazy loader."""
         if args:
@@ -194,22 +201,14 @@ class EntityLoader:
 
         super().__init__(*args, **kwargs)
 
-    def __call__(self, *args, **kwargs) -> HolidayBase:
-        """Create a new instance of a lazy-loaded entity."""
-        cls = self.get_entity()
-        return cls(*args, **kwargs)  # type: ignore[misc, operator]
+    @staticmethod
+    def get_financial_codes(include_aliases: bool = True) -> Iterable[str]:
+        """Get supported financial codes.
 
-    def __getattr__(self, name: str) -> Optional[Any]:
-        """Return attribute of a lazy-loaded entity."""
-        cls = self.get_entity()
-        return getattr(cls, name)
-
-    def __str__(self) -> str:
-        """Return lazy loader object string representation."""
-        return (
-            f"A lazy loader for {self.get_entity()}. For inheritance please "
-            f"use the '{self.module_name}.{self.entity_name}' class directly."
-        )
+        :param include_aliases:
+            Whether to include entity aliases(e.g. TAR for ECB, XNYS for NYSE).
+        """
+        return EntityLoader._get_entity_codes(FINANCIAL, (3, 4), include_aliases)
 
     def get_entity(self) -> Optional[HolidayBase]:
         """Return lazy-loaded entity."""
@@ -237,24 +236,6 @@ class EntityLoader:
                         break
 
     @staticmethod
-    def get_country_codes(include_aliases: bool = True) -> Iterable[str]:
-        """Get supported country codes.
-
-        :param include_aliases:
-            Whether to include entity aliases (e.g. UK for GB).
-        """
-        return EntityLoader._get_entity_codes(COUNTRIES, 2, include_aliases)
-
-    @staticmethod
-    def get_financial_codes(include_aliases: bool = True) -> Iterable[str]:
-        """Get supported financial codes.
-
-        :param include_aliases:
-            Whether to include entity aliases(e.g. TAR for ECB, XNYS for NYSE).
-        """
-        return EntityLoader._get_entity_codes(FINANCIAL, (3, 4), include_aliases)
-
-    @staticmethod
     def load(prefix: str, scope: Dict) -> None:
         """Load country or financial entities."""
         entity_mapping = COUNTRIES if prefix == "countries" else FINANCIAL
@@ -265,3 +246,22 @@ class EntityLoader:
                     for entity in entities
                 }
             )
+
+    def __call__(self, *args, **kwargs) -> HolidayBase:
+        """Create a new instance of a lazy-loaded entity."""
+        cls = self.get_entity()
+        return cls(*args, **kwargs)  # type: ignore[misc, operator]
+
+    def __getattr__(self, name: str) -> Optional[Any]:
+        """Return attribute of a lazy-loaded entity."""
+        cls = self.get_entity()
+        return getattr(cls, name)
+
+    @staticmethod
+    def get_country_codes(include_aliases: bool = True) -> Iterable[str]:
+        """Get supported country codes.
+
+        :param include_aliases:
+            Whether to include entity aliases (e.g. UK for GB).
+        """
+        return EntityLoader._get_entity_codes(COUNTRIES, 2, include_aliases)
