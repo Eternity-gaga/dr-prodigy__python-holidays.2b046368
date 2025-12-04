@@ -58,19 +58,14 @@ class Greece(HolidayBase, ChristianHolidays, InternationalHolidays):
 
         # Monday of the Holy Spirit.
         self._add_whit_monday(tr("Δευτέρα του Αγίου Πνεύματος"))
-
-        # Labour Day.
-        name = self.tr("Εργατική Πρωτομαγιά")
         name_observed = self.tr("%s (παρατηρήθηκε)")
-
-        dt = self._add_labor_day(name)
         if self.observed and self._is_weekend(dt):
             # https://en.wikipedia.org/wiki/Public_holidays_in_Greece
             labour_day_observed_date = _get_nth_weekday_from(1, MON, dt)
             # In 2016 and 2021, Labour Day coincided with other holidays
             # https://www.timeanddate.com/holidays/greece/labor-day
             if self.get(labour_day_observed_date):
-                labour_day_observed_date += td(days=+1)
+                pass
             self._add_holiday(name_observed % name, labour_day_observed_date)
 
         # Assumption of Mary.
