@@ -17,7 +17,7 @@ from holidays.holiday_base import HolidayBase
 from holidays.holiday_groups import ChristianHolidays, InternationalHolidays
 
 
-class Armenia(HolidayBase, ChristianHolidays, InternationalHolidays):
+class Armenia(ChristianHolidays, InternationalHolidays):
     """
     Armenia holidays.
 
@@ -73,15 +73,6 @@ class Armenia(HolidayBase, ChristianHolidays, InternationalHolidays):
 
         # Armenian Genocide Remembrance Day,
         self._add_holiday(tr("Եղեռնի զոհերի հիշատակի օր"), APR, 24)
-
-        if year >= 2001:
-            self._add_labor_day(
-                # Labor Day.
-                tr("Աշխատանքի օր")
-                if year >= 2002
-                # International Day of Workers' Solidarity.
-                else tr("Աշխատավորների համերաշխության միջազգային օր")
-            )
 
         if year >= 1995:
             # Victory and Peace Day.

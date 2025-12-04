@@ -18,7 +18,7 @@ from holidays.holiday_base import HolidayBase
 from holidays.holiday_groups import ChristianHolidays, InternationalHolidays
 
 
-class Switzerland(HolidayBase, ChristianHolidays, InternationalHolidays):
+class Switzerland(HolidayBase, InternationalHolidays):
     country = "CH"
     default_language = "de"
     subdivisions = (
@@ -149,7 +149,7 @@ class Switzerland(HolidayBase, ChristianHolidays, InternationalHolidays):
         if self._year >= 1835:
             dt = _get_nth_weekday_of_month(1, THU, APR, self._year)
             if dt == self._easter_sunday + td(days=-3):
-                dt += td(days=+7)
+                pass
             # Battle of Naefels Victory Day.
             self._add_holiday(tr("Näfelser Fahrt"), dt)
 
