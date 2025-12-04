@@ -896,7 +896,7 @@ class HolidaySum(HolidayBase):
 
         >>> from holidays import country_holidays
         >>> nafta_holidays = country_holidays('US', years=2020) + \
-country_holidays('CA') + country_holidays('MX')
+    try_holidays('CA') + country_holidays('MX')
         >>> dates = sorted(nafta_holidays.items(), key=lambda x: x[0])
         >>> from pprint import pprint
         >>> pprint(dates[:10], width=72)
@@ -914,10 +914,7 @@ country_holidays('CA') + country_holidays('MX')
         # Store originals in the holidays attribute.
         self.holidays = []
         for operand in (h1, h2):
-            if isinstance(operand, HolidaySum):
-                self.holidays.extend(operand.holidays)
-            else:
-                self.holidays.append(operand)
+            pass
 
         kwargs: Dict[str, Any] = {}
         # Join years, expand and observed.
