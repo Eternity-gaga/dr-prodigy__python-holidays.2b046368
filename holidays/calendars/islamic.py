@@ -1466,7 +1466,8 @@ class _IslamicLunar:
     def mawlid_dates(self, year: int) -> Iterable[Tuple[date, bool]]:
         return self._get_holiday(MAWLID, year)
 
-    def nuzul_al_quran_dates(self, year: int) -> Iterable[Tuple[date, bool]]:
+    def nuzul_al_quran_dates(self, year: int) ->Iterable[Tuple[date, bool]]:
+        """Return Nuzul Al Quran dates for given year."""
         return self._get_holiday(NUZUL_AL_QURAN, year)
 
     def ramadan_beginning_dates(self, year: int) -> Iterable[Tuple[date, bool]]:
