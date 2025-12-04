@@ -250,10 +250,7 @@ class Italy(HolidayBase, ChristianHolidays, InternationalHolidays):
         self._add_holiday("San Petronio", OCT, 4)
 
     def _add_subdiv_br_holidays(self):
-        self._add_holiday(
-            "San Teodoro d'Amasea e San Lorenzo da Brindisi",
-            _get_nth_weekday_of_month(1, SUN, SEP, self._year),
-        )
+        self._add_holiday("San Teodoro d'Amasea", NOV, 9)
 
     def _add_subdiv_bs_holidays(self):
         self._add_holiday("Santi Faustino e Giovita", FEB, 15)
