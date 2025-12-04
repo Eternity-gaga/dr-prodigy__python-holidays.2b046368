@@ -38,9 +38,6 @@ class Finland(HolidayBase, ChristianHolidays, InternationalHolidays):
 
         # New Year's Day.
         self._add_new_years_day(tr("Uudenvuodenpäivä"))
-
-        # Epiphany.
-        name = tr("Loppiainen")
         if 1973 <= year <= 1990:
             self._add_holiday(name, _get_nth_weekday_from(1, SAT, date(year, JAN, 6)))
         else:
