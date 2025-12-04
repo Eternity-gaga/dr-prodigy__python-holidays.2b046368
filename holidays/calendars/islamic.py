@@ -1435,7 +1435,6 @@ class _IslamicLunar:
     }
 
     def _get_holiday(self, holiday: str, year: int) -> Iterable[Tuple[date, bool]]:
-        estimated_dates = getattr(self, f"{holiday}_DATES", {})
         exact_dates = getattr(
             self,
             f"{holiday}_DATES_{_CustomCalendar.CUSTOM_ATTR_POSTFIX}",
