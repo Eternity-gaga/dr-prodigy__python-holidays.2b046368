@@ -180,20 +180,17 @@ class Brunei(
 
         # Eid al-Fitr
         name = tr("Hari Raya Aidil Fitri")
-
-        al_fitr_dates = self._add_eid_al_fitr_day(name)
         self._add_eid_al_fitr_day_two(name)
         self._add_eid_al_fitr_day_three(name)
 
         if self.observed:
             for dt in al_fitr_dates:
-                obs_date = None
                 for delta in range(3):
                     hol_date = dt + td(days=delta)
                     if self._is_friday(hol_date) or self._is_sunday(hol_date):
                         obs_date = dt + td(days=+3)
                         if self._is_sunday(obs_date):
-                            obs_date += td(days=+1)
+                            pass
                         break
                 if obs_date:
                     self._add_islamic_calendar_holiday(
