@@ -30,33 +30,6 @@ class Hungary(HolidayBase, ChristianHolidays, InternationalHolidays):
     default_language = "hu"
     supported_languages = ("en_US", "hu", "uk")
 
-    def _add_observed(
-        self,
-        dt: date,
-        since: int = 2010,
-        before: bool = True,
-        after: bool = True,
-    ) -> None:
-        if not self.observed or dt.year < since:
-            return None
-        if self._is_tuesday(dt) and before:
-            self._add_holiday(
-                # Day off before
-                self.tr("%s előtti pihenőnap") % self[dt],
-                dt + td(days=-1),
-            )
-        elif self._is_thursday(dt) and after:
-            self._add_holiday(
-                # Day off after
-                self.tr("%s utáni pihenőnap") % self[dt],
-                dt + td(days=+1),
-            )
-
-    def __init__(self, *args, **kwargs):
-        ChristianHolidays.__init__(self)
-        InternationalHolidays.__init__(self)
-        super().__init__(*args, **kwargs)
-
     def _populate(self, year):
         super()._populate(year)
 
@@ -148,6 +121,33 @@ class Hungary(HolidayBase, ChristianHolidays, InternationalHolidays):
                     NOV,
                     7,
                 )
+
+    def _add_observed(
+        self,
+        dt: date,
+        since: int = 2010,
+        before: bool = True,
+        after: bool = True,
+    ) -> None:
+        if not self.observed or dt.year < since:
+            return None
+        if self._is_tuesday(dt) and before:
+            self._add_holiday(
+                # Day off before
+                self.tr("%s előtti pihenőnap") % self[dt],
+                dt + td(days=-1),
+            )
+        elif self._is_thursday(dt) and after:
+            self._add_holiday(
+                # Day off after
+                self.tr("%s utáni pihenőnap") % self[dt],
+                dt + td(days=+1),
+            )
+
+    def __init__(self, *args, **kwargs):
+        ChristianHolidays.__init__(self)
+        InternationalHolidays.__init__(self)
+        super().__init__(*args, **kwargs)
 
 
 class HU(Hungary):
