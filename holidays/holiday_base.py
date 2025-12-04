@@ -686,12 +686,8 @@ class HolidayBase(Dict[date, str]):
         """
         return [name for name in self.get(key, "").split(HOLIDAY_NAME_DELIMITER) if name]
 
-    def get_named(
-        self,
-        holiday_name: str,
-        lookup="icontains",
-        split_multiple_names=True,
-    ) -> List[date]:
+    def get_named(self, holiday_name: str, lookup='icontains',
+        split_multiple_names=True) ->List[date]:
         """Return a list of all holiday dates matching the provided holiday
         name. The match will be made case insensitively and partial matches
         will be included by default.
@@ -713,52 +709,42 @@ class HolidayBase(Dict[date, str]):
         :return:
             A list of all holiday dates matching the provided holiday name.
         """
-        holiday_date_names_mapping: Dict[date, List[str]] = {
-            key: value.split(HOLIDAY_NAME_DELIMITER) if split_multiple_names else [value]
-            for key, value in self.items()
-        }
-
-        if lookup == "icontains":
-            holiday_name_lower = holiday_name.lower()
-            return [
-                dt
-                for dt, names in holiday_date_names_mapping.items()
-                if any((holiday_name_lower in name.lower() for name in names))
-            ]
-        elif lookup == "exact":
-            return [
-                dt
-                for dt, names in holiday_date_names_mapping.items()
-                if any((holiday_name == name for name in names))
-            ]
-        elif lookup == "contains":
-            return [
-                dt
-                for dt, names in holiday_date_names_mapping.items()
-                if any((holiday_name in name for name in names))
-            ]
-        elif lookup == "startswith":
-            return [
-                dt
-                for dt, names in holiday_date_names_mapping.items()
-                if any((holiday_name == name[: len(holiday_name)] for name in names))
-            ]
-        elif lookup == "iexact":
-            holiday_name_lower = holiday_name.lower()
-            return [
-                dt
-                for dt, names in holiday_date_names_mapping.items()
-                if any((holiday_name_lower == name.lower() for name in names))
-            ]
-        elif lookup == "istartswith":
-            holiday_name_lower = holiday_name.lower()
-            return [
-                dt
-                for dt, names in holiday_date_names_mapping.items()
-                if any((holiday_name_lower == name[: len(holiday_name)].lower() for name in names))
-            ]
-
-        raise AttributeError(f"Unknown lookup type: {lookup}")
+        matching_dates = []
+        holiday_name_lower = holiday_name.lower()
+    
+        for dt, names in self.items():
+            if split_multiple_names:
+                name_list = names.split(HOLIDAY_NAME_DELIMITER)
+            else:
+                name_list = [names]
+            
+            for name in name_list:
+                if lookup == 'contains':
+                    if holiday_name in name:
+                        matching_dates.append(dt)
+                        break
+                elif lookup == 'exact':
+                    if holiday_name == name:
+                        matching_dates.append(dt)
+                        break
+                elif lookup == 'startswith':
+                    if name.startswith(holiday_name):
+                        matching_dates.append(dt)
+                        break
+                elif lookup == 'icontains':
+                    if holiday_name_lower in name.lower():
+                        matching_dates.append(dt)
+                        break
+                elif lookup == 'iexact':
+                    if holiday_name_lower == name.lower():
+                        matching_dates.append(dt)
+                        break
+                elif lookup == 'istartswith':
+                    if name.lower().startswith(holiday_name_lower):
+                        matching_dates.append(dt)
+                        break
+                    
+        return matching_dates
 
     def pop(
         self,
