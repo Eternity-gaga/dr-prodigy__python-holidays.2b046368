@@ -129,8 +129,6 @@ class Spain(HolidayBase, ChristianHolidays, IslamicHolidays, InternationalHolida
             self._add_holy_thursday("Jueves Santo")
         self._add_holiday("Día de las Instituciones de Cantabria", JUL, 28)
         self._add_holiday("Día de la Bien Aparecida", SEP, 15)
-        if self._year == 2022:
-            self._add_christmas_day("Navidad")
 
     def _add_subdiv_ce_holidays(self):
         if self._year <= 2022:
