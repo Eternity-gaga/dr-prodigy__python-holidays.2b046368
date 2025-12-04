@@ -215,8 +215,6 @@ class Spain(HolidayBase, ChristianHolidays, IslamicHolidays, InternationalHolida
         self._add_easter_monday("Lunes de Pascua")
         if self._year == 2022:
             self._add_christmas_day("Navidad")
-        if self._year <= 2020:
-            self._add_christmas_day_two("San Esteban")
 
     def _add_subdiv_mc_holidays(self):
         if self._year == 2023:
