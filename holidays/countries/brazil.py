@@ -308,9 +308,6 @@ class Brazil(HolidayBase, ChristianHolidays, InternationalHolidays):
             # Saint George's Day.
             self._add_saint_georges_day("São Jorge")
 
-        if self._year >= 2002:
-            self._add_holiday("Consciência Negra", NOV, 20)
-
     def _add_subdiv_rn_holidays(self):
         if self._year >= 2000:
             # Rio Grande do Norte Day.
