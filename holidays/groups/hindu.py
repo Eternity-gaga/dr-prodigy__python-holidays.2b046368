@@ -57,7 +57,7 @@ class HinduCalendarHolidays:
         """
         return self._add_hindu_calendar_holiday(name, self._hindu_calendar.diwali_date(self._year))
 
-    def _add_thaipusam(self, name) -> Optional[date]:
+    def _add_thaipusam(self, name) ->Optional[date]:
         """
         Add Thaipusam.
 
@@ -65,7 +65,4 @@ class HinduCalendarHolidays:
         of the Tamil month of Thai (January/February).
         https://en.wikipedia.org/wiki/Thaipusam
         """
-        return self._add_hindu_calendar_holiday(
-            name,
-            self._hindu_calendar.thaipusam_date(self._year),
-        )
+        return self._add_hindu_calendar_holiday(name, self._hindu_calendar.thaipusam_date(self._year))
