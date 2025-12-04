@@ -598,7 +598,6 @@ class HolidayBase(Dict[date, str]):
                 )
         elif len(args) == 3:
             name, month, day = args
-            dt = date(self._year, month, day)
         else:
             raise TypeError("Incorrect number of arguments.")
 
