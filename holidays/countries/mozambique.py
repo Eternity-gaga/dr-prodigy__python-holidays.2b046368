@@ -32,33 +32,42 @@ class Mozambique(HolidayBase, ChristianHolidays, InternationalHolidays):
             self._add_holiday("%s (PONTE)" % self[dt], dt + td(days=+1))
 
     def _populate(self, year):
+        """TODO: Implement this function"""
         if year <= 1974:
-            return None
+            return
 
         super()._populate(year)
 
-        self._add_observed(self._add_new_years_day("Ano novo"))
+        # New Year's Day
+        self._add_observed(self._add_new_years_day("Ano Novo"))
 
-        self._add_good_friday("Sexta-feira Santa")
-
-        self._add_carnival_tuesday("Carnaval")
-
+        # Heroes' Day
         self._add_observed(self._add_holiday("Dia dos Heróis Moçambicanos", FEB, 3))
 
+        # Women's Day
         self._add_observed(self._add_holiday("Dia da Mulher Moçambicana", APR, 7))
 
-        self._add_observed(self._add_holiday("Dia Mundial do Trabalho", MAY, 1))
+        # Workers' Day
+        self._add_observed(self._add_labor_day("Dia Internacional dos Trabalhadores"))
 
+        # Independence Day
         self._add_observed(self._add_holiday("Dia da Independência Nacional", JUN, 25))
 
+        # Victory Day
         self._add_observed(self._add_holiday("Dia da Vitória", SEP, 7))
 
+        # Armed Forces Day
         self._add_observed(self._add_holiday("Dia das Forças Armadas", SEP, 25))
 
-        if year >= 1993:
-            self._add_observed(self._add_holiday("Dia da Paz e Reconciliação", OCT, 4))
+        # Peace and Reconciliation Day
+        self._add_observed(self._add_holiday("Dia da Paz e Reconciliação", OCT, 4))
 
-        self._add_observed(self._add_christmas_day("Dia de Natal e da Família"))
+        # Family Day
+        self._add_observed(self._add_holiday("Dia da Família", DEC, 25))
+
+        # Add Christian holidays
+        self._add_good_friday("Sexta-feira Santa")
+        self._add_easter_monday("Segunda-feira de Páscoa")
 
 
 class MZ(Mozambique):
