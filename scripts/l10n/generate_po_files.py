@@ -65,39 +65,6 @@ class POGenerator:
         locale_path = Path("holidays/locale")
         pot_path = locale_path / "pot"
         pot_path.mkdir(exist_ok=True)
-        for country_code in sorted(country_code_info_mapping.keys()):
-            default_language, class_file_path = country_code_info_mapping[country_code]
-            pot_file_path = pot_path / f"{country_code}.pot"
-            # Create .pot file.
-            create_pot_file(
-                (
-                    f"{class_file_path}",
-                    "-k",
-                    "tr",
-                    "-o",
-                    f"{pot_file_path}",
-                    "--package-name",
-                    "Python Holidays",
-                    "--package-version",
-                    package_version,
-                    "--width",
-                    "80",
-                ),
-                standalone_mode=False,
-            )
-
-            # Create country default .po file from the .pot file.
-            po_directory = locale_path / default_language / "LC_MESSAGES"
-            po_directory.mkdir(parents=True, exist_ok=True)
-            po_file_path = po_directory / f"{country_code}.po"
-            if not po_file_path.exists():
-                po_file = pofile(pot_file_path)
-                po_file.metadata["Language"] = default_language
-                po_file.save(po_file_path)
-
-            # Update all .po files.
-            for po_file_path in locale_path.rglob(f"{country_code}.po"):
-                self.update_po_file(po_file_path, pot_file_path, package_version)
 
     @staticmethod
     def run():
