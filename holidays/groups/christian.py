@@ -239,7 +239,7 @@ class ChristianHolidays:
             self.__get_christmas_day(calendar) + td(days=+2),
         )
 
-    def _add_christmas_eve(self, name, calendar=None) -> date:
+    def _add_christmas_eve(self, name, calendar=None) ->date:
         """
         Add Christmas Eve.
 
