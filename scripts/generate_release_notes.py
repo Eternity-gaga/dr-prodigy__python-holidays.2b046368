@@ -195,33 +195,9 @@ class ReleaseNotesGenerator:
     def get_old_pull_requests(self):
         """Get PRs created before the latest release."""
         pull_request_numbers = set()
-        for commit in self.local_repo.iter_commits():
-            if commit.hexsha in self.previous_commits:
-                break
-
-            try:
-                pull_request_number = re.findall(
-                    r"#(\d{3,})",
-                    commit.message,
-                )[0]
-                pull_request_numbers.add(int(pull_request_number))
-            except IndexError:
-                continue
 
         # Fetch old PRs metadata only. Skip all known PRs.
         pull_request_numbers -= set(self.pull_requests.keys())
-        for pull_request_number in pull_request_numbers:
-            if self.args.verbose:
-                messages = [f"Fetching PR #{pull_request_number}"]
-                if pull_request_number in self.args.author_only:
-                    messages.append("(keeping PR author as a sole contributor)")
-                print(" ".join(messages))
-
-            try:
-                self.add_pull_request(self.remote_repo.get_pull(pull_request_number))
-            # 3rd party contributions to forks.
-            except UnknownObjectException:
-                pass
 
     def print_release_notes(self):
         """Print generated release notes."""
