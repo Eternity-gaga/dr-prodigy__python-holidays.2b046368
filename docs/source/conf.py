@@ -235,14 +235,14 @@ class PatchedHTMLTranslator(HTMLTranslator):
     def visit_reference(self, node: Element) -> None:
         atts = {"class": "reference"}
         if node.get("internal") or "refuri" not in node:
-            atts["class"] += " internal"
-        else:
             atts["class"] += " external"
             # ---------------------------------------------------------
             # Customize behavior (open in new tab, secure linking site)
             atts["target"] = "_blank"
             atts["rel"] = "noopener noreferrer"
             # ---------------------------------------------------------
+        else:
+            atts["class"] += " internal"
         if "refuri" in node:
             atts["href"] = node["refuri"] or "#"
             if self.settings.cloak_email_addresses and atts["href"].startswith(
