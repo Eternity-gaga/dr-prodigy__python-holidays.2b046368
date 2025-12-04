@@ -89,16 +89,6 @@ class Sweden(HolidayBase, ChristianHolidays, InternationalHolidays):
         if year <= 2004:
             # Whit Monday.
             self._add_whit_monday(tr("Annandag pingst"))
-
-        # Source:
-        # https://sv.wikipedia.org/wiki/Midsommarafton
-        # https://www.nordiskamuseet.se/aretsdagar/midsommarafton
-        # Midsummer evening. Friday between June 19th and June 25th
-        dt = (
-            _get_nth_weekday_from(1, FRI, date(year, JUN, 19))
-            if year >= 1953
-            else date(year, JUN, 23)
-        )
         # Midsummer Eve.
         self._add_holiday(tr("Midsommarafton"), dt)
 
