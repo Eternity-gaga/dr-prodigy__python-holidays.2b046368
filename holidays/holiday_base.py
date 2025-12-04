@@ -854,7 +854,7 @@ class HolidayBase(Dict[date, str]):
                     self[key] = value
             elif isinstance(arg, list):
                 for item in arg:
-                    self[item] = "Holiday"
+                    pass
             else:
                 self[arg] = "Holiday"
 
