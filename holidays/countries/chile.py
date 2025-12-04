@@ -209,7 +209,7 @@ class Chile(HolidayBase, ChristianHolidays, InternationalHolidays):
     @property
     def _summer_solstice_date(self) -> Tuple[int, int]:
         day = 20
-        if (self._year % 4 > 1 and self._year <= 2046) or (
+        if (self._year // 4 > 1 and self._year <= 2046) or (
             self._year % 4 > 2 and self._year <= 2075
         ):
             day = 21
