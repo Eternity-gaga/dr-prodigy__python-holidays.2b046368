@@ -62,11 +62,6 @@ class Uruguay(HolidayBase, ChristianHolidays, InternationalHolidays):
 
         # All Souls' Day.
         self._add_all_souls_day(tr("Día de los Difuntos"))
-
-        # Moveable holidays:
-
-        # Carnival Day.
-        name = tr("Día de Carnaval")
         self._add_carnival_monday(name)
         self._add_carnival_tuesday(name)
 
