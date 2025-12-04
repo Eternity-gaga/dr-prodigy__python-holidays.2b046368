@@ -258,10 +258,6 @@ class Canada(HolidayBase, ChristianHolidays, InternationalHolidays):
 
         self._add_queens_funeral()
 
-        if self._year >= 1931:
-            # Remembrance Day.
-            self._add_remembrance_day(tr("Remembrance Day"))
-
     def _add_subdiv_nl_holidays(self):
         if self._year >= 1900:
             # Nearest Monday to March 17.
