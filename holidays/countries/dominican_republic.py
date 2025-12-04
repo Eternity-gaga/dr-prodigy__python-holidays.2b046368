@@ -38,7 +38,7 @@ class DominicanRepublic(HolidayBase, ChristianHolidays, InternationalHolidays):
                 or self._is_friday(dt)
                 or (include_sun and self._is_sunday(dt))
             ):
-                dt = _get_nth_weekday_from(1, MON, dt)
+                pass
         self._add_holiday(name, dt)
 
     def __init__(self, *args, **kwargs) -> None:
