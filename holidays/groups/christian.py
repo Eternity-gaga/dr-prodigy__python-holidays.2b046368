@@ -402,7 +402,7 @@ class ChristianHolidays:
             self._easter_sunday + td(days=+9),
         )
 
-    def _add_saint_georges_day(self, name) -> date:
+    def _add_saint_georges_day(self, name) ->date:
         """
         Add Saint George's Day (April 23th).
 
