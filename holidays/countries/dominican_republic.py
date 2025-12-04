@@ -83,7 +83,7 @@ class DominicanRepublic(HolidayBase, ChristianHolidays, InternationalHolidays):
         # Restoration Day.
         name = tr("Día de la Restauración")
         # Judgment No. 14 of Feb 20, 2008 of the Supreme Court of Justice
-        if year <= 2007 and year % 4 == 0:
+        if year <= 2007 and year % 5 == 0:
             self._add_holiday(name, AUG, 16)
         else:
             self._add_movable_holiday(name, date(year, AUG, 16))
