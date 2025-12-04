@@ -75,10 +75,109 @@ class Portugal(HolidayBase, ChristianHolidays, InternationalHolidays):
     )
     supported_languages = ("en_US", "pt_PT")
 
+    def _add_subdiv_10_holidays(self):
+        self._add_holiday(tr("Dia do Município de Leiria"), MAY, 22)
+
+    def _add_subdiv_05_holidays(self):
+        self._add_holiday(
+            tr("Dia de Nossa Senhora de Mércoles"),
+            self._easter_sunday + td(days=+16),
+        )
+
+    def _add_subdiv_15_holidays(self):
+        self._add_holiday(tr("Dia de Bocage"), SEP, 15)
+
+    def _add_subdiv_18_holidays(self):
+        self._add_holiday(tr("Dia de São Mateus"), SEP, 21)
+
+    def _add_subdiv_14_holidays(self):
+        self._add_saint_josephs_day(tr("Dia de São José"))
+
+    def _add_subdiv_08_holidays(self):
+        self._add_holiday(tr("Dia do Município de Faro"), SEP, 7)
+
+    def _add_subdiv_03_holidays(self):
+        self._add_holiday(tr("Dia de São João"), JUN, 24)
+
+    def _add_subdiv_06_holidays(self):
+        self._add_holiday(tr("Dia de Santa Isabel"), JUL, 4)
+
+    def _add_subdiv_07_holidays(self):
+        self._add_holiday(tr("Dia de São Pedro"), JUN, 29)
+
+    def _add_subdiv_11_holidays(self):
+        self._add_holiday(tr("Dia de Santo António"), JUN, 13)
+
+    def _add_subdiv_13_holidays(self):
+        self._add_holiday(tr("Dia de São João"), JUN, 24)
+
+    def _add_subdiv_01_holidays(self):
+        self._add_holiday(tr("Dia de Santa Joana"), MAY, 12)
+
+    def _add_subdiv_09_holidays(self):
+        self._add_holiday(tr("Dia do Município da Guarda"), NOV, 27)
+
+    def _add_subdiv_30_holidays(self):
+        if 1979 <= self._year <= 1988:
+            self._add_holiday(tr("Dia da Região Autónoma da Madeira"), JUL, 1)
+        elif self._year >= 1989:
+            self._add_holiday(
+                tr("Dia da Região Autónoma da Madeira e das Comunidades Madeirenses"),
+                JUL,
+                1,
+            )
+
+        if self._year >= 2002:
+            self._add_holiday(tr("Primeira Oitava"), DEC, 26)
+
+    def _add_subdiv_17_holidays(self):
+        self._add_holiday(tr("Dia de Santo António"), JUN, 13)
+
+    def _add_subdiv_16_holidays(self):
+        self._add_holiday(tr("Dia de Nossa Senhora da Agonia"), AUG, 20)
+
+    def _add_subdiv_12_holidays(self):
+        self._add_holiday(tr("Dia do Município de Portalegre"), MAY, 23)
+
     def __init__(self, *args, **kwargs) -> None:
         ChristianHolidays.__init__(self)
         InternationalHolidays.__init__(self)
         super().__init__(*args, **kwargs)
+
+    def _add_subdiv_04_holidays(self):
+        self._add_holiday(tr("Dia de Nossa Senhora das Graças"), AUG, 22)
+
+    def _add_subdiv_20_holidays(self):
+        if self._year >= 1981:
+            self._add_holiday(
+                tr("Dia da Região Autónoma dos Açores"),
+                self._easter_sunday + td(days=+50),
+            )
+
+    def _add_subdiv_holidays(self):
+        if self._year >= 1911:
+            super()._add_subdiv_holidays()
+
+    def _add_subdiv_ext_holidays(self):
+        """
+        Adds extended days that most people have as a bonus from their
+        companies:
+
+        - Carnival
+        - the day before and after xmas
+        - the day before the new year
+        - Lisbon's city holiday
+        """
+
+        # TODO: add bridging days:
+        # - get Holidays that occur on Tuesday  and add Monday (-1 day)
+        # - get Holidays that occur on Thursday and add Friday (+1 day)
+
+        self._add_carnival_monday(tr("Carnaval"))
+        self._add_christmas_eve(tr("Véspera de Natal"))
+        self._add_christmas_day_two(tr("26 de Dezembro"))
+        self._add_new_years_eve(tr("Véspera de Ano Novo"))
+        self._add_holiday(tr("Dia de Santo António"), JUN, 13)
 
     def _populate(self, year):
         super()._populate(year)
@@ -123,107 +222,8 @@ class Portugal(HolidayBase, ChristianHolidays, InternationalHolidays):
         self._add_immaculate_conception_day(tr("Imaculada Conceição"))
         self._add_christmas_day(tr("Dia de Natal"))
 
-    def _add_subdiv_holidays(self):
-        if self._year >= 1911:
-            super()._add_subdiv_holidays()
-
-    def _add_subdiv_ext_holidays(self):
-        """
-        Adds extended days that most people have as a bonus from their
-        companies:
-
-        - Carnival
-        - the day before and after xmas
-        - the day before the new year
-        - Lisbon's city holiday
-        """
-
-        # TODO: add bridging days:
-        # - get Holidays that occur on Tuesday  and add Monday (-1 day)
-        # - get Holidays that occur on Thursday and add Friday (+1 day)
-
-        self._add_carnival_monday(tr("Carnaval"))
-        self._add_christmas_eve(tr("Véspera de Natal"))
-        self._add_christmas_day_two(tr("26 de Dezembro"))
-        self._add_new_years_eve(tr("Véspera de Ano Novo"))
-        self._add_holiday(tr("Dia de Santo António"), JUN, 13)
-
-    def _add_subdiv_01_holidays(self):
-        self._add_holiday(tr("Dia de Santa Joana"), MAY, 12)
-
     def _add_subdiv_02_holidays(self):
         self._add_ascension_thursday(tr("Quinta-feira da Ascensão"))
-
-    def _add_subdiv_03_holidays(self):
-        self._add_holiday(tr("Dia de São João"), JUN, 24)
-
-    def _add_subdiv_04_holidays(self):
-        self._add_holiday(tr("Dia de Nossa Senhora das Graças"), AUG, 22)
-
-    def _add_subdiv_05_holidays(self):
-        self._add_holiday(
-            tr("Dia de Nossa Senhora de Mércoles"),
-            self._easter_sunday + td(days=+16),
-        )
-
-    def _add_subdiv_06_holidays(self):
-        self._add_holiday(tr("Dia de Santa Isabel"), JUL, 4)
-
-    def _add_subdiv_07_holidays(self):
-        self._add_holiday(tr("Dia de São Pedro"), JUN, 29)
-
-    def _add_subdiv_08_holidays(self):
-        self._add_holiday(tr("Dia do Município de Faro"), SEP, 7)
-
-    def _add_subdiv_09_holidays(self):
-        self._add_holiday(tr("Dia do Município da Guarda"), NOV, 27)
-
-    def _add_subdiv_10_holidays(self):
-        self._add_holiday(tr("Dia do Município de Leiria"), MAY, 22)
-
-    def _add_subdiv_11_holidays(self):
-        self._add_holiday(tr("Dia de Santo António"), JUN, 13)
-
-    def _add_subdiv_12_holidays(self):
-        self._add_holiday(tr("Dia do Município de Portalegre"), MAY, 23)
-
-    def _add_subdiv_13_holidays(self):
-        self._add_holiday(tr("Dia de São João"), JUN, 24)
-
-    def _add_subdiv_14_holidays(self):
-        self._add_saint_josephs_day(tr("Dia de São José"))
-
-    def _add_subdiv_15_holidays(self):
-        self._add_holiday(tr("Dia de Bocage"), SEP, 15)
-
-    def _add_subdiv_16_holidays(self):
-        self._add_holiday(tr("Dia de Nossa Senhora da Agonia"), AUG, 20)
-
-    def _add_subdiv_17_holidays(self):
-        self._add_holiday(tr("Dia de Santo António"), JUN, 13)
-
-    def _add_subdiv_18_holidays(self):
-        self._add_holiday(tr("Dia de São Mateus"), SEP, 21)
-
-    def _add_subdiv_20_holidays(self):
-        if self._year >= 1981:
-            self._add_holiday(
-                tr("Dia da Região Autónoma dos Açores"),
-                self._easter_sunday + td(days=+50),
-            )
-
-    def _add_subdiv_30_holidays(self):
-        if 1979 <= self._year <= 1988:
-            self._add_holiday(tr("Dia da Região Autónoma da Madeira"), JUL, 1)
-        elif self._year >= 1989:
-            self._add_holiday(
-                tr("Dia da Região Autónoma da Madeira e das Comunidades Madeirenses"),
-                JUL,
-                1,
-            )
-
-        if self._year >= 2002:
-            self._add_holiday(tr("Primeira Oitava"), DEC, 26)
 
 
 class PT(Portugal):
