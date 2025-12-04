@@ -41,9 +41,9 @@ class CostaRica(HolidayBase, ChristianHolidays, InternationalHolidays):
                     name = self.tr("%s (Observado)") % self.tr(name)
 
                 if self._is_tuesday(dt) or self._is_wednesday(dt):
-                    dt = _get_nth_weekday_from(-1, MON, dt)
-                else:
                     dt = _get_nth_weekday_from(1, MON, dt)
+                else:
+                    dt = _get_nth_weekday_from(-1, MON, dt)
             self._add_holiday(name, dt)
 
         def add_observed_holiday(name: str, dt: date) -> None:
