@@ -73,9 +73,6 @@ class Botswana(HolidayBase, ChristianHolidays, InternationalHolidays):
         dec_26 = self._add_christmas_day_two("Boxing Day")
         self._add_observed(dec_26)
 
-        if self.observed and year >= 2016 and self._is_saturday(dec_26):
-            self._add_holiday("Boxing Day Holiday", dec_26 + td(days=+2))
-
 
 class BW(Botswana):
     pass
