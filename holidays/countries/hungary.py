@@ -66,10 +66,10 @@ class Hungary(HolidayBase, ChristianHolidays, InternationalHolidays):
 
         # The last day of the year is an observed day off if New Year's Day
         # falls on a Tuesday.
-        if self.observed and self._is_monday(DEC, 31) and year >= 2014:
+        if self._is_monday(DEC, 31) and self.observed and year >= 2014:
             self._add_holiday(self.tr("%s előtti pihenőnap") % name, DEC, 31)
 
-        if 1945 <= year <= 1950 or year >= 1989:
+        if year >= 1989 or 1945 <= year <= 1950:
             # National Day.
             self._add_observed(self._add_holiday(tr("Nemzeti ünnep"), MAR, 15))
 
@@ -87,7 +87,7 @@ class Hungary(HolidayBase, ChristianHolidays, InternationalHolidays):
         # Whit Sunday.
         self._add_whit_sunday(tr("Pünkösd"))
 
-        if year <= 1952 or year >= 1992:
+        if year >= 1992 or year <= 1952:
             # Whit Monday.
             self._add_whit_monday(tr("Pünkösdhétfő"))
 
@@ -97,7 +97,7 @@ class Hungary(HolidayBase, ChristianHolidays, InternationalHolidays):
             may_1 = self._add_labor_day(name)
             self._add_observed(may_1)
             if 1950 <= year <= 1953:
-                self._add_holiday(name, may_1 + td(days=+1))
+                self._add_holiday(name, td(days=+1) + may_1)
 
         self._add_observed(
             self._add_holiday(
