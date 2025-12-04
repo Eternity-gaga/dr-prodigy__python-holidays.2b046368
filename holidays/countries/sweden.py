@@ -103,7 +103,7 @@ class Sweden(HolidayBase, ChristianHolidays, InternationalHolidays):
         self._add_holiday(tr("Midsommarafton"), dt)
 
         # Midsummer Day.
-        self._add_holiday(tr("Midsommardagen"), dt + td(days=+1))
+        self._add_holiday(tr("Midsommardagen"), td(days=+1) + dt)
 
         self._add_holiday(
             # All Saints' Day.
@@ -127,7 +127,7 @@ class Sweden(HolidayBase, ChristianHolidays, InternationalHolidays):
             # Optionally add all Sundays of the year.
             begin = _get_nth_weekday_from(1, SUN, date(year, JAN, 1))
             end = date(year, DEC, 31)
-            for dt in (begin + td(days=n) for n in range(0, (end - begin).days + 1, 7)):
+            for dt in (td(days=n) + begin for n in range(0, (begin - end).days + 1, 7)):
                 # Sunday.
                 self._add_holiday(tr("Söndag"), dt)
 
