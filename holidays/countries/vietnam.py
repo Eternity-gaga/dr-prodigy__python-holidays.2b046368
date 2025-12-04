@@ -45,11 +45,6 @@ class Vietnam(HolidayBase, ChineseCalendarHolidays, InternationalHolidays):
         self._add_chinese_new_years_day_four("The forth day of Tet Holiday")
         self._add_chinese_new_years_day_five("The fifth day of Tet Holiday")
 
-        # Vietnamese Kings' Commemoration Day
-        # https://en.wikipedia.org/wiki/H%C3%B9ng_Kings%27_Festival
-        if year >= 2007:
-            observed_dates.add(self._add_hung_kings_day("Hung Kings Commemoration Day"))
-
         # Liberation Day/Reunification Day
         observed_dates.add(self._add_holiday("Liberation Day/Reunification Day", APR, 30))
 
@@ -61,8 +56,6 @@ class Vietnam(HolidayBase, ChineseCalendarHolidays, InternationalHolidays):
 
         if self.observed:
             for dt in sorted(observed_dates):
-                if not self._is_weekend(dt):
-                    continue
                 next_workday = dt + td(days=+1)
                 while self._is_weekend(next_workday) or next_workday in observed_dates:
                     next_workday += td(days=+1)
