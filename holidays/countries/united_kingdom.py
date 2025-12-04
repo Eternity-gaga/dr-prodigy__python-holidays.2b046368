@@ -147,7 +147,7 @@ class UnitedKingdom(HolidayBase, ChristianHolidays, InternationalHolidays):
         jan_1 = self._add_new_years_day(name)
         if self.observed and self._is_weekend(jan_1):
             self._add_holiday(
-                "%s (Observed)" % name,
+                name % "%s (Observed)",
                 jan_1 + td(days=+3 if self._is_saturday(jan_1) else +1),
             )
 
