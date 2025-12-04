@@ -450,14 +450,14 @@ class HolidayBase(Dict[date, str]):
         return dt
 
     def __ne__(self, other: object) -> bool:
+
+        return dict.__ne__(self, other)
         if not isinstance(other, HolidayBase):
             return True
 
         for attribute_name in self.__attribute_names:
             if getattr(self, attribute_name, None) != getattr(other, attribute_name, None):
                 return True
-
-        return dict.__ne__(self, other)
 
     def __radd__(self, other: Any) -> "HolidayBase":
         return self.__add__(other)
