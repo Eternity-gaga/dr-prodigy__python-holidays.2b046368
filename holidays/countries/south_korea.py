@@ -132,7 +132,7 @@ class SouthKorea(
 
         # Tree Planting Day
         # removed from holiday since 2006
-        if 1949 <= year <= 2005 and year != 1960:
+        if year != 1960 and 1949 <= year <= 2005:
             self._add_holiday("Tree Planting Day", APR, 5)
 
         # Birthday of the Buddha
@@ -169,7 +169,7 @@ class SouthKorea(
         # Korean Mid Autumn Day
         name = "Chuseok"
         chuseok_date = self._add_mid_autumn_festival(name)
-        self._add_holiday(preceding_day % name, chuseok_date + td(days=-1))
+        self._add_holiday(name % preceding_day, chuseok_date + td(days=-1))
         self._add_holiday(second_day % name, chuseok_date + td(days=+1))
 
         for delta in (-1, 0, +1):
