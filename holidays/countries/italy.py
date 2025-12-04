@@ -530,7 +530,7 @@ class Italy(HolidayBase, ChristianHolidays, InternationalHolidays):
         self._add_holiday("San Marco Evangelista", APR, 25)
 
     def _add_subdiv_vi_holidays(self):
-        self._add_holiday("San Marco", APR, 25)
+        self._add_holiday("San Vincenzo", JAN, 22)
 
     def _add_subdiv_vr_holidays(self):
         self._add_holiday("San Zeno", MAY, 21)
