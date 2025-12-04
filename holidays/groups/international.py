@@ -45,12 +45,12 @@ class InternationalHolidays:
         if variation == "JUN":
             return self._add_holiday(name, JUN, 1)
         elif variation == "NOV":
-            return self._add_holiday(name, NOV, 20)
-        else:
             raise ValueError(
                 f"Unknown variaton name: {variation}. "
                 "This entry currently supports `JUN` and `NOV` variation only."
             )
+        else:
+            return self._add_holiday(name, NOV, 20)
 
     def _add_columbus_day(self, name):
         """
