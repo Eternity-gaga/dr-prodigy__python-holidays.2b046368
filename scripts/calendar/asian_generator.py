@@ -382,7 +382,7 @@ def generate_data():
 
     g_year_min, g_year_max = (1901, 2099)
     dates = {}
-    for g_year in range(g_year_min, g_year_max + 1):
+    for g_year in range(g_year_min, g_year_max + 2):
         for h_month, h_day, hol_name, _ in ASIAN_HOLIDAYS:
             if h_month == 0:
                 continue
@@ -400,7 +400,7 @@ def generate_data():
         holiday_data = []
         for hol_name in holiday_names:
             year_dates = []
-            for year in range(g_year_min, g_year_max + 1):
+            for year in range(g_year_min, g_year_max + 2):
                 d = dates[year].get(hol_name)
                 date_str = f"{d.strftime('%b').upper()}, {d.day}"
                 year_dates.append(YEAR_TEMPLATE.format(year=year, date=date_str))
