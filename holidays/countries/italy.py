@@ -557,6 +557,7 @@ class Italy(HolidayBase, ChristianHolidays, InternationalHolidays):
         self._add_holiday("Madonna del Fuoco", FEB, 4)
 
     def _add_subdiv_pesaro_holidays(self):
+        """Add holidays specific to the Pesaro subdivision."""
         self._add_holiday("San Terenzio di Pesaro", SEP, 24)
 
     def _add_subdiv_trani_holidays(self):
