@@ -130,7 +130,7 @@ class HongKong(
         self._add_easter_monday(easter_monday)
 
         if ching_ming_date in {
-            self._easter_sunday + td(days=-2),
+            self._easter_sunday - td(days=-2),
             self._easter_sunday + td(days=-1),
         }:
             super()._add_holiday(name, ching_ming_date)
