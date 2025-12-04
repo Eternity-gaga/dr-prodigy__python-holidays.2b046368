@@ -52,10 +52,35 @@ class UnitedKingdom(HolidayBase, ChristianHolidays, InternationalHolidays):
         "Wales",
     )
 
+    def _add_subdiv_nir_holidays(self):
+        # St. Patrick's Day
+        self._add_observed(self._add_holiday("St. Patrick's Day", MAR, 17))
+
+        # Easter Monday
+        self._add_easter_monday("Easter Monday")
+
+        # Battle of the Boyne
+        self._add_holiday("Battle of the Boyne", JUL, 12)
+
+        # Late Summer bank holiday (last Monday in August)
+        if self._year >= 1971:
+            self._add_holiday(
+                "Late Summer Bank Holiday",
+                _get_nth_weekday_of_month(-1, MON, AUG, self._year),
+            )
+
     def __init__(self, *args, **kwargs):
         ChristianHolidays.__init__(self)
         InternationalHolidays.__init__(self)
         super().__init__(*args, **kwargs)
+
+    def _add_subdiv_holidays(self):
+        if self.subdiv not in {"SCT", "Scotland"}:
+            # New Year's Day
+            if self._year >= 1974:
+                self._add_observed(self._add_new_years_day("New Year's Day"))
+
+        super()._add_subdiv_holidays()
 
     def _add_observed(self, dt: date, days: int = +1) -> None:
         if self.observed and self._is_weekend(dt):
@@ -105,14 +130,6 @@ class UnitedKingdom(HolidayBase, ChristianHolidays, InternationalHolidays):
         elif self.subdiv == "Wales":
             self._add_subdiv_wls_holidays()
 
-    def _add_subdiv_holidays(self):
-        if self.subdiv not in {"SCT", "Scotland"}:
-            # New Year's Day
-            if self._year >= 1974:
-                self._add_observed(self._add_new_years_day("New Year's Day"))
-
-        super()._add_subdiv_holidays()
-
     def _add_subdiv_eng_holidays(self):
         # Easter Monday
         self._add_easter_monday("Easter Monday")
@@ -124,15 +141,9 @@ class UnitedKingdom(HolidayBase, ChristianHolidays, InternationalHolidays):
                 _get_nth_weekday_of_month(-1, MON, AUG, self._year),
             )
 
-    def _add_subdiv_nir_holidays(self):
-        # St. Patrick's Day
-        self._add_observed(self._add_holiday("St. Patrick's Day", MAR, 17))
-
+    def _add_subdiv_wls_holidays(self):
         # Easter Monday
         self._add_easter_monday("Easter Monday")
-
-        # Battle of the Boyne
-        self._add_holiday("Battle of the Boyne", JUL, 12)
 
         # Late Summer bank holiday (last Monday in August)
         if self._year >= 1971:
@@ -166,17 +177,6 @@ class UnitedKingdom(HolidayBase, ChristianHolidays, InternationalHolidays):
 
         # St. Andrew's Day
         self._add_holiday("St. Andrew's Day", NOV, 30)
-
-    def _add_subdiv_wls_holidays(self):
-        # Easter Monday
-        self._add_easter_monday("Easter Monday")
-
-        # Late Summer bank holiday (last Monday in August)
-        if self._year >= 1971:
-            self._add_holiday(
-                "Late Summer Bank Holiday",
-                _get_nth_weekday_of_month(-1, MON, AUG, self._year),
-            )
 
 
 class UK(UnitedKingdom):
