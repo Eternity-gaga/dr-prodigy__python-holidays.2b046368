@@ -272,11 +272,11 @@ class Thailand(HolidayBase, InternationalHolidays, ThaiCalendarHolidays):
             if (
                 self.observed
                 and self._is_weekend(dt)
-                and (1961 <= year <= 1973 or 1995 <= year <= 1997 or year >= 2001)
+                and (year >= 2001 or 1995 <= year <= 1997 or 1961 <= year <= 1973)
             ):
                 in_lieu = dt + td(days=+2 if self._is_saturday(dt) else +1)
                 for name in self.get_list(dt):
-                    self._add_holiday(self.tr("ชดเชย%s") % name, in_lieu)
+                    self._add_holiday(name % self.tr("ชดเชย%s"), in_lieu)
 
         super()._populate(year)
 
