@@ -51,56 +51,6 @@ class SouthKorea(
         2020: ((AUG, 17, "Alternative public holiday"),)
     }
 
-    def __init__(self, *args, **kwargs):
-        ChineseCalendarHolidays.__init__(self, calendar=SouthKoreaLunisolarCalendar())
-        ChristianHolidays.__init__(self)
-        InternationalHolidays.__init__(self)
-        super().__init__(*args, **kwargs)
-
-    def _add_with_alt_holiday(
-        self,
-        hol_name: str,
-        hol_date: date,
-        add_hol: bool = True,
-        since: int = 2021,
-        include_sat: bool = True,
-    ) -> None:
-        """Add alternative holiday on first day from the date provided
-        that's not already a another holiday nor a weekend.
-
-        :param hol_name:
-           The name of the holiday.
-
-        :param hol_date:
-           The date of the holiday.
-
-        :param add_hol:
-           Add the holiday itself, not alternative only
-
-        :param since:
-           Year starting from which alt holiday should be added
-
-        :param include_sat:
-           Whether Saturday is to be considered a weekend in addition to
-           Sunday.
-        """
-        if add_hol:
-            self._add_holiday(hol_name, hol_date)
-
-        if not self.observed:
-            return None
-
-        target_weekday = {SUN}
-        if include_sat:
-            target_weekday.add(SAT)
-        if (
-            hol_date.weekday() in target_weekday or len(self.get_list(hol_date)) > 1
-        ) and hol_date.year >= since:
-            hol_date += td(days=+1)
-            while hol_date.weekday() in target_weekday or hol_date in self:
-                hol_date += td(days=+1)
-            self._add_holiday("Alternative holiday of %s" % hol_name, hol_date)
-
     def _populate(self, year):
         if year <= 1947:
             return None
@@ -191,6 +141,56 @@ class SouthKorea(
         # Christmas Day
         name = "Christmas Day"
         self._add_with_alt_holiday(name, self._add_christmas_day(name), add_hol=False, since=2023)
+
+    def __init__(self, *args, **kwargs):
+        ChineseCalendarHolidays.__init__(self, calendar=SouthKoreaLunisolarCalendar())
+        ChristianHolidays.__init__(self)
+        InternationalHolidays.__init__(self)
+        super().__init__(*args, **kwargs)
+
+    def _add_with_alt_holiday(
+        self,
+        hol_name: str,
+        hol_date: date,
+        add_hol: bool = True,
+        since: int = 2021,
+        include_sat: bool = True,
+    ) -> None:
+        """Add alternative holiday on first day from the date provided
+        that's not already a another holiday nor a weekend.
+
+        :param hol_name:
+           The name of the holiday.
+
+        :param hol_date:
+           The date of the holiday.
+
+        :param add_hol:
+           Add the holiday itself, not alternative only
+
+        :param since:
+           Year starting from which alt holiday should be added
+
+        :param include_sat:
+           Whether Saturday is to be considered a weekend in addition to
+           Sunday.
+        """
+        if add_hol:
+            self._add_holiday(hol_name, hol_date)
+
+        if not self.observed:
+            return None
+
+        target_weekday = {SUN}
+        if include_sat:
+            target_weekday.add(SAT)
+        if (
+            hol_date.weekday() in target_weekday or len(self.get_list(hol_date)) > 1
+        ) and hol_date.year >= since:
+            hol_date += td(days=+1)
+            while hol_date.weekday() in target_weekday or hol_date in self:
+                hol_date += td(days=+1)
+            self._add_holiday("Alternative holiday of %s" % hol_name, hol_date)
 
 
 class Korea(SouthKorea):
