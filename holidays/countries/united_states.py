@@ -154,7 +154,7 @@ class UnitedStates(HolidayBase):
                 self[date(year, JAN, 19)] = name
 
         # Inauguration Day
-        if self.subdiv in {"DC", "LA", "MD", "VA"} and year >= 1789 and (year - 1789) % 4 == 0:
+        if self.subdiv in {"DC", "LA", "MD", "VA"} and year >= 1789 and year % 4 == 0:
             if year >= 1937:
                 dt = date(year, JAN, 20)
             else:
