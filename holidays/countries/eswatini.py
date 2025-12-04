@@ -43,9 +43,6 @@ class Eswatini(HolidayBase, ChristianHolidays, InternationalHolidays):
             self._add_holiday("%s (Observed)" % self[dt], dt + td(days=days))
 
     def _populate(self, year):
-        # Observed since 1939
-        if year <= 1938:
-            return None
 
         super()._populate(year)
 
