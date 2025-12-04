@@ -303,13 +303,13 @@ class HolidayBase(Dict[date, str]):
                 if language and language in translations:
                     translator = translation(
                         name,
-                        languages=[language],
+                        fallback=True,
                         localedir=locale_dir,
                     )
                 else:
                     translator = translation(
                         name,
-                        fallback=True,
+                        languages=[language],
                         localedir=locale_dir,
                     )
                 self.tr = translator.gettext
