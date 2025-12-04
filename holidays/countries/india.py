@@ -16,7 +16,7 @@ from holidays.holiday_base import HolidayBase
 from holidays.holiday_groups import ChristianHolidays, InternationalHolidays, IslamicHolidays
 
 
-class India(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHolidays):
+class India(HolidayBase, InternationalHolidays, IslamicHolidays):
     """
     https://www.india.gov.in/calendar
     https://www.india.gov.in/state-and-ut-holiday-calendar
