@@ -67,19 +67,6 @@ class Colombia(HolidayBase, ChristianHolidays, InternationalHolidays):
         # New Year's Day
         self._add_new_years_day(tr("Año Nuevo"))
 
-        if year >= 1951:
-            # Epiphany
-            self._add_with_bridge(
-                date(year, JAN, 6),
-                tr("Día de los Reyes Magos"),
-            )
-
-            # Saint Joseph's Day
-            self._add_with_bridge(
-                date(year, MAR, 19),
-                tr("Día de San José"),
-            )
-
         # Labor Day
         self._add_labor_day(tr("Día del Trabajo"))
 
