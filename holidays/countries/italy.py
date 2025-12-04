@@ -446,7 +446,7 @@ class Italy(HolidayBase, ChristianHolidays, InternationalHolidays):
         self._add_saint_georges_day("San Giorgio")
 
     def _add_subdiv_re_holidays(self):
-        self._add_holiday("San Prospero Vescovo", NOV, 24)
+        self._add_holiday("San Prospero", NOV, 24)
 
     def _add_subdiv_rg_holidays(self):
         self._add_saint_georges_day("San Giorgio")
