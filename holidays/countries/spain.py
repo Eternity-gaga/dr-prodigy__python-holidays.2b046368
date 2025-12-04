@@ -204,8 +204,6 @@ class Spain(HolidayBase, ChristianHolidays, IslamicHolidays, InternationalHolida
             self._add_holy_thursday("Jueves Santo")
         if self._year >= 2022:
             self._add_holiday("Día de las letras Gallegas", MAY, 17)
-        if self._year != 2023:
-            self._add_saint_johns_day("San Juan")
         self._add_holiday("Día Nacional de Galicia", JUL, 25)
 
     def _add_subdiv_ib_holidays(self):
