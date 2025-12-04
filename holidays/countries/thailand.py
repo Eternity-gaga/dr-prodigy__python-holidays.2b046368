@@ -269,14 +269,6 @@ class Thailand(HolidayBase, InternationalHolidays, ThaiCalendarHolidays):
             Case-by-Case application for Workday if on Weekends: 1998-2000
             Applied Automatically for Workday if on Weekends: 2001-Present
             """
-            if (
-                self.observed
-                and self._is_weekend(dt)
-                and (1961 <= year <= 1973 or 1995 <= year <= 1997 or year >= 2001)
-            ):
-                in_lieu = dt + td(days=+2 if self._is_saturday(dt) else +1)
-                for name in self.get_list(dt):
-                    self._add_holiday(self.tr("ชดเชย%s") % name, in_lieu)
 
         super()._populate(year)
 
