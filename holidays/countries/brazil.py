@@ -241,12 +241,15 @@ class Brazil(HolidayBase, ChristianHolidays, InternationalHolidays):
         self._add_holiday("Dia do Evangélico", NOV, 30)
 
     def _add_subdiv_es_holidays(self):
-        if self._year >= 2020:
-            self._add_holiday(
-                # Our Lady of Penha.
-                "Nossa Senhora da Penha",
-                self._easter_sunday + td(days=+8),
-            )
+        """Add Espírito Santo state holidays."""
+        # Our Lady of Penha
+        self._add_holiday("Nossa Senhora da Penha", APR, 8)
+    
+        # State Day
+        self._add_holiday("Dia do Estado", MAY, 23)
+    
+        # Saint Peter's Day
+        self._add_saints_peter_and_paul_day("São Pedro")
 
     def _add_subdiv_go_holidays(self):
         # Foundation of Goiás city.
