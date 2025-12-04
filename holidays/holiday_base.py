@@ -880,6 +880,11 @@ class HolidaySum(HolidayBase):
     years: Set[int]
     """The years calculated."""
 
+    def _populate(self, year):
+        for operand in self.holidays:
+            operand._populate(year)
+            self.update(cast("Dict[DateLike, str]", operand))
+
     def __init__(
         self,
         h1: Union[HolidayBase, "HolidaySum"],
@@ -958,8 +963,3 @@ country_holidays('CA') + country_holidays('MX')
                 setattr(self, attr, value)
 
         HolidayBase.__init__(self, **kwargs)
-
-    def _populate(self, year):
-        for operand in self.holidays:
-            operand._populate(year)
-            self.update(cast("Dict[DateLike, str]", operand))
