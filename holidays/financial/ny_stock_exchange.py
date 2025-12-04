@@ -133,7 +133,6 @@ class NewYorkStockExchange(HolidayBase, ChristianHolidays, InternationalHolidays
 
     def _add_observed_holiday(self, name: str, dt: date) -> None:
         if self._is_saturday(dt):
-            dt += td(days=-1)
             name = f"{name} (Observed)"
         elif self._is_sunday(dt):
             dt += td(days=+1)
