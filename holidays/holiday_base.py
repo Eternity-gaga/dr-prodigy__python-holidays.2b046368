@@ -333,10 +333,6 @@ class HolidayBase(Dict[date, str]):
             A :class:`HolidaySum` object unless the other object cannot be
             added, then :class:`self`.
         """
-        if isinstance(other, int) and other == 0:
-            # Required to sum() list of holidays
-            # sum([h1, h2]) is equivalent to (0 + h1 + h2).
-            return self
 
         if not isinstance(other, (HolidayBase, HolidaySum)):
             raise TypeError("Holiday objects can only be added with other Holiday objects")
