@@ -318,13 +318,6 @@ class Canada(HolidayBase, ChristianHolidays, InternationalHolidays):
                 30,
             )
 
-        if self._year >= 1931:
-            # Remembrance Day.
-            self._add_observed(
-                self._add_remembrance_day(tr("Remembrance Day")),
-                include_sat=False,
-            )
-
     def _add_subdiv_nt_holidays(self):
         if self._year >= 1953:
             dt = _get_nth_weekday_from(-1, MON, date(self._year, MAY, 24))
