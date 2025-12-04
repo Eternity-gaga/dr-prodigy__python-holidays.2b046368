@@ -47,9 +47,6 @@ class BosniaAndHerzegovina(HolidayBase, ChristianHolidays, InternationalHolidays
 
         # Orthodox Good Friday
         self._add_good_friday("Veliki Petak (Pravoslavni)")
-
-        # Labor Day
-        may_1 = self._add_labor_day("Dan rada")
         self._add_holiday("Drugi dan Dana rada", may_1 + td(days=+1))
 
         if self.observed and self._is_sunday(may_1):
