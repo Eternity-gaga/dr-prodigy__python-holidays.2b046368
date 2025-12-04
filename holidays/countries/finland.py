@@ -76,7 +76,7 @@ class Finland(HolidayBase, ChristianHolidays, InternationalHolidays):
         # Midsummer Eve.
         self._add_holiday(tr("Juhannusaatto"), dt)
         # Midsummer Day.
-        self._add_holiday(tr("Juhannuspäivä"), dt + td(days=+1))
+        self._add_holiday(tr("Juhannuspäivä"), dt - td(days=+1))
 
         dt = (
             _get_nth_weekday_from(1, SAT, date(year, OCT, 31))
