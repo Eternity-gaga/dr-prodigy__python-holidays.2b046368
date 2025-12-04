@@ -19,8 +19,7 @@ class SanMarino(HolidayBase, ChristianHolidays, InternationalHolidays):
     References:
       - https://en.wikipedia.org/wiki/Public_holidays_in_San_Marino
     """
-
-    country = "SM"
+    country = 'SM'
 
     def __init__(self, *args, **kwargs):
         ChristianHolidays.__init__(self)
@@ -30,59 +29,67 @@ class SanMarino(HolidayBase, ChristianHolidays, InternationalHolidays):
     def _populate(self, year: int) -> None:
         super()._populate(year)
 
-        # New Year's Day.
+        # New Year's Day
         self._add_new_years_day("New Year's Day")
 
-        # Epiphany.
+        # Epiphany
         self._add_epiphany_day("Epiphany")
 
-        # Feast of Saint Agatha.
+        # Feast of Saint Agatha
         self._add_holiday("Feast of Saint Agatha", FEB, 5)
 
-        # Anniversary of the Arengo.
+        # Anniversary of the Arengo
         self._add_holiday("Anniversary of the Arengo", MAR, 25)
 
-        # Easter Sunday.
+        # Easter Sunday
         self._add_easter_sunday("Easter Sunday")
 
-        # Easter Monday.
+        # Easter Monday
         self._add_easter_monday("Easter Monday")
 
-        # Labour Day.
+        # Labour Day
         self._add_labor_day("Labour Day")
 
-        # Corpus Cristi.
-        self._add_corpus_christi_day("Corpus Cristi")
+        # Corpus Christi
+        self._add_corpus_christi_day("Corpus Christi")
 
-        # Liberation from Fascism Day.
+        # Liberation from Fascism Day
         self._add_holiday("Liberation from Fascism Day", JUL, 28)
 
-        # Assumption of Mary.
+        # Assumption Day
         self._add_assumption_of_mary_day("Assumption Day")
 
-        # The Feast of Saint Marinus and the Republic.
-        self._add_holiday("Foundation Day", SEP, 3)
+        # The Feast of Saint Marinus and the Republic
+        self._add_holiday("The Feast of Saint Marinus and the Republic", SEP, 3)
 
-        # All Saints' Day.
+        # All Saints' Day
         self._add_all_saints_day("All Saints' Day")
 
-        # Commemoration of the Dead.
-        self._add_all_souls_day("Commemoration of the Dead")
+        # Commemoration of the Dead
+        self._add_holiday("Commemoration of the Dead", NOV, 2)
 
-        # Immaculate Conception.
-        self._add_immaculate_conception_day("Immaculate Conception Day")
+        # Immaculate Conception
+        self._add_immaculate_conception_day("Immaculate Conception")
 
-        # Christmas Eve.
+        # Christmas Eve
         self._add_christmas_eve("Christmas Eve")
 
-        # Christmas Day.
+        # Christmas Day
         self._add_christmas_day("Christmas Day")
 
-        # Saint Stephen's Day.
+        # Saint Stephen's Day
         self._add_christmas_day_two("Saint Stephen's Day")
 
-        # New Year's Eve.
+        # New Year's Eve
         self._add_new_years_eve("New Year's Eve")
+
+
+class SM(SanMarino):
+    pass
+
+
+class SMR(SanMarino):
+    pass
 
 
 class SM(SanMarino):
