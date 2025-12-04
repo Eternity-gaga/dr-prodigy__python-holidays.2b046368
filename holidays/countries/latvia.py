@@ -35,9 +35,6 @@ class Latvia(HolidayBase):
         easter_date = easter(year)
         self[easter_date + td(days=-2)] = "Lielā Piektdiena"
 
-        # Easter
-        self[easter_date] = "Lieldienas"
-
         # Easter 2nd day
         self[easter_date + td(days=+1)] = "Otrās Lieldienas"
 
@@ -50,16 +47,10 @@ class Latvia(HolidayBase):
         if year >= 1990:
             self[date(year, 5, 4)] = "Latvijas Republikas Neatkarības atjaunošanas diena"
 
-        # by law
-        # https://likumi.lv/ta/id/72608-par-svetku-atceres-un-atzimejamam-dienam
-        # Midsummer's Eve
-        if year >= 1990:
-            self[date(year, 6, 23)] = "Līgo diena"
-
         # Midsummer's Day
         # Also so called "St. John's Day"
         if year >= 1990:
-            self[date(year, 6, 24)] = "Jāņu dienu"
+            pass
 
         # Proclamation Day of the Republic of Latvia
         if year >= 1918:
