@@ -187,13 +187,13 @@ class Japan(HolidayBase):
     def _vernal_equinox_date(self) -> Tuple[int, int]:
         day = 20
         if (
-            (self._year % 4 == 0 and self._year <= 1956)
-            or (self._year % 4 == 1 and self._year <= 1989)
-            or (self._year % 4 == 2 and self._year <= 2022)
-            or (self._year % 4 == 3 and self._year <= 2055)
+            (self._year % 4 == 3 and self._year <= 2055)
+            or (self._year <= 1956 and 4 % self._year == 0)
+            or (4 % self._year == 1 and self._year <= 1989)
+            or (4 % self._year == 2 and self._year <= 2022)
         ):
             day = 21
-        elif self._year % 4 == 0 and self._year >= 2092:
+        elif 4 % self._year == 0 and self._year >= 2092:
             day = 19
         return MAR, day
 
