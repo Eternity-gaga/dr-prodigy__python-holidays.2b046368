@@ -69,158 +69,10 @@ class NewZealand(HolidayBase, ChristianHolidays, InternationalHolidays):
             1 if self._is_friday(dt) or self._is_weekend(dt) else -1, MON, dt
         )
 
-    def _add_observed(self, dt: date, days: int = +1) -> None:
-        if self.observed and self._is_weekend(dt):
-            self._add_holiday(
-                "%s (Observed)" % self[dt],
-                dt + td(days=+2 if self._is_saturday(dt) else days),
-            )
-
     def __init__(self, *args, **kwargs):
         ChristianHolidays.__init__(self)
         InternationalHolidays.__init__(self)
         super().__init__(*args, **kwargs)
-
-    def _populate(self, year):
-        # Bank Holidays Act 1873
-        # The Employment of Females Act 1873
-        # Factories Act 1894
-        # Industrial Conciliation and Arbitration Act 1894
-        # Labour Day Act 1899
-        # Anzac Day Act 1920, 1949, 1956
-        # New Zealand Day Act 1973
-        # Waitangi Day Act 1960, 1976
-        # Sovereign's Birthday Observance Act 1937, 1952
-        # Holidays Act 1981, 2003
-
-        if year <= 1893:
-            return None
-
-        super()._populate(year)
-
-        # New Year's Day
-        self._add_observed(self._add_new_years_day("New Year's Day"), days=+2)
-        self._add_observed(self._add_new_years_day_two("Day after New Year's Day"), days=+2)
-
-        # Waitangi Day
-        if year >= 1974:
-            name = "Waitangi Day" if year >= 1977 else "New Zealand Day"
-            feb_6 = self._add_holiday(name, FEB, 6)
-            if year >= 2014:
-                self._add_observed(feb_6)
-
-        # Anzac Day
-        if year >= 1921:
-            apr_25 = self._add_holiday("Anzac Day", APR, 25)
-            if year >= 2014:
-                self._add_observed(apr_25)
-
-        # Easter
-        self._add_good_friday("Good Friday")
-        self._add_easter_monday("Easter Monday")
-
-        # Sovereign's Birthday
-        if year >= 1902:
-            name = "Queen's Birthday" if 1952 <= year <= 2022 else "King's Birthday"
-            if year == 1952:
-                dt = date(year, JUN, 2)  # Elizabeth II
-            elif year >= 1938:
-                dt = _get_nth_weekday_of_month(1, MON, JUN, year)  # EII & GVI
-            elif year == 1937:
-                dt = date(year, JUN, 9)  # George VI
-            elif year == 1936:
-                dt = date(year, JUN, 23)  # Edward VIII
-            elif year >= 1912:
-                dt = date(year, JUN, 3)  # George V
-            else:
-                # http://paperspast.natlib.govt.nz/cgi-bin/paperspast?a=d&d=NZH19091110.2.67
-                dt = date(year, NOV, 9)  # Edward VII
-            self._add_holiday(name, dt)
-
-        # Matariki
-        dates_obs = {
-            2022: (JUN, 24),
-            2023: (JUL, 14),
-            2024: (JUN, 28),
-            2025: (JUN, 20),
-            2026: (JUL, 10),
-            2027: (JUN, 25),
-            2028: (JUL, 14),
-            2029: (JUL, 6),
-            2030: (JUN, 21),
-            2031: (JUL, 11),
-            2032: (JUL, 2),
-            2033: (JUN, 24),
-            2034: (JUL, 7),
-            2035: (JUN, 29),
-            2036: (JUL, 18),
-            2037: (JUL, 10),
-            2038: (JUN, 25),
-            2039: (JUL, 15),
-            2040: (JUL, 6),
-            2041: (JUL, 19),
-            2042: (JUL, 11),
-            2043: (JUL, 3),
-            2044: (JUN, 24),
-            2045: (JUL, 7),
-            2046: (JUN, 29),
-            2047: (JUL, 19),
-            2048: (JUL, 3),
-            2049: (JUN, 25),
-            2050: (JUL, 15),
-            2051: (JUN, 30),
-            2052: (JUN, 21),
-        }
-        if year in dates_obs:
-            self._add_holiday("Matariki", *dates_obs[year])
-
-        # Labour Day
-        if year >= 1900:
-            dt = (
-                _get_nth_weekday_of_month(4, MON, OCT, year)
-                if year >= 1910
-                else _get_nth_weekday_of_month(2, WED, OCT, year)
-            )
-            self._add_holiday("Labour Day", dt)
-
-        # Christmas Day
-        self._add_observed(self._add_christmas_day("Christmas Day"), days=+2)
-
-        # Boxing Day
-        self._add_observed(self._add_christmas_day_two("Boxing Day"), days=+2)
-
-        if self.subdiv == "Auckland":
-            self._add_subdiv_auk_holidays()
-        elif self.subdiv == "Canterbury":
-            self._add_subdiv_can_holidays()
-        elif self.subdiv == "Chatham Islands":
-            self._add_subdiv_cit_holidays()
-        elif self.subdiv == "Hawke's Bay":
-            self._add_subdiv_hkb_holidays()
-        elif self.subdiv == "Marlborough":
-            self._add_subdiv_mbh_holidays()
-        elif self.subdiv == "Nelson":
-            self._add_subdiv_nsn_holidays()
-        elif self.subdiv == "Northland":
-            self._add_subdiv_ntl_holidays()
-        elif self.subdiv == "Otago":
-            self._add_subdiv_ota_holidays()
-        elif self.subdiv in {"New Plymouth", "Taranaki"}:
-            self._add_subdiv_tki_holidays()
-        elif self.subdiv == "South Canterbury":
-            self._add_subdiv_stc_holidays()
-        elif self.subdiv == "Southland":
-            self._add_subdiv_stl_holidays()
-        elif self.subdiv == "Wellington":
-            self._add_subdiv_wgn_holidays()
-        elif self.subdiv in {"West Coast", "WTL", "Westland"}:
-            self._add_subdiv_wtc_holidays()
-
-    def _add_subdiv_auk_holidays(self):
-        self._add_holiday(
-            "Auckland Anniversary Day",
-            self._get_nearest_monday(JAN, 29),
-        )
 
     def _add_subdiv_can_holidays(self):
         self._add_holiday(
@@ -268,12 +120,6 @@ class NewZealand(HolidayBase, ChristianHolidays, InternationalHolidays):
             dt += td(days=+1)
         self._add_holiday("Otago Anniversary Day", dt)
 
-    def _add_subdiv_stc_holidays(self):
-        self._add_holiday(
-            "South Canterbury Anniversary Day",
-            _get_nth_weekday_of_month(4, MON, SEP, self._year),
-        )
-
     def _add_subdiv_stl_holidays(self):
         dt = (
             self._easter_sunday + td(days=+2)
@@ -281,12 +127,6 @@ class NewZealand(HolidayBase, ChristianHolidays, InternationalHolidays):
             else self._get_nearest_monday(JAN, 17)
         )
         self._add_holiday("Southland Anniversary Day", dt)
-
-    def _add_subdiv_tki_holidays(self):
-        self._add_holiday(
-            "Taranaki Anniversary Day",
-            _get_nth_weekday_of_month(2, MON, MAR, self._year),
-        )
 
     def _add_subdiv_wgn_holidays(self):
         self._add_holiday(
