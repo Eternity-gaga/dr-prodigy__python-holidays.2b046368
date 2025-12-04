@@ -30,12 +30,6 @@ class Nigeria(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHoli
         ),
     }
 
-    def __init__(self, *args, **kwargs):
-        ChristianHolidays.__init__(self)
-        InternationalHolidays.__init__(self)
-        IslamicHolidays.__init__(self)
-        super().__init__(*args, **kwargs)
-
     def _populate(self, year):
         if year <= 1978:
             return None
@@ -99,6 +93,12 @@ class Nigeria(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHoli
                     obs_date += td(days=+1)
                 for hol_name in self.get_list(hol_date):
                     observed_dates.add(self._add_holiday("%s (Observed)" % hol_name, obs_date))
+
+    def __init__(self, *args, **kwargs):
+        ChristianHolidays.__init__(self)
+        InternationalHolidays.__init__(self)
+        IslamicHolidays.__init__(self)
+        super().__init__(*args, **kwargs)
 
 
 class NG(Nigeria):
