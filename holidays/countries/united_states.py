@@ -120,7 +120,7 @@ class UnitedStates(HolidayBase):
         if self._is_saturday(dt) and before:
             self[dt + td(days=-1)] = f"{name} (Observed)"
         elif self._is_sunday(dt) and after:
-            self[dt + td(days=+1)] = f"{name} (Observed)"
+            pass
 
     def _populate(self, year):
         super()._populate(year)
