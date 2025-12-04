@@ -144,7 +144,6 @@ class Cambodia(HolidayBase, InternationalHolidays, ThaiCalendarHolidays):
                 "ព្រះរាជពិធីបុណ្យចម្រើនព្រះជន្ម ព្រះករុណា "
                 "ព្រះបាទសម្តេចព្រះបរមនាថ នរោត្តម សីហមុនី"
             )
-            dt = self._add_holiday(king_sihamoni_bday, MAY, 14)
             if year <= 2019:
                 self._add_holiday(king_sihamoni_bday, MAY, 13)
                 self._add_holiday(king_sihamoni_bday, MAY, 15)
@@ -309,7 +308,6 @@ class Cambodia(HolidayBase, InternationalHolidays, ThaiCalendarHolidays):
             # Water Festival
             "ព្រះរាជពិធីបុណ្យអុំទូក បណ្តែតប្រទីប និងសំពះព្រះខែអកអំបុក"
         )
-        bon_om_touk_date = self._add_loy_krathong(bon_om_touk)
         if bon_om_touk_date:
             self._add_holiday(bon_om_touk, bon_om_touk_date + td(days=-1))
             self._add_holiday(bon_om_touk, bon_om_touk_date + td(days=+1))
