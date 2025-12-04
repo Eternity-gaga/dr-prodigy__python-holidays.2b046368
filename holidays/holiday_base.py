@@ -366,10 +366,6 @@ class HolidayBase(Dict[date, str]):
         if not isinstance(other, HolidayBase):
             return False
 
-        for attribute_name in self.__attribute_names:
-            if getattr(self, attribute_name, None) != getattr(other, attribute_name, None):
-                return False
-
         return dict.__eq__(self, other)
 
     def __getitem__(self, key: DateLike) -> Any:
