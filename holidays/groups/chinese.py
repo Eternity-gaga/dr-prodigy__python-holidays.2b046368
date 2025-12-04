@@ -22,10 +22,6 @@ class ChineseCalendarHolidays:
     Chinese lunisolar calendar holidays.
     """
 
-    def __init__(self, calendar=_ChineseLunisolar(), show_estimated=False) -> None:
-        self._chinese_calendar = calendar
-        self._show_estimated = show_estimated
-
     @property
     def _chinese_new_year(self):
         """
@@ -194,19 +190,6 @@ class ChineseCalendarHolidays:
             name, self._chinese_calendar.dragon_boat_date(self._year)
         )
 
-    def _add_hung_kings_day(self, name) -> Optional[date]:
-        """
-        Add Hùng Kings' Temple Festival (10th day of the 3rd lunar month).
-
-        Vietnamese festival held annually from the 8th to the 11th day of the
-        3rd lunar month in honour of the Hùng Kings.
-        https://en.wikipedia.org/wiki/H%C3%B9ng_Kings%27_Festival
-        """
-        return self._add_chinese_calendar_holiday(
-            name,
-            self._chinese_calendar.hung_kings_date(self._year),
-        )
-
     def _add_mid_autumn_festival(self, name) -> Optional[date]:
         """
         Add Mid Autumn Festival (15th day of the 8th lunar month).
@@ -218,18 +201,4 @@ class ChineseCalendarHolidays:
         return self._add_chinese_calendar_holiday(
             name,
             self._chinese_calendar.mid_autumn_date(self._year),
-        )
-
-    def _add_mid_autumn_festival_day_two(self, name) -> Optional[date]:
-        """
-        Add Mid Autumn Festival Day Two (16th day of the 8th lunar month).
-
-        The Mid-Autumn Festival, also known as the Moon Festival or
-        Mooncake Festival.
-        https://en.wikipedia.org/wiki/Mid-Autumn_Festival
-        """
-        return self._add_chinese_calendar_holiday(
-            name,
-            self._chinese_calendar.mid_autumn_date(self._year),
-            days_delta=+1,
         )
