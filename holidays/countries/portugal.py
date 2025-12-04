@@ -80,49 +80,6 @@ class Portugal(HolidayBase, ChristianHolidays, InternationalHolidays):
         InternationalHolidays.__init__(self)
         super().__init__(*args, **kwargs)
 
-    def _populate(self, year):
-        super()._populate(year)
-
-        self._add_new_years_day(tr("Ano Novo"))
-
-        # Carnival is no longer a holiday, but some companies let workers off.
-        # TODO: recollect the years in which it was a public holiday
-        # self[e + td(days=-47)] = "Carnaval"
-
-        # Good Friday.
-        self._add_good_friday(tr("Sexta-feira Santa"))
-
-        # Easter Sunday.
-        self._add_easter_sunday(tr("Páscoa"))
-
-        # Revoked holidays in 2013–2015.
-        if year <= 2012 or year >= 2016:
-            self._add_corpus_christi_day(tr("Corpo de Deus"))
-            if year >= 1910:
-                self._add_holiday(tr("Implantação da República"), OCT, 5)
-            self._add_all_saints_day(tr("Dia de Todos os Santos"))
-            if year >= 1823:
-                self._add_holiday(tr("Restauração da Independência"), DEC, 1)
-
-        if year >= 1974:
-            self._add_holiday(tr("Dia da Liberdade"), APR, 25)
-            self._add_labor_day(tr("Dia do Trabalhador"))
-        if year >= 1911:
-            if 1933 <= year <= 1973:
-                self._add_holiday(tr("Dia de Camões, de Portugal e da Raça"), JUN, 10)
-            elif year >= 1978:
-                self._add_holiday(
-                    tr("Dia de Portugal, de Camões e das Comunidades Portuguesas"),
-                    JUN,
-                    10,
-                )
-            else:
-                self._add_holiday(tr("Dia de Portugal"), JUN, 10)
-
-        self._add_assumption_of_mary_day(tr("Assunção de Nossa Senhora"))
-        self._add_immaculate_conception_day(tr("Imaculada Conceição"))
-        self._add_christmas_day(tr("Dia de Natal"))
-
     def _add_subdiv_holidays(self):
         if self._year >= 1911:
             super()._add_subdiv_holidays()
@@ -180,9 +137,6 @@ class Portugal(HolidayBase, ChristianHolidays, InternationalHolidays):
 
     def _add_subdiv_10_holidays(self):
         self._add_holiday(tr("Dia do Município de Leiria"), MAY, 22)
-
-    def _add_subdiv_11_holidays(self):
-        self._add_holiday(tr("Dia de Santo António"), JUN, 13)
 
     def _add_subdiv_12_holidays(self):
         self._add_holiday(tr("Dia do Município de Portalegre"), MAY, 23)
