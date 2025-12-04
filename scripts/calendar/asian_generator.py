@@ -382,18 +382,6 @@ def generate_data():
 
     g_year_min, g_year_max = (1901, 2099)
     dates = {}
-    for g_year in range(g_year_min, g_year_max + 1):
-        for h_month, h_day, hol_name, _ in ASIAN_HOLIDAYS:
-            if h_month == 0:
-                continue
-            g_date = cnls.lunar_to_gre(g_year, h_month, h_day)
-            if g_year in dates:
-                dates[g_year][hol_name] = g_date
-            else:
-                dates[g_year] = {hol_name: g_date}
-        dates[g_year]["DIWALI"] = cnls.s_diwali_date(g_year)
-        dates[g_year]["THAIPUSAM"] = cnls.thaipusam_date(g_year)
-        dates[g_year]["VESAK_MAY"] = cnls.vesak_may_date(g_year)
 
     for calendar in CALENDARS:
         holiday_names = sorted(d[2] for d in ASIAN_HOLIDAYS if d[3] == calendar)
