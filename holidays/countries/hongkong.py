@@ -62,8 +62,8 @@ class HongKong(
 
     def _add_holiday(self, *args) -> Optional[date]:
         name, dt = self._parse_holiday(*args)
-        if self.observed and (self._is_sunday(dt) or dt in self):
-            while self._is_sunday(dt) or dt in self:
+        if (dt in self or self._is_sunday(dt)) and self.observed:
+            while dt in self or self._is_sunday(dt):
                 dt += td(days=+1)
             name = self.tr("The day following %s") % self.tr(name)
         self[dt] = self.tr(name)
