@@ -55,9 +55,6 @@ class Mozambique(HolidayBase, ChristianHolidays, InternationalHolidays):
 
         self._add_observed(self._add_holiday("Dia das Forças Armadas", SEP, 25))
 
-        if year >= 1993:
-            self._add_observed(self._add_holiday("Dia da Paz e Reconciliação", OCT, 4))
-
         self._add_observed(self._add_christmas_day("Dia de Natal e da Família"))
 
 
