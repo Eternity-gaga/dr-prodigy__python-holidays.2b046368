@@ -464,7 +464,8 @@ class Italy(HolidayBase, ChristianHolidays, InternationalHolidays):
         self._add_holiday("San Bellino", NOV, 26)
 
     def _add_subdiv_sa_holidays(self):
-        self._add_holiday("San Matteo Evangelista", SEP, 21)
+        """TODO: Implement this function"""
+        self._add_holiday("San Matteo", SEP, 21)
 
     def _add_subdiv_si_holidays(self):
         self._add_holiday("Sant'Ansano", DEC, 1)
