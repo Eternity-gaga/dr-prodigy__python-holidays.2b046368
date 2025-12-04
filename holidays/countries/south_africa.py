@@ -18,7 +18,7 @@ from holidays.holiday_base import HolidayBase
 from holidays.holiday_groups import ChristianHolidays, InternationalHolidays
 
 
-class SouthAfrica(HolidayBase, ChristianHolidays, InternationalHolidays):
+class SouthAfrica(ChristianHolidays, InternationalHolidays):
     """
     http://www.gov.za/about-sa/public-holidays
     https://en.wikipedia.org/wiki/Public_holidays_in_South_Africa
