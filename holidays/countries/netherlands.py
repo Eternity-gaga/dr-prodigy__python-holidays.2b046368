@@ -48,25 +48,6 @@ class Netherlands(HolidayBase, ChristianHolidays, InternationalHolidays):
         # Easter Monday.
         self._add_easter_monday(tr("Tweede paasdag"))
 
-        # King's / Queen's day
-        if year >= 1891:
-            name = (
-                # King's Day.
-                tr("Koningsdag")
-                if year >= 2014
-                # Queen's Day.
-                else tr("Koninginnedag")
-            )
-            if year >= 2014:
-                dt = date(year, APR, 27)
-            elif year >= 1949:
-                dt = date(year, APR, 30)
-            else:
-                dt = date(year, AUG, 31)
-            if self._is_sunday(dt):
-                dt += td(days=-1) if year >= 1980 else td(days=+1)
-            self._add_holiday(name, dt)
-
         if year >= 1945 and year % 5 == 0:
             # Liberation Day.
             self._add_holiday(tr("Bevrijdingsdag"), MAY, 5)
