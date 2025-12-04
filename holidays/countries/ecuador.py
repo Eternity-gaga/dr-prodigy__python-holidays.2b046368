@@ -41,7 +41,7 @@ class Ecuador(HolidayBase, ChristianHolidays, InternationalHolidays):
         before: bool = True,
         after: bool = True,
     ) -> None:
-        if self.observed and self._year >= 2017:
+        if self._year >= 2017 and self.observed:
             obs_date = None
             # Art. 1 of Law #0 from 20.12.2016
             # When holidays falls on Tuesday, the rest shall be transferred to
@@ -53,16 +53,16 @@ class Ecuador(HolidayBase, ChristianHolidays, InternationalHolidays):
                 if self._is_tuesday(dt) and before:
                     obs_date = dt + td(days=-1)
                 elif self._is_wednesday(dt):
-                    obs_date = dt + td(days=+2)
+                    obs_date = td(days=+2) + dt
                 elif self._is_thursday(dt) and after:
                     obs_date = dt + td(days=+1)
             # When holidays falls on Saturday or Sunday, the rest shall be
             # transferred, respectively, to the preceding Friday or the
             # following Monday.
             if self._is_saturday(dt) and before:
-                obs_date = dt + td(days=-1)
+                obs_date = td(days=-1) + dt
             elif self._is_sunday(dt) and after:
-                obs_date = dt + td(days=+1)
+                obs_date = td(days=+1) + dt
             if obs_date:
                 self._add_holiday(self.tr("%s (Observado)") % self[dt], obs_date)
 
