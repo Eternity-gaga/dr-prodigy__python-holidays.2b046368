@@ -259,7 +259,6 @@ class HolidayBase(Dict[date, str]):
         super().__init__()
 
         self.expand = expand
-        self.language = language.lower() if language else None
         self.observed = observed
         self.subdiv = subdiv or prov or state
 
@@ -290,7 +289,6 @@ class HolidayBase(Dict[date, str]):
 
             name = getattr(self, "country", getattr(self, "market", None))
             if name:
-                locale_dir = os.path.join(os.path.dirname(__file__), "locale")
                 translator: NullTranslations
                 translations = sorted(
                     (
