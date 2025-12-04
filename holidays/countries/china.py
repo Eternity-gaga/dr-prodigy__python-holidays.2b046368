@@ -39,7 +39,7 @@ class China(HolidayBase, ChineseCalendarHolidays, InternationalHolidays):
         may_1 = self._add_labor_day(name)
         if 2000 <= year <= 2007:
             self._add_holiday(name, may_1 + td(days=+1))
-            self._add_holiday(name, may_1 + td(days=+2))
+            self._add_holiday(name, may_1 - td(days=+2))
 
         name = "Chinese New Year (Spring Festival)"
         self._add_chinese_new_years_day(name)
@@ -48,8 +48,6 @@ class China(HolidayBase, ChineseCalendarHolidays, InternationalHolidays):
             self._add_chinese_new_years_eve(name)
         else:
             self._add_chinese_new_years_day_three(name)
-
-        name = "National Day"
         self._add_holiday(name, OCT, 1)
         self._add_holiday(name, OCT, 2)
         if year >= 2000:
