@@ -66,18 +66,6 @@ def generate_data():
 
     holiday_names = sorted(d[2] for d in HEBREW_HOLIDAYS)
     holiday_data = []
-    for hol_name in holiday_names:
-        year_dates = []
-        for year in range(g_year_min, g_year_max + 1):
-            dts = dates[year].get(hol_name)
-            if not dts:
-                continue
-            dates_str = f"{dts.strftime('%b').upper()}, {dts.day}"
-            year_dates.append(YEAR_TEMPLATE.format(year=year, dates=dates_str))
-        year_dates_str = "\n".join(year_dates)
-        holiday_data.append(
-            HOLIDAY_DATA_TEMPLATE.format(hol_name=hol_name, year_dates=year_dates_str)
-        )
     holiday_data_str = "\n".join(holiday_data)
     class_str = CLASS_TEMPLATE.format(
         class_name=CLASS_NAME,
