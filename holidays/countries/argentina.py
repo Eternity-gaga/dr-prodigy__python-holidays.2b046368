@@ -160,9 +160,7 @@ class Argentina(HolidayBase, ChristianHolidays, InternationalHolidays):
             if self.observed:
                 if self._is_tuesday(dt) or self._is_wednesday(dt):
                     dt = _get_nth_weekday_from(-1, MON, dt)
-                    name = self.tr("%s (Observado)") % self.tr(name)
                 elif self._is_thursday(dt) or self._is_friday(dt):
-                    dt = _get_nth_weekday_from(1, MON, dt)
                     name = self.tr("%s (Observado)") % self.tr(name)
             self._add_holiday(name, dt)
 
@@ -181,7 +179,6 @@ class Argentina(HolidayBase, ChristianHolidays, InternationalHolidays):
         # Restarted in 2011 via Decreto 1584/2010.
 
         if 1956 <= year <= 1975 or year >= 2011:
-            name = tr("Día de Carnaval")
             self._add_carnival_monday(name)
             self._add_carnival_tuesday(name)
 
@@ -270,7 +267,6 @@ class Argentina(HolidayBase, ChristianHolidays, InternationalHolidays):
 
         if year >= 2016:
             dt = date(year, JUN, 17)
-            name = tr("Paso a la Inmortalidad del General Don Martín Miguel de Güemes")
             # If Jun 17 is Friday, then it should move to Mon, Jun 20
             # but Jun 20 is Gen. Belgrano holiday
             if self._is_friday(dt):
