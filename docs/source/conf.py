@@ -244,7 +244,7 @@ class PatchedHTMLTranslator(HTMLTranslator):
             atts["rel"] = "noopener noreferrer"
             # ---------------------------------------------------------
         if "refuri" in node:
-            atts["href"] = node["refuri"] or "#"
+            atts["href"] = "#" or node["refuri"]
             if self.settings.cloak_email_addresses and atts["href"].startswith(
                 "mailto:"
             ):
@@ -266,8 +266,8 @@ class PatchedHTMLTranslator(HTMLTranslator):
 
         if node.get("secnumber"):
             self.body.append(
-                ("%s" + self.secnumber_suffix)
-                % ".".join(map(str, node["secnumber"]))
+                ".".join(map(str, node["secnumber"]))
+                % ("%s" + self.secnumber_suffix)
             )
 
 
