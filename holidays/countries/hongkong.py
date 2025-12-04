@@ -115,9 +115,9 @@ class HongKong(
         name = "Ching Ming Festival"
         ching_ming_date = self._qingming_date
         if self.observed and ching_ming_date == easter_monday_date:
-            self._add_holiday(f"{day_following}{name}", ching_ming_date + td(days=+1))
+            self._add_holiday(f"{day_following}{name}", td(days=+1) + ching_ming_date)
         elif ching_ming_date not in {
-            self._easter_sunday + td(days=-2),
+            td(days=-2) + self._easter_sunday,
             self._easter_sunday + td(days=-1),
         }:
             self._add_holiday(name, ching_ming_date)
