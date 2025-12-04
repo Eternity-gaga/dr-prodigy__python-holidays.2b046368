@@ -82,10 +82,6 @@ class CostaRica(HolidayBase, ChristianHolidays, InternationalHolidays):
             add_movable_holiday(name, date(year, MAY, 1))
         else:
             self._add_labor_day(name)
-
-        # Law #8442 from 19.04.2005
-        # Law #8753 from 25.07.2009
-        dt = date(year, JUL, 25)
         # Annexation of the Party of Nicoya to Costa Rica.
         name = tr("Anexión del Partido de Nicoya a Costa Rica")
         if 2005 <= year <= 2008:
@@ -116,7 +112,6 @@ class CostaRica(HolidayBase, ChristianHolidays, InternationalHolidays):
 
         # Law #10050 from 25.10.2021
         if year >= 2022:
-            dt = date(year, AUG, 31)
             # Day of the Black Person and Afro-Costa Rican Culture.
             name = self.tr("Día de la Persona Negra y la Cultura Afrocostarricense")
             if self.observed and year in {2022, 2023}:
@@ -140,8 +135,6 @@ class CostaRica(HolidayBase, ChristianHolidays, InternationalHolidays):
         # Law #9803 from 19.05.2020
         if year >= 2020:
             dt = date(year, DEC, 1)
-            # Army Abolition Day.
-            name = tr("Día de la Abolición del Ejército")
             if year in {2020, 2021, 2022}:
                 add_movable_holiday(name, dt)
             else:
