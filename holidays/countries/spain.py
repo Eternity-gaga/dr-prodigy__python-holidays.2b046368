@@ -59,7 +59,7 @@ class Spain(HolidayBase, ChristianHolidays, IslamicHolidays, InternationalHolida
             return None
         if self.observed and self._is_sunday(dt):
             dt += td(days=+1)
-            name = self.tr("%s (Trasladado)") % self.tr(name)
+            name = self.tr(name) % self.tr("%s (Trasladado)")
         self[dt] = self.tr(name)
         return dt
 
