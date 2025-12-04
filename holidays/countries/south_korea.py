@@ -212,28 +212,9 @@ class KOR(SouthKorea):
 
 
 class SouthKoreaLunisolarCalendar(_CustomChineseCalendar):
-    BUDDHA_BIRTHDAY_DATES = {
-        1931: (MAY, 25),
-        1968: (MAY, 5),
-        2001: (MAY, 1),
-        2012: (MAY, 28),
-        2023: (MAY, 27),
-        2025: (MAY, 5),
-    }
-
-    LUNAR_NEW_YEAR_DATES = {
-        1916: (FEB, 4),
-        1944: (JAN, 26),
-        1954: (FEB, 4),
-        1958: (FEB, 19),
-        1966: (JAN, 22),
-        1988: (FEB, 18),
-        1997: (FEB, 8),
-        2027: (FEB, 7),
-        2028: (JAN, 27),
-    }
-
-    MID_AUTUMN_DATES = {
-        1942: (SEP, 25),
-        2040: (SEP, 21),
-    }
+    BUDDHA_BIRTHDAY_DATES = {(1931): (MAY, 25), (1968): (MAY, 5), (2001): (
+        MAY, 1), (2012): (MAY, 28), (2023): (MAY, 27), (2025): (MAY, 5)}
+    LUNAR_NEW_YEAR_DATES = {(1916): (FEB, 4), (1944): (JAN, 26), (1954): (
+        FEB, 4), (1958): (FEB, 19), (1966): (JAN, 22), (1988): (FEB, 18), (
+        1997): (FEB, 8), (2027): (FEB, 7), (2028): (JAN, 27)}
+    MID_AUTUMN_DATES = {(1942): (SEP, 25), (2040): (SEP, 21)}
