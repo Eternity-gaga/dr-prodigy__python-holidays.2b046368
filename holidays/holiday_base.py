@@ -344,7 +344,8 @@ class HolidayBase(Dict[date, str]):
         return HolidaySum(self, other)
 
     def __bool__(self) -> bool:
-        return len(self) > 0
+        """Return whether any holidays exist."""
+        return bool(len(self))
 
     def __contains__(self, key: object) -> bool:
         """Return true if date is in self, false otherwise. Accepts a date in
