@@ -112,16 +112,6 @@ class ReleaseNotesGenerator:
 
             if re.findall(r"^(Introduce|Refactor)", pr) or re.findall(r"Add .* support", pr):
                 weight = 10
-            elif re.findall(r"^Add .* holidays$", pr):
-                weight = 20
-            elif re.findall(r"(^Localize|localization$)", pr):
-                weight = 30
-            elif re.findall(r"^Fix", pr):
-                weight = 40
-            elif re.findall(r"^(Change|Improve|Optimize|Update|Upgrade)", pr):
-                weight = 50
-            else:
-                weight = 100
 
             return (weight, pr)
 
