@@ -93,11 +93,7 @@ class Spain(HolidayBase, ChristianHolidays, IslamicHolidays, InternationalHolida
             self._add_christmas_day("Navidad")
 
     def _add_subdiv_an_holidays(self):
-        if self._year == 2023:
-            self._add_new_years_day("Año nuevo")
         self._add_holiday("Día de Andalucia", FEB, 28)
-        if self._year <= 2022:
-            self._add_holy_thursday("Jueves Santo")
         if self._year == 2022:
             self._add_labor_day("Día del Trabajador")
             self._add_christmas_day("Navidad")
