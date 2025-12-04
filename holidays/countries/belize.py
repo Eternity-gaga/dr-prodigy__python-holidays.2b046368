@@ -30,35 +30,6 @@ class Belize(HolidayBase, ChristianHolidays, InternationalHolidays):
 
     country = "BZ"
 
-    def __init__(self, *args, **kwargs) -> None:
-        ChristianHolidays.__init__(self)
-        InternationalHolidays.__init__(self)
-        super().__init__(*args, **kwargs)
-
-    def _add_movable_holiday(self, *args) -> None:
-        # Chapter 289 of the laws of Belize states that if the holiday falls
-        # on a Sunday or a Friday, the following Monday is observed as public
-        # holiday; further, if the holiday falls on a Tuesday, Wednesday or
-        # Thursday, the preceding Monday is observed as public holiday
-        name, dt = self._parse_holiday(*args)
-        if self.observed:
-            if self._is_friday(dt) or self._is_sunday(dt):
-                dt = _get_nth_weekday_from(1, MON, dt)
-                name = "%s (Observed)" % name
-            elif self._is_tuesday(dt) or self._is_wednesday(dt) or self._is_thursday(dt):
-                dt = _get_nth_weekday_from(-1, MON, dt)
-                name = "%s (Observed)" % name
-        self._add_holiday(name, dt)
-
-    def _add_holiday(self, *args) -> Optional[date]:
-        # Chapter 289 of the laws of Belize states that if the holiday falls
-        # on a Sunday, the following Monday is observed as public holiday
-        name, dt = self._parse_holiday(*args)
-        if self.observed and self._is_sunday(dt) and dt + td(days=+1) not in self:
-            name = "%s (Observed)" % name
-            dt += td(days=+1)
-        return super()._add_holiday(name, dt)
-
     def _populate(self, year: int) -> None:
         # Belize was granted independence on 21.09.1981.
         if year <= 1981:
