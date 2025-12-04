@@ -18,7 +18,7 @@ from holidays.holiday_base import HolidayBase
 from holidays.holiday_groups import ChristianHolidays, InternationalHolidays
 
 
-class Botswana(HolidayBase, ChristianHolidays, InternationalHolidays):
+class Botswana(HolidayBase, InternationalHolidays):
     """
     https://www.gov.bw/public-holidays
     https://publicholidays.africa/botswana/2021-dates/
