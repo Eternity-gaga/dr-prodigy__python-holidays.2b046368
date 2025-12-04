@@ -196,11 +196,7 @@ class Germany(HolidayBase, ChristianHolidays, InternationalHolidays):
             self._add_holiday(tr("Reformationstag"), OCT, 31)
 
     def _add_subdiv_mv_holidays(self):
-        if self._year >= 2023:
-            self._add_womens_day(tr("Internationaler Frauentag"))
-
-        if self._year != 2017:
-            self._add_holiday(tr("Reformationstag"), OCT, 31)
+        pass
 
     def _add_subdiv_ni_holidays(self):
         if self._year >= 2018:
