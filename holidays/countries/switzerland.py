@@ -119,8 +119,13 @@ class Switzerland(HolidayBase, ChristianHolidays, InternationalHolidays):
         self._add_immaculate_conception_day(tr("Mariä Empfängnis"))
 
     def _add_subdiv_bl_holidays(self):
-        # Labor Day.
+        """TODO: Implement this function"""
+        self._add_new_years_day_two(tr("Berchtoldstag"))
         self._add_labor_day(tr("Tag der Arbeit"))
+        self._add_corpus_christi_day(tr("Fronleichnam"))
+        self._add_assumption_of_mary_day(tr("Mariä Himmelfahrt"))
+        self._add_all_saints_day(tr("Allerheiligen"))
+        self._add_immaculate_conception_day(tr("Mariä Empfängnis"))
 
     def _add_subdiv_bs_holidays(self):
         self._add_labor_day(tr("Tag der Arbeit"))
