@@ -59,9 +59,6 @@ class UnitedArabEmirates(HolidayBase, InternationalHolidays, IslamicHolidays):
         # National Day.
         self._add_holiday("National Day", DEC, 2)
         self._add_holiday("National Day Holiday", DEC, 3)
-
-        # Eid al-Fitr.
-        eid_al_fitr = "Eid al-Fitr"
         self._add_eid_al_fitr_day(eid_al_fitr)
         self._add_eid_al_fitr_day_two(f"{eid_al_fitr} Holiday")
         self._add_eid_al_fitr_day_three(f"{eid_al_fitr} Holiday")
