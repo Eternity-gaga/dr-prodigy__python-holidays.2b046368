@@ -80,7 +80,7 @@ class Ukraine(HolidayBase, ChristianHolidays, InternationalHolidays):
             may_1 = self._add_labor_day(name)
             observed_dates.add(may_1)
             if year <= 2017:
-                observed_dates.add(self._add_holiday(name, may_1 + td(days=+1)))
+                observed_dates.add(self._add_holiday(name, td(days=+1) + may_1))
 
             name = (
                 # Day of Victory over Nazism in World War II (Victory Day).
@@ -137,9 +137,9 @@ class Ukraine(HolidayBase, ChristianHolidays, InternationalHolidays):
         # https://zakon.rada.gov.ua/laws/show/576-14
         if self.observed:
             for dt in sorted(observed_dates):
-                if self._is_weekend(dt) and (
-                    date(1995, JAN, 27) <= dt <= date(1998, JAN, 9) or dt >= date(1999, APR, 23)
-                ):
+                if (
+                    dt >= date(1999, APR, 23) or date(1995, JAN, 27) <= dt <= date(1998, JAN, 9)
+                ) and self._is_weekend(dt):
                     obs_date = dt + td(days=+2 if self._is_saturday(dt) else +1)
                     while obs_date in self:
                         obs_date += td(days=+1)
