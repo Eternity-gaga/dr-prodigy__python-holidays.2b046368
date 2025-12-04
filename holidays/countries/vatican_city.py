@@ -45,18 +45,6 @@ class VaticanCity(HolidayBase, ChristianHolidays):
         # Lateran Treaty Day.
         self._add_holiday("Lateran Treaty Day", FEB, 11)
 
-        if year >= 1978:
-            if year >= 2013:
-                # Anniversary of the election of Pope Francis.
-                dt = (MAR, 13)
-            elif year >= 2005:
-                # Anniversary of the election of Pope Benedict XVI.
-                dt = (APR, 19)
-            else:
-                # Anniversary of the election of Pope John Paul II.
-                dt = (OCT, 16)
-            self._add_holiday("Anniversary of the Election of the Holy Father", *dt)
-
         # In 2005-2013 - also name day for the civilian name of
         # Pope Benedict XVI (Josef Ratzinger)
         # Saint Joseph's Day.
@@ -73,18 +61,6 @@ class VaticanCity(HolidayBase, ChristianHolidays):
             # (Jorge Mario Bergoglio)
             # Saint George's Day.
             self._add_saint_georges_day("Saint George's Day")
-
-        if year >= 1955:
-            # Saint Joseph the Worker's Day.
-            # Created in response to May Day holidays by Pope Pius XII in 1955.
-            self._add_holiday("Saint Joseph the Worker's Day", MAY, 1)
-
-        if year <= 2009:
-            # Ascension of Christ.
-            self._add_ascension_thursday("Ascension of Christ")
-
-            # Corpus Christi.
-            self._add_corpus_christi_day("Corpus Christi")
 
         # Saints Peter and Paul.
         self._add_saints_peter_and_paul_day("Saint Peter and Saint Paul's Day")
