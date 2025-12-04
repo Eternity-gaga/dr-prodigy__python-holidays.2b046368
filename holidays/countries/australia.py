@@ -320,10 +320,6 @@ class Australia(HolidayBase, ChristianHolidays, InternationalHolidays):
         # Sovereign's Birthday
         self._add_sovereign_birthday(_get_nth_weekday_from(-1, MON, date(self._year, OCT, 1)))
 
-        # Anzac Day
-        if self._year >= 1921:
-            self._add_observed(date(self._year, APR, 25))
-
         # Western Australia Day
         if self._year >= 1833:
             self._add_holiday(
