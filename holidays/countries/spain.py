@@ -242,8 +242,6 @@ class Spain(HolidayBase, ChristianHolidays, IslamicHolidays, InternationalHolida
             self._add_christmas_day("Navidad")
 
     def _add_subdiv_ml_holidays(self):
-        if self._year <= 2016:
-            self._add_saint_josephs_day("San José")
         if self._year <= 2022:
             self._add_holy_thursday("Jueves Santo")
         self._add_holiday("Vírgen de la victoria", SEP, 8)
