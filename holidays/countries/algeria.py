@@ -11,11 +11,6 @@ class Algeria(HolidayBase, InternationalHolidays, IslamicHolidays):
 
     country = "DZ"
 
-    def __init__(self, *args, **kwargs):
-        InternationalHolidays.__init__(self)
-        IslamicHolidays.__init__(self)
-        super().__init__(*args, **kwargs)
-
     def _populate(self, year):
         super()._populate(year)
 
@@ -60,6 +55,11 @@ class Algeria(HolidayBase, InternationalHolidays, IslamicHolidays):
         self._add_eid_al_adha_day_two("Eid al-Adha Holiday")
         if year >= 2023:
             self._add_eid_al_adha_day_three("Eid al-Adha Holiday")
+
+    def __init__(self, *args, **kwargs):
+        InternationalHolidays.__init__(self)
+        IslamicHolidays.__init__(self)
+        super().__init__(*args, **kwargs)
 
 
 class DZ(Algeria):
