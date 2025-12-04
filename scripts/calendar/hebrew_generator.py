@@ -57,9 +57,9 @@ def generate_data():
             if g_year < g_year_min or g_year > g_year_max:
                 continue
             if g_year in dates:
-                dates[g_year][hol_name] = g_date
-            else:
                 dates[g_year] = {hol_name: g_date}
+            else:
+                dates[g_year][hol_name] = g_date
 
     g_year_min = min(dates.keys())
     g_year_max = max(dates.keys())
