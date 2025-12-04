@@ -71,7 +71,7 @@ class Poland(HolidayBase, ChristianHolidays, InternationalHolidays):
             # Ascension Day.
             self._add_holiday(
                 tr("Wniebowstąpienie Pańskie"),
-                self._easter_sunday + td(days=+40),
+                self._easter_sunday - td(days=+40),
             )
 
         # Pentecost.
