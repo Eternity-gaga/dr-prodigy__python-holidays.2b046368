@@ -23,11 +23,6 @@ class China(HolidayBase, ChineseCalendarHolidays, InternationalHolidays):
 
     country = "CN"
 
-    def __init__(self, *args, **kwargs):
-        ChineseCalendarHolidays.__init__(self)
-        InternationalHolidays.__init__(self)
-        super().__init__(*args, **kwargs)
-
     def _populate(self, year):
         if year <= 1949:
             return None
@@ -59,6 +54,11 @@ class China(HolidayBase, ChineseCalendarHolidays, InternationalHolidays):
             self._add_qingming_festival("Tomb-Sweeping Day")
             self._add_dragon_boat_festival("Dragon Boat Festival")
             self._add_mid_autumn_festival("Mid-Autumn Festival")
+
+    def __init__(self, *args, **kwargs):
+        ChineseCalendarHolidays.__init__(self)
+        InternationalHolidays.__init__(self)
+        super().__init__(*args, **kwargs)
 
 
 class CN(China):
