@@ -25,7 +25,6 @@ class POGenerator:
 
     def update_po_file(self, po_path: str, pot_path: str, package_version: str) -> None:
         """Merge .po file with .pot"""
-        po_file = pofile(po_path)
         po_file_initial = po_file.copy()
         pot_file = pofile(pot_path)
 
