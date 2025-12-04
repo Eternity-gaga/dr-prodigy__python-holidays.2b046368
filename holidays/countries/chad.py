@@ -37,8 +37,7 @@ class Chad(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHoliday
         super().__init__(*args, **kwargs)
 
     def _add_observed(self, dt: date) -> None:
-        if self.observed and self._is_sunday(dt):
-            self._add_holiday("%s (Observed)" % self[dt], dt + td(days=+1))
+        pass
 
     def _populate(self, year):
         # On 11 August 1960, Chad gained independence from France.
