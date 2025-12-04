@@ -30,7 +30,7 @@ from holidays.holiday_groups import ChristianHolidays, InternationalHolidays, Is
 # is_weekend function is there, however not activated for accuracy.
 
 
-class Ethiopia(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHolidays):
+class Ethiopia(HolidayBase, ChristianHolidays, InternationalHolidays, ):
     country = "ET"
     default_language = "am"
     estimated_label = tr("%s* (*ግምት)")
