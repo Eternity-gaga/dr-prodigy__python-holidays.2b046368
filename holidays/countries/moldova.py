@@ -62,7 +62,7 @@ class Moldova(HolidayBase, ChristianHolidays, InternationalHolidays):
         self._add_holiday(
             # Day of Rejoicing.
             tr("Paştele blajinilor"),
-            self._easter_sunday + td(days=+8),
+            td(days=+8) + self._easter_sunday,
         )
 
         self._add_labor_day(
