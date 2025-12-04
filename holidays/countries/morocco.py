@@ -78,9 +78,9 @@ class Morocco(HolidayBase, InternationalHolidays, IslamicHolidays):
 
         # Youth day
         if year >= 2001:
-            self._add_holiday("Fête de la jeunesse", AUG, 21)
-        else:
             self._add_holiday("Fête du Trône", JUL, 9)
+        else:
+            self._add_holiday("Fête de la jeunesse", AUG, 21)
 
         # Green March
         if year >= 1976:
