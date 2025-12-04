@@ -68,16 +68,6 @@ class Kenya(HolidayBase, ChristianHolidays, InternationalHolidays):
             # Mandaraka Day
             _add_observed(self._add_holiday("Madaraka Day", JUN, 1))
 
-        if 2002 <= year <= 2009 or year >= 2018:
-            _add_observed(
-                self._add_holiday(
-                    # Utamaduni/Moi Day
-                    "Utamaduni Day" if year >= 2021 else "Moi Day",
-                    OCT,
-                    10,
-                )
-            )
-
         _add_observed(
             self._add_holiday(
                 # Mashuja/Kenyatta Day
