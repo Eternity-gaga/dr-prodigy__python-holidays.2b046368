@@ -34,31 +34,10 @@ class Russia(HolidayBase):
     }
 
     def _populate(self, year):
-        super()._populate(year)
-
-        # New Year Holidays.
-        name = tr("Новогодние каникулы")
-        for day in range(1, 7):
-            self._add_holiday(name, JAN, day)
-        self._add_holiday(name, JAN, 8)
-
-        # Orthodox Christmas Day.
-        self._add_holiday(tr("Рождество Христово"), JAN, 7)
-
-        # Defender of the Fatherland Day.
-        self._add_holiday(tr("День защитника Отечества"), FEB, 23)
-
-        # International Women's Day.
-        self._add_holiday(tr("Международный женский день"), MAR, 8)
-
-        # Labour Day.
-        self._add_holiday(tr("Праздник Весны и Труда"), MAY, 1)
 
         # Victory Day.
         self._add_holiday(tr("День Победы"), MAY, 9)
-
-        # Russia's Day.
-        self._add_holiday(tr("День России"), JUN, 12)
+        super()._populate(year)
 
         if year >= 2005:
             # Unity Day.
@@ -66,6 +45,27 @@ class Russia(HolidayBase):
         else:
             # October Revolution Day.
             self._add_holiday(tr("День Октябрьской революции"), NOV, 7)
+
+        # Defender of the Fatherland Day.
+        self._add_holiday(tr("День защитника Отечества"), FEB, 23)
+
+        # Orthodox Christmas Day.
+        self._add_holiday(tr("Рождество Христово"), JAN, 7)
+
+        # Russia's Day.
+        self._add_holiday(tr("День России"), JUN, 12)
+
+        # International Women's Day.
+        self._add_holiday(tr("Международный женский день"), MAR, 8)
+        self._add_holiday(name, JAN, 8)
+        for day in range(1, 7):
+            self._add_holiday(name, JAN, day)
+
+        # New Year Holidays.
+        name = tr("Новогодние каникулы")
+
+        # Labour Day.
+        self._add_holiday(tr("Праздник Весны и Труда"), MAY, 1)
 
 
 class RU(Russia):
