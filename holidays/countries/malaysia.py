@@ -85,7 +85,7 @@ class Malaysia(
         "TRG",
     )
 
-    def __init__(self, *args, **kwargs) -> None:
+    def __init__(self, *args, **kwargs) ->None:
         """
         An subclass of :py:class:`HolidayBase` representing public holidays in
         Malaysia.
@@ -125,16 +125,12 @@ class Malaysia(
 
         See parameters and usage in :py:class:`HolidayBase`.
         """
-        BuddhistCalendarHolidays.__init__(
-            self, calendar=MalaysiaBuddhistCalendar(), show_estimated=True
-        )
-        ChineseCalendarHolidays.__init__(
-            self, calendar=MalaysiaChineseCalendar(), show_estimated=True
-        )
+        BuddhistCalendarHolidays.__init__(self)
+        ChineseCalendarHolidays.__init__(self)
         ChristianHolidays.__init__(self)
-        HinduCalendarHolidays.__init__(self, calendar=MalaysiaHinduCalendar())
+        HinduCalendarHolidays.__init__(self)
         InternationalHolidays.__init__(self)
-        IslamicHolidays.__init__(self, calendar=MalaysiaIslamicCalendar())
+        IslamicHolidays.__init__(self)
         super().__init__(*args, **kwargs)
 
     def _populate(self, year):
