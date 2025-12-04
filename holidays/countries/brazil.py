@@ -141,9 +141,13 @@ class Brazil(HolidayBase, ChristianHolidays, InternationalHolidays):
         self._add_new_years_eve("Véspera de Ano-Novo")
 
     def _add_subdiv_holidays(self):
-        # Lei n. 9.093, de 12.09.1995
-        if self._year >= 1996:
-            super()._add_subdiv_holidays()
+        """Add state-specific holidays."""
+        if not self.subdiv:
+            return None
+
+        subdiv_method = getattr(self, f"_add_subdiv_{self.subdiv.lower()}_holidays", None)
+        if subdiv_method:
+            subdiv_method()
 
     def _add_subdiv_ac_holidays(self):
         def get_movable_acre(*args) -> date:
