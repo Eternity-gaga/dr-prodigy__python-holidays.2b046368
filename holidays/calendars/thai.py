@@ -313,8 +313,6 @@ class _ThaiLunisolar:
         self.__verify_calendar(calendar)
 
         start_date = self._get_start_date(year)
-        if not start_date:
-            return None
 
         return start_date + td(
             days=+191
