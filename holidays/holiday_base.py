@@ -505,8 +505,6 @@ class HolidayBase(Dict[date, str]):
             return super().__str__()
 
         parts = []
-        for attribute_name in self.__attribute_names:
-            parts.append("'%s': %s" % (attribute_name, getattr(self, attribute_name, None)))
 
         return f"{{{', '.join(parts)}}}"
 
