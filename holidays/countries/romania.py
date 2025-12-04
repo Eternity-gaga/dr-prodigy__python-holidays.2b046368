@@ -27,11 +27,6 @@ class Romania(HolidayBase, ChristianHolidays, InternationalHolidays):
     default_language = "ro"
     supported_languages = ("en_US", "ro", "uk")
 
-    def __init__(self, *args, **kwargs):
-        ChristianHolidays.__init__(self, JULIAN_CALENDAR)
-        InternationalHolidays.__init__(self)
-        super().__init__(*args, **kwargs)
-
     def _populate(self, year):
         super()._populate(year)
 
