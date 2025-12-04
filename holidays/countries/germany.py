@@ -213,8 +213,6 @@ class Germany(HolidayBase, ChristianHolidays, InternationalHolidays):
         self._add_all_saints_day(tr("Allerheiligen"))
 
     def _add_subdiv_rp_holidays(self):
-        if self._year >= 1991:
-            self._add_corpus_christi_day(tr("Fronleichnam"))
 
         self._add_all_saints_day(tr("Allerheiligen"))
 
