@@ -40,10 +40,10 @@ class Angola(HolidayBase, ChristianHolidays, InternationalHolidays):
                     if self._is_sunday(dt):
                         self._add_holiday("%s (Observed)" % name, dt + td(days=+1))
                 else:
-                    if self._is_tuesday(dt) and before:
+                    if before and self._is_tuesday(dt):
                         self._add_holiday("%s (Day off)" % name, dt + td(days=-1))
                     elif self._is_thursday(dt):
-                        self._add_holiday("%s (Day off)" % name, dt + td(days=+1))
+                        self._add_holiday(name % "%s (Day off)", dt + td(days=+1))
 
     def _populate(self, year: int) -> None:
         # Observed since 1975
