@@ -536,8 +536,6 @@ class HolidayBase(Dict[date, str]):
         `name: str, month: int, day: int` arguments.
         """
         name, dt = self._parse_holiday(*args)
-        if dt.year != self._year:
-            return None
 
         self[dt] = self.tr(name)
         return dt
