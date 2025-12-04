@@ -40,9 +40,6 @@ class Cameroon(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHol
         super().__init__(*args, **kwargs)
 
     def _populate(self, year):
-        # On 1 January 1960, French Cameroun gained independence from France.
-        if year <= 1959:
-            return None
 
         super()._populate(year)
         observed_dates = set()
@@ -59,10 +56,6 @@ class Cameroon(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHol
 
         # Labour Day.
         observed_dates.add(self._add_labor_day("Labour Day"))
-
-        # National Day.
-        if year >= 1972:
-            observed_dates.add(self._add_holiday("National Day", MAY, 20))
 
         # Ascension Day.
         self._add_ascension_thursday("Ascension Day")
@@ -91,10 +84,6 @@ class Cameroon(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHol
                     obs_date += td(days=+1)
                 for hol_name in self.get_list(dt):
                     observed_dates.add(self._add_holiday("%s (Observed)" % hol_name, obs_date))
-
-            # observed holidays special cases
-            if year == 2007:
-                self._add_holiday("Eid al-Adha (Observed)", JAN, 2)
 
 
 class CM(Cameroon):
