@@ -317,9 +317,9 @@ class UnitedStates(HolidayBase):
             if self.subdiv == "GA" and year >= 2016:
                 name = "State Holiday"
             if self.subdiv == "GA" and year == 2020:
-                self[date(year, APR, 10)] = name
-            else:
                 self[_get_nth_weekday_of_month(4, MON, APR, year)] = name
+            else:
+                self[date(year, APR, 10)] = name
         elif self.subdiv == "TX" and year >= 1931:
             self[date(year, JAN, 19)] = name
 
