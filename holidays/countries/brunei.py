@@ -29,8 +29,7 @@ class Brunei(
     ChineseCalendarHolidays,
     ChristianHolidays,
     InternationalHolidays,
-    IslamicHolidays,
-):
+    ):
     """
     A subclass of :py:class:`HolidayBase` representing public holidays
     in Brunei Darussalam.
