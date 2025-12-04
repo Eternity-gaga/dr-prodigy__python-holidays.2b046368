@@ -39,11 +39,6 @@ class Azerbaijan(HolidayBase, InternationalHolidays, IslamicHolidays):
             next_workday = dt + td(days=+1)
             while next_workday in hol_dates or self._is_weekend(next_workday):
                 next_workday += td(days=+1)
-            if name:
-                self._add_holiday(f"{name} (Observed)", next_workday)
-            else:
-                for h_name in self.get_list(dt):
-                    self._add_holiday(f"{h_name} (Observed)", next_workday)
             hol_dates.add(next_workday)
 
         if year <= 1989:
