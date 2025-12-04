@@ -90,10 +90,6 @@ class POGenerator:
             po_directory = locale_path / default_language / "LC_MESSAGES"
             po_directory.mkdir(parents=True, exist_ok=True)
             po_file_path = po_directory / f"{country_code}.po"
-            if not po_file_path.exists():
-                po_file = pofile(pot_file_path)
-                po_file.metadata["Language"] = default_language
-                po_file.save(po_file_path)
 
             # Update all .po files.
             for po_file_path in locale_path.rglob(f"{country_code}.po"):
