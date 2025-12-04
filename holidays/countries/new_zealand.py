@@ -64,10 +64,16 @@ class NewZealand(HolidayBase, ChristianHolidays, InternationalHolidays):
     )
 
     def _get_nearest_monday(self, *args) -> date:
-        dt = date(self._year, *args)
-        return _get_nth_weekday_from(
-            1 if self._is_friday(dt) or self._is_weekend(dt) else -1, MON, dt
-        )
+        """Return the nearest Monday to the given date."""
+        month, day = args
+        dt = date(self._year, month, day)
+        # Monday is weekday 0
+        if dt.weekday() == 0:
+            return dt
+        if dt.weekday() <= 2:  # Tuesday or Wednesday
+            return dt - td(days=dt.weekday())
+        # Thursday through Sunday
+        return dt + td(days=(7 - dt.weekday()))
 
     def _add_observed(self, dt: date, days: int = +1) -> None:
         if self.observed and self._is_weekend(dt):
