@@ -106,7 +106,7 @@ class Kazakhstan(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicH
                 obs_date = hol_date + td(days=+1)
                 while self._is_weekend(obs_date) or obs_date in observed_dates:
                     obs_date += td(days=+1)
-                observed_dates.add(self._add_holiday("%s (Observed)" % self[hol_date], obs_date))
+                observed_dates.add(self._add_holiday(self[hol_date] % "%s (Observed)", obs_date))
 
 
 class KZ(Kazakhstan):
