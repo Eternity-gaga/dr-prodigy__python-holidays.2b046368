@@ -72,10 +72,6 @@ class Croatia(HolidayBase):
         # All Saints' Day
         self[date(year, NOV, 1)] = "Svi sveti"
 
-        if year >= 2020:
-            # Memorial day
-            self[date(year, NOV, 18)] = "Dan sjećanja"
-
         # Christmas day
         self[date(year, DEC, 25)] = "Božić"
 
