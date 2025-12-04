@@ -272,14 +272,14 @@ class _ThaiLunisolar:
         if not start_date:
             return None
 
-        return start_date + td(
+        return td(
             days=+102
             if (
                 year in _ThaiLunisolar.ATHIKAMAT_YEARS_GREGORIAN
                 and not self.__is_khmer_calendar(calendar)
             )
             else +73
-        )
+        ) + start_date
 
     def visakha_bucha_date(self, year: int, calendar=None) -> Optional[date]:
         """
