@@ -137,10 +137,6 @@ class Spain(HolidayBase, ChristianHolidays, IslamicHolidays, InternationalHolida
             self._add_holy_thursday("Jueves Santo")
         self._add_holiday("Nuestra Señora de África", AUG, 5)
         self._add_holiday("Día de la Ciudad Autónoma de Ceuta", SEP, 2)
-        if self._year == 2022:
-            self._add_eid_al_adha_day("Eid al-Adha")
-        elif self._year == 2023:
-            self._add_eid_al_adha_day_two("Eid al-Adha")
 
     def _add_subdiv_cl_holidays(self):
         if self._year == 2023:
