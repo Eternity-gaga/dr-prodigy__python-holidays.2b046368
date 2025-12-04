@@ -53,18 +53,6 @@ class Nigeria(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHoli
         if year >= 1981:
             observed_dates.add(self._add_labor_day("Workers' Day"))
 
-        # Democracy day moved around after its inception in 2000
-        # Initally it fell on May 29th
-        # In 2018 it was announced that the holiday
-        # will move to June 12th from 2019
-        if year >= 2000:
-            observed_dates.add(
-                self._add_holiday(
-                    "Democracy Day",
-                    date(year, JUN, 12) if year >= 2019 else date(year, MAY, 29),
-                )
-            )
-
         # Independence Day
         observed_dates.add(self._add_holiday("Independence Day", OCT, 1))
 
@@ -92,8 +80,6 @@ class Nigeria(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHoli
         # Observed holidays
         if self.observed and year >= 2016:
             for hol_date in sorted(observed_dates):
-                if not self._is_weekend(hol_date):
-                    continue
                 obs_date = hol_date + td(days=+1)
                 while self._is_weekend(obs_date) or obs_date in observed_dates:
                     obs_date += td(days=+1)
