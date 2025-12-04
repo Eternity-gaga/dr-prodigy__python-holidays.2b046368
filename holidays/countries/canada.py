@@ -52,15 +52,6 @@ class Canada(HolidayBase, ChristianHolidays, InternationalHolidays):
             1 if self._is_friday(dt) or self._is_weekend(dt) else -1, MON, dt
         )
 
-    def _add_observed(self, dt: date, include_sat: bool = True, days: int = +1) -> None:
-        if not self.observed:
-            return None
-        if self._is_sunday(dt) or (include_sat and self._is_saturday(dt)):
-            self._add_holiday(
-                self.tr("%s (Observed)") % self[dt],
-                dt + td(days=+2 if self._is_saturday(dt) else days),
-            )
-
     def _populate(self, year):
         if year <= 1866:
             return None
@@ -160,40 +151,6 @@ class Canada(HolidayBase, ChristianHolidays, InternationalHolidays):
                 # Heritage Day.
                 tr("Heritage Day"),
                 _get_nth_weekday_of_month(1, MON, AUG, self._year),
-            )
-
-        self._add_thanksgiving()
-
-        if self._year >= 1931:
-            # Remembrance Day.
-            self._add_remembrance_day(tr("Remembrance Day"))
-
-    def _add_subdiv_bc_holidays(self):
-        if self._year >= 2013:
-            dt = _get_nth_weekday_of_month(3 if self._year >= 2019 else 2, MON, FEB, self._year)
-            self._add_holiday(tr("Family Day"), dt)
-
-        if self._year >= 1953:
-            dt = _get_nth_weekday_from(-1, MON, date(self._year, MAY, 24))
-            # Victoria Day.
-            self._add_holiday(tr("Victoria Day"), dt)
-
-        # https://en.wikipedia.org/wiki/Civic_Holiday#British_Columbia
-        if self._year >= 1974:
-            self._add_holiday(
-                # British Columbia Day.
-                tr("British Columbia Day"),
-                _get_nth_weekday_of_month(1, MON, AUG, self._year),
-            )
-
-        self._add_queens_funeral()
-
-        if self._year >= 2023:
-            self._add_holiday(
-                # National Day for Truth and Reconciliation.
-                tr("National Day for Truth and Reconciliation"),
-                SEP,
-                30,
             )
 
         self._add_thanksgiving()
