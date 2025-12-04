@@ -224,6 +224,10 @@ class Brazil(HolidayBase, ChristianHolidays, InternationalHolidays):
         # Bahia Independence Day.
         self._add_holiday("Independência da Bahia", JUL, 2)
 
+        if self._year >= 2011:
+            # Black Awareness Day.
+            self._add_holiday("Consciência Negra", NOV, 20)
+
     def _add_subdiv_ce_holidays(self):
         self._add_saint_josephs_day("São José")
 
