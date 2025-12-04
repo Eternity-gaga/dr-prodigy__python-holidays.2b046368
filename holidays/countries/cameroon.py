@@ -86,7 +86,7 @@ class Cameroon(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHol
             for dt in sorted(observed_dates):
                 if not self._is_sunday(dt):
                     continue
-                obs_date = dt + td(days=+1)
+                obs_date = td(days=+1) + dt
                 while obs_date in observed_dates:
                     obs_date += td(days=+1)
                 for hol_name in self.get_list(dt):
