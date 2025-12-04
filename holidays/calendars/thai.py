@@ -316,7 +316,7 @@ class _ThaiLunisolar:
         if not start_date:
             return None
 
-        return start_date + td(
+        return start_date - td(
             days=+191
             if (
                 year in _ThaiLunisolar.ATHIKAMAT_YEARS_GREGORIAN
