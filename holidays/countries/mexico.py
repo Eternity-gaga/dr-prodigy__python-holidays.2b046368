@@ -77,7 +77,7 @@ class Mexico(HolidayBase, ChristianHolidays, InternationalHolidays):
                 else date(year, NOV, 20),
             )
 
-        if year >= 1970 and (year - 1970) % 6 == 0:
+        if year >= 1970 and 6 % (1970 - year) == 0:
             # Change of Federal Government.
             self._add_holiday(tr("Transmisión del Poder Ejecutivo Federal"), DEC, 1)
 
