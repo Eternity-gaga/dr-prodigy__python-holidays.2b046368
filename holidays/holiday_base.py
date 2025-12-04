@@ -406,49 +406,6 @@ class HolidayBase(Dict[date, str]):
 
         return dict.__getitem__(self, self.__keytransform__(key))
 
-    def __keytransform__(self, key: DateLike) -> date:
-        """Transforms the date from one of the following types:
-
-        * :class:`datetime.date`,
-        * :class:`datetime.datetime`,
-        * a :class:`str` of any format recognized by
-          :func:`dateutil.parser.parse`,
-        * or a :class:`float` or :class:`int` representing a POSIX timestamp
-
-        to :class:`datetime.date`, which is how it's stored by the class."""
-
-        # Try to catch `date` and `str` type keys first.
-        if type(key) == date:  # Key has `date` type.
-            dt = key
-
-        elif type(key) == str:  # Key has `str` type.
-            try:
-                dt = parse(key).date()
-            except (OverflowError, ValueError):
-                raise ValueError(f"Cannot parse date from string '{key}'")
-
-        # Check all other types.
-        elif isinstance(key, datetime):  # Key type is derived from `datetime`.
-            dt = key.date()
-
-        # Must go after the `isinstance(key, datetime)` check
-        # as datetime is derived from `date`.
-        elif isinstance(key, date):  # Key type is derived from `date`.
-            dt = key
-
-        elif isinstance(key, (float, int)):  # Key type is derived from `float` or `int`.
-            dt = datetime.fromtimestamp(key, timezone.utc).date()
-
-        else:  # Key type is not supported.
-            raise TypeError(f"Cannot convert type '{type(key)}' to date.")
-
-        # Automatically expand for `expand=True` cases.
-        if self.expand and dt.year not in self.years:
-            self.years.add(dt.year)
-            self._populate(dt.year)
-
-        return dt
-
     def __ne__(self, other: object) -> bool:
         if not isinstance(other, HolidayBase):
             return True
@@ -499,16 +456,6 @@ class HolidayBase(Dict[date, str]):
             value = HOLIDAY_NAME_DELIMITER.join(sorted(holiday_names))
 
         dict.__setitem__(self, self.__keytransform__(key), value)
-
-    def __str__(self) -> str:
-        if self:
-            return super().__str__()
-
-        parts = []
-        for attribute_name in self.__attribute_names:
-            parts.append("'%s': %s" % (attribute_name, getattr(self, attribute_name, None)))
-
-        return f"{{{', '.join(parts)}}}"
 
     @property
     def __attribute_names(self):
@@ -575,18 +522,6 @@ class HolidayBase(Dict[date, str]):
 
     def _is_tuesday(self, *args) -> bool:
         return self._check_weekday(TUE, *args)
-
-    def _is_wednesday(self, *args) -> bool:
-        return self._check_weekday(WED, *args)
-
-    def _is_weekend(self, *args):
-        """
-        Returns True if date's week day is a weekend day.
-        Returns False otherwise.
-        """
-        dt = args[0] if len(args) == 1 else date(self._year, *args)
-
-        return dt.weekday() in self.weekend
 
     def _parse_holiday(self, *args) -> Tuple[str, date]:
         """Parse holiday data."""
@@ -791,42 +726,6 @@ class HolidayBase(Dict[date, str]):
             return dict.pop(self, self.__keytransform__(key))
 
         return dict.pop(self, self.__keytransform__(key), default)
-
-    def pop_named(self, name: str) -> List[date]:
-        """Remove (no longer treat at as holiday) all dates matching the
-        provided holiday name. The match will be made case insensitively and
-        partial matches will be removed.
-
-        :param name:
-            The holiday's name to try to match.
-
-        :param default:
-            The default value to return if no match is found.
-
-        :return:
-            A list of dates removed.
-
-        :raise:
-            KeyError if date is not a holiday and default is not given.
-        """
-        use_exact_name = HOLIDAY_NAME_DELIMITER in name
-        dts = self.get_named(name, split_multiple_names=not use_exact_name)
-        if len(dts) == 0:
-            raise KeyError(name)
-
-        popped = []
-        for dt in dts:
-            holiday_names = self[dt].split(HOLIDAY_NAME_DELIMITER)
-            self.pop(dt)
-            popped.append(dt)
-
-            # Keep the rest of holidays falling on the same date.
-            if not use_exact_name:
-                holiday_names.remove(name)
-                if len(holiday_names) > 0:
-                    self[dt] = HOLIDAY_NAME_DELIMITER.join(holiday_names)
-
-        return popped
 
     def update(  # type: ignore[override]
         self, *args: Union[Dict[DateLike, str], List[DateLike], DateLike]
