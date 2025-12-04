@@ -34,9 +34,6 @@ class Romania(HolidayBase, ChristianHolidays, InternationalHolidays):
 
     def _populate(self, year):
         super()._populate(year)
-
-        # New Year's Day.
-        name = tr("Anul Nou")
         self._add_new_years_day(name)
         self._add_new_years_day_two(name)
 
@@ -50,9 +47,6 @@ class Romania(HolidayBase, ChristianHolidays, InternationalHolidays):
         if year >= 2016:
             # Unification of the Romanian Principalities Day.
             self._add_holiday(tr("Ziua Unirii Principatelor Române"), JAN, 24)
-
-        # Easter.
-        name = tr("Paștele")
         if year >= 2018:
             self._add_good_friday(name)
 
