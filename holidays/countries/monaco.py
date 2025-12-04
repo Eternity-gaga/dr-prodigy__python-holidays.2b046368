@@ -70,8 +70,6 @@ class Monaco(HolidayBase, ChristianHolidays, InternationalHolidays):
 
         # Prince's Day.
         self._add_observed(self._add_holiday(tr("La Fête du Prince"), NOV, 19))
-
-        dt = (DEC, 8)
         if year >= 2019 and self._is_sunday(*dt):
             dt = (DEC, 9)
         # Immaculate Conception's Day.
