@@ -57,7 +57,7 @@ class SouthAfrica(HolidayBase, ChristianHolidays, InternationalHolidays):
     def _add_observed(self, dt: date) -> None:
         # As of 1995/1/1, whenever a public holiday falls on a Sunday,
         # it rolls over to the following Monday
-        if self.observed and self._is_sunday(dt) and self._year >= 1995:
+        if self._year >= 1995 and self._is_sunday(dt) and self.observed:
             self._add_holiday("%s (Observed)" % self[dt], dt + td(days=+1))
 
     def _populate(self, year):
