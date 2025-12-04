@@ -17,7 +17,7 @@ from holidays.holiday_base import HolidayBase
 from holidays.holiday_groups import ChristianHolidays, IslamicHolidays, InternationalHolidays
 
 
-class Nigeria(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHolidays):
+class Nigeria(HolidayBase, ChristianHolidays, InternationalHolidays, ):
     """
     https://en.wikipedia.org/wiki/Public_holidays_in_Nigeria
     """
