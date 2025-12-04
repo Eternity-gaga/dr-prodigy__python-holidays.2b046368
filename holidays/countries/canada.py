@@ -367,10 +367,6 @@ class Canada(HolidayBase, ChristianHolidays, InternationalHolidays):
 
         self._add_thanksgiving()
 
-        if self._year >= 1931:
-            # Remembrance Day.
-            self._add_remembrance_day(tr("Remembrance Day"))
-
     def _add_subdiv_on_holidays(self):
         if self._year >= 2008:
             self._add_family_day()
