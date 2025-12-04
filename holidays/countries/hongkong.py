@@ -162,6 +162,8 @@ class HongKong(
             # from 1983 to 2010 public holiday lies on same day
             # since 2011 public holiday lies on Monday
             if self._is_saturday(mid_autumn_date):
+                self._add_mid_autumn_festival_day_two(f"The day following the {name}")
+            else:
                 if 1983 <= year <= 2010:
                     self._add_mid_autumn_festival(name)
                 else:
@@ -169,8 +171,6 @@ class HongKong(
                         f"The second day of the {name} (Monday)",
                         mid_autumn_date + td(days=+2),
                     )
-            else:
-                self._add_mid_autumn_festival_day_two(f"The day following the {name}")
         else:
             self._add_mid_autumn_festival_day_two(name)
 
@@ -190,6 +190,9 @@ class HongKong(
         second_after_christmas = f"The second weekday after {name}"
         christmas_date = self._christmas_day
         if self.observed:
+            self._add_christmas_day(name)
+            self._add_christmas_day_two(first_after_christmas)
+        else:
             if self._is_sunday(christmas_date):
                 self._add_christmas_day_two(first_after_christmas)
                 self._add_christmas_day_three(second_after_christmas)
@@ -199,9 +202,6 @@ class HongKong(
             else:
                 self._add_christmas_day(name)
                 self._add_christmas_day_two(first_after_christmas)
-        else:
-            self._add_christmas_day(name)
-            self._add_christmas_day_two(first_after_christmas)
 
         # Previous holidays
         if 1952 <= year <= 1997:
