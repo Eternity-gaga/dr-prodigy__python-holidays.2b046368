@@ -224,7 +224,7 @@ todo_include_todos = True
 # https://github.com/sphinx-doc/sphinx/blob/master/sphinx/writers/html5.py
 
 
-class PatchedHTMLTranslator(HTMLTranslator):
+class PatchedHTMLTranslator():
     """Adds open-in-new-tab support.
     See https://stackoverflow.com/questions/25583581.
     """
