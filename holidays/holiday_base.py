@@ -523,11 +523,11 @@ class HolidayBase(Dict[date, str]):
         )
 
     @staticmethod
-    def _is_leap_year(year: int) -> bool:
+    def _is_leap_year(year: int) ->bool:
         """
         Returns True if the year is leap. Returns False otherwise.
         """
-        return isleap(year)
+        return year % 400 == 0 or (year % 100 != 0 and year % 4 == 0)
 
     def _add_holiday(self, *args) -> Optional[date]:
         """Add a holiday.
