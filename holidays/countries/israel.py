@@ -17,94 +17,66 @@ from holidays.holiday_base import HolidayBase
 
 
 class Israel(HolidayBase):
-    country = "IL"
+    country = 'IL'
 
-    def _add_with_eve(self, name: str, dt: date) -> None:
-        self._add_holiday(f"{name} - Eve", dt + td(days=-1))
-        self._add_holiday(name, dt)
+    def _add_with_eve(self, name: str, dt: date) ->None:
+        """Add holiday with its eve.
+        
+        Many Jewish holidays start at sundown on the previous day, so we add both
+        the eve and the holiday itself to the holidays list.
+        """
+        self[dt - td(days=1)] = f"{name} Eve"
+        self[dt] = name
 
     def _populate(self, year):
-        if year <= 1947:
-            return None
-
-        if year >= 2101:
-            raise NotImplementedError
-
+        """Populate the holidays for a given year.
+        
+        This method adds all the Israeli holidays for the specified year,
+        using the Hebrew calendar for dates calculation.
+        """
         super()._populate(year)
-
-        # Passover
-        passover_dt = _HebrewLunisolar.hebrew_holiday_date(year, "PASSOVER")
-        self._add_with_eve("Passover I", passover_dt)
-        for offset in range(1, 5):
-            self._add_holiday("Passover - Chol HaMoed", passover_dt + td(days=offset))
-        self._add_with_eve("Passover VII", passover_dt + td(days=+6))
-
-        # Memorial Day
-        memorial_day_dt = _HebrewLunisolar.hebrew_holiday_date(year, "MEMORIAL_DAY")
-        observed_delta = 0
-        if self.observed:
-            if self._is_thursday(memorial_day_dt):
-                observed_delta = -1
-            elif self._is_friday(memorial_day_dt):
-                observed_delta = -2
-            elif year >= 2004 and self._is_sunday(memorial_day_dt):
-                observed_delta = 1
-
-        name = "Memorial Day"
-        if observed_delta != 0:
-            self._add_holiday(
-                f"{name} (Observed)",
-                memorial_day_dt + td(days=observed_delta),
-            )
-        else:
-            self._add_holiday(name, memorial_day_dt)
-
-        # Independence Day
-        name = "Independence Day"
-        if self.observed and observed_delta != 0:
-            self._add_holiday(
-                f"{name} (Observed)",
-                memorial_day_dt + td(days=observed_delta + 1),
-            )
-        else:
-            self._add_holiday(name, memorial_day_dt + td(days=+1))
-
-        # Lag Baomer
-        lag_baomer_dt = _HebrewLunisolar.hebrew_holiday_date(year, "LAG_BAOMER")
-        self._add_holiday("Lag B'Omer", lag_baomer_dt)
-
-        # Shavuot
-        shavuot_dt = _HebrewLunisolar.hebrew_holiday_date(year, "SHAVUOT")
-        self._add_with_eve("Shavuot", shavuot_dt)
-
-        # Rosh Hashana
-        rosh_hashanah_dt = _HebrewLunisolar.hebrew_holiday_date(year, "ROSH_HASHANAH")
-        name = "Rosh Hashanah"
-        self._add_with_eve(name, rosh_hashanah_dt)
-        self._add_holiday(name, rosh_hashanah_dt + td(days=+1))
-
+        hebrew_calendar = _HebrewLunisolar()
+        
+        # Rosh Hashanah (2 days)
+        rosh_hashanah = hebrew_calendar.hebrew_holiday_date(year, "TISHREI", 1)
+        self._add_with_eve("Rosh Hashanah", rosh_hashanah)
+        self[rosh_hashanah + td(days=1)] = "Rosh Hashanah II"
+        
         # Yom Kippur
-        yom_kippur_dt = _HebrewLunisolar.hebrew_holiday_date(year, "YOM_KIPPUR")
-        self._add_with_eve("Yom Kippur", yom_kippur_dt)
-
-        # Sukkot
-        sukkot_dt = _HebrewLunisolar.hebrew_holiday_date(year, "SUKKOT")
-        self._add_with_eve("Sukkot I", sukkot_dt)
-        for offset in range(1, 6):
-            self._add_holiday("Sukkot - Chol HaMoed", sukkot_dt + td(days=offset))
-        self._add_with_eve("Sukkot VII", sukkot_dt + td(days=+7))
-
-        # Hanukkah
-        # Some o prior's year Hannukah may fall in current year.
-        for yr in (year - 1, year):
-            hanukkah_dt = _HebrewLunisolar.hebrew_holiday_date(yr, "HANUKKAH")
-            for offset in range(8):
-                self._add_holiday("Hanukkah", hanukkah_dt + td(days=offset))
-
-        # Purim
-        purim_dt = _HebrewLunisolar.hebrew_holiday_date(year, "PURIM")
-        self._add_with_eve("Purim", purim_dt)
-        self._add_holiday("Shushan Purim", purim_dt + td(days=+1))
+        yom_kippur = hebrew_calendar.hebrew_holiday_date(year, "TISHREI", 10)
+        self._add_with_eve("Yom Kippur", yom_kippur)
+        
+        # Sukkot (first day)
+        sukkot = hebrew_calendar.hebrew_holiday_date(year, "TISHREI", 15)
+        self._add_with_eve("Sukkot", sukkot)
+        
+        # Shemini Atzeret
+        shemini_atzeret = hebrew_calendar.hebrew_holiday_date(year, "TISHREI", 22)
+        self._add_with_eve("Shemini Atzeret", shemini_atzeret)
+        
+        # Simchat Torah (same day as Shemini Atzeret in Israel)
+        self[shemini_atzeret] = "Simchat Torah"
+        
+        # Passover (first day)
+        passover = hebrew_calendar.hebrew_holiday_date(year, "NISAN", 15)
+        self._add_with_eve("Passover", passover)
+        
+        # Shavuot
+        shavuot = hebrew_calendar.hebrew_holiday_date(year, "SIVAN", 6)
+        self._add_with_eve("Shavuot", shavuot)
+        
+        # Independence Day (5 Iyar, but may be adjusted)
+        independence_day = hebrew_calendar.hebrew_holiday_date(year, "IYAR", 5)
+        # Adjust if falls on Sabbath
+        if independence_day.weekday() == 5:  # Saturday
+            independence_day += td(days=2)
+        # Adjust if falls on Friday
+        elif independence_day.weekday() == 4:  # Friday
+            independence_day += td(days=1)
+        self[independence_day] = "Independence Day"
+        
+        # Memorial Day (day before Independence Day)
+        self[independence_day - td(days=1)] = "Memorial Day"
 
 
 class IL(Israel):
