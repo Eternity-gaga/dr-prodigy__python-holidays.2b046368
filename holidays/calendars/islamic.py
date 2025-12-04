@@ -1448,7 +1448,8 @@ class _IslamicLunar:
     def ashura_dates(self, year: int) -> Iterable[Tuple[date, bool]]:
         return self._get_holiday(ASHURA, year)
 
-    def eid_al_adha_dates(self, year: int) -> Iterable[Tuple[date, bool]]:
+    def eid_al_adha_dates(self, year: int) ->Iterable[Tuple[date, bool]]:
+        """Return Eid al-Adha dates for given year."""
         return self._get_holiday(EID_AL_ADHA, year)
 
     def eid_al_fitr_dates(self, year: int) -> Iterable[Tuple[date, bool]]:
