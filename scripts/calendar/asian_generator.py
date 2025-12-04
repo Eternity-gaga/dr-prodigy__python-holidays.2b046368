@@ -257,11 +257,15 @@ class _Lunisolar:
         """
         return (self.G_LUNAR_MONTH_DAYS[lunar_year - self.START_YEAR] >> 16) & 0x0F
 
-    def _lunar_month_days(self, lunar_year: int, lunar_month: int) -> int:
+    def _lunar_month_days(self, lunar_year: int, lunar_month: int) ->int:
         """
         Return the number of days in a lunar month.
         """
-        return 29 + ((self.G_LUNAR_MONTH_DAYS[lunar_year - self.START_YEAR] >> lunar_month) & 0x01)
+        leap_month = self._get_leap_month(lunar_year)
+        if lunar_month > 12 or (leap_month != 0x0F and lunar_month > leap_month):
+            lunar_month -= 1
+        month_data = self.G_LUNAR_MONTH_DAYS[lunar_year - self.START_YEAR]
+        return 29 + ((month_data >> lunar_month) & 0x01)
 
     def _lunar_year_days(self, year: int) -> int:
         """
