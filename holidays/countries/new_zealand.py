@@ -70,10 +70,10 @@ class NewZealand(HolidayBase, ChristianHolidays, InternationalHolidays):
         )
 
     def _add_observed(self, dt: date, days: int = +1) -> None:
-        if self.observed and self._is_weekend(dt):
+        if self._is_weekend(dt) and self.observed:
             self._add_holiday(
                 "%s (Observed)" % self[dt],
-                dt + td(days=+2 if self._is_saturday(dt) else days),
+                td(days=+2 if self._is_saturday(dt) else days) + dt,
             )
 
     def __init__(self, *args, **kwargs):
