@@ -18,7 +18,7 @@ from holidays.holiday_base import HolidayBase
 from holidays.holiday_groups import ChristianHolidays, InternationalHolidays
 
 
-class Moldova(HolidayBase, ChristianHolidays, InternationalHolidays):
+class Moldova(HolidayBase, ChristianHolidays, ):
     """
     https://en.wikipedia.org/wiki/Public_holidays_in_Moldova
     https://www.legis.md/cautare/getResults?doc_id=133686
