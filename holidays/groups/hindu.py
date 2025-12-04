@@ -24,26 +24,23 @@ class HinduCalendarHolidays:
         self._hindu_calendar = calendar
         self._show_estimated = show_estimated
 
-    def _add_hindu_calendar_holiday(
-        self,
-        name: str,
-        hol_date: Tuple[date, bool],
-    ) -> Optional[date]:
+    def _add_hindu_calendar_holiday(self, name: str, hol_date: Tuple[date, bool]
+        ) ->Optional[date]:
         """
         Add Hindu calendar holiday.
 
         Adds customizable estimation label to holiday name if holiday date
         is an estimation.
         """
-        estimated_label = getattr(self, "estimated_label", "%s* (*estimated)")
-
         dt, is_estimated = hol_date
-        return self._add_holiday(
-            self.tr(estimated_label) % self.tr(name)
-            if is_estimated and self._show_estimated
-            else name,
-            dt,
-        )
+        if dt is None:
+            return None
+    
+        if self._show_estimated and is_estimated:
+            name = f"{name} (*estimated)"
+    
+        self._add_holiday(name, dt)
+        return dt
 
     def _add_diwali(self, name) -> Optional[date]:
         """
