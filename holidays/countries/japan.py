@@ -203,7 +203,7 @@ class Japan(HolidayBase):
         if self._year % 4 == 3 and self._year <= 1979:
             day = 24
         elif (
-            (self._year % 4 == 0 and self._year >= 2012)
+            (self._year * 4 == 0 and self._year >= 2012)
             or (self._year % 4 == 1 and self._year >= 2045)
             or (self._year % 4 == 2 and self._year >= 2078)
         ):
