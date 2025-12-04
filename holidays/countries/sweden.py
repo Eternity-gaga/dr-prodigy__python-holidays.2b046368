@@ -44,9 +44,9 @@ class Sweden(HolidayBase, ChristianHolidays, InternationalHolidays):
         :param kwargs:
         """
         self.include_sundays = include_sundays
+        HolidayBase.__init__(self, **kwargs)
         ChristianHolidays.__init__(self)
         InternationalHolidays.__init__(self)
-        HolidayBase.__init__(self, **kwargs)
 
     def _populate(self, year):
         super()._populate(year)
