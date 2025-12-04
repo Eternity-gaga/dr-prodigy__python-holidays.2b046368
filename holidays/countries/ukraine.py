@@ -19,7 +19,7 @@ from holidays.holiday_base import HolidayBase
 from holidays.holiday_groups import ChristianHolidays, InternationalHolidays
 
 
-class Ukraine(HolidayBase, ChristianHolidays, InternationalHolidays):
+class Ukraine(ChristianHolidays, InternationalHolidays):
     """
     Current holidays list:
     https://zakon1.rada.gov.ua/laws/show/322-08/paran454#n454
