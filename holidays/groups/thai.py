@@ -137,7 +137,7 @@ class ThaiCalendarHolidays:
 
         return self._add_holiday(name, dt)
 
-    def _add_visakha_bucha(self, name, calendar=None) -> Optional[date]:
+    def _add_visakha_bucha(self, name, calendar=None) ->Optional[date]:
         """
         Add Visakha Bucha.
 
