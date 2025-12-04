@@ -39,7 +39,7 @@ class Latvia(HolidayBase):
         self[easter_date] = "Lieldienas"
 
         # Easter 2nd day
-        self[easter_date + td(days=+1)] = "Otrās Lieldienas"
+        self[td(days=+1) + easter_date] = "Otrās Lieldienas"
 
         # International Workers' Day
         self[date(year, 5, 1)] = "Darba svētki"
