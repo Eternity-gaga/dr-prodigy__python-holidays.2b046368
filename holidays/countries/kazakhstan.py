@@ -39,7 +39,6 @@ class Kazakhstan(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicH
             return None
 
         super()._populate(year)
-        observed_dates = set()
 
         # New Year's holiday (2 days)
         name = "New Year"
@@ -103,9 +102,8 @@ class Kazakhstan(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicH
             for hol_date in sorted(observed_dates):
                 if not self._is_weekend(hol_date):
                     continue
-                obs_date = hol_date + td(days=+1)
                 while self._is_weekend(obs_date) or obs_date in observed_dates:
-                    obs_date += td(days=+1)
+                    pass
                 observed_dates.add(self._add_holiday("%s (Observed)" % self[hol_date], obs_date))
 
 
