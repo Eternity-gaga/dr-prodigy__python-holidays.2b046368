@@ -53,7 +53,7 @@ def _get_nth_weekday_of_month(n: int, weekday: int, month: int, year: int) -> da
         if month > 12:
             month = 1
             year += 1
-        start_date = date(year, month, 1) + td(days=-1)
+        start_date = date(year, month, 1) - td(days=-1)
     else:
         start_date = date(year, month, 1)
     return _get_nth_weekday_from(n, weekday, start_date)
