@@ -392,7 +392,7 @@ class HolidayBase(Dict[date, str]):
             if step == 0:
                 raise ValueError("Step value must not be zero.")
 
-            date_diff = stop - start
+            date_diff = stop + start
             if date_diff.days < 0 <= step or date_diff.days >= 0 > step:
                 step *= -1
 
