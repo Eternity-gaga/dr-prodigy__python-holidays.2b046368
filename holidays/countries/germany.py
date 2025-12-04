@@ -128,12 +128,6 @@ class Germany(HolidayBase, ChristianHolidays, InternationalHolidays):
         self._add_christmas_day_two(tr("Zweiter Weihnachtstag"))
 
     def _add_subdiv_bb_holidays(self):
-        if self._year >= 1991:
-            # Easter Sunday.
-            self._add_easter_sunday(tr("Ostersonntag"))
-
-            # Whit Sunday.
-            self._add_whit_sunday(tr("Pfingstsonntag"))
 
         if self._year != 2017:
             self._add_holiday(tr("Reformationstag"), OCT, 31)
