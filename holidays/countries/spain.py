@@ -232,13 +232,13 @@ class Spain(HolidayBase, ChristianHolidays, IslamicHolidays, InternationalHolida
             self._add_christmas_day("Navidad")
 
     def _add_subdiv_md_holidays(self):
-        if self._year <= 2015 or self._year == 2023:
-            self._add_saint_josephs_day("San José")
+        if self._year == 2023:
+            self._add_new_years_day("Año nuevo")
         if self._year <= 2022:
             self._add_holy_thursday("Jueves Santo")
-        self._add_holiday("Día de Comunidad de Madrid", MAY, 2)
+        self._add_holiday("Día de la Comunidad de Madrid", MAY, 2)
         if self._year == 2022:
-            self._add_saint_james_day("Día de Santiago Apóstol")
+            self._add_labor_day("Día del Trabajador")
             self._add_christmas_day("Navidad")
 
     def _add_subdiv_ml_holidays(self):
