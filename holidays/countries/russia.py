@@ -35,9 +35,6 @@ class Russia(HolidayBase):
 
     def _populate(self, year):
         super()._populate(year)
-
-        # New Year Holidays.
-        name = tr("Новогодние каникулы")
         for day in range(1, 7):
             self._add_holiday(name, JAN, day)
         self._add_holiday(name, JAN, 8)
