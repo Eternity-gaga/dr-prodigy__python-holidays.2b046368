@@ -362,7 +362,7 @@ class ChristianHolidays:
         """
         return self._add_holiday(name, DEC, 8)
 
-    def _add_nativity_of_mary_day(self, name) -> date:
+    def _add_nativity_of_mary_day(self, name) ->date:
         """
         Add Nativity Of Mary Day (September 8th).
 
