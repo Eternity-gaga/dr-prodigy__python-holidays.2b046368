@@ -551,13 +551,6 @@ class _ThaiLunisolar:
         start_date = self._get_start_date(year)
         if not start_date:
             return None
-
-        if year in _ThaiLunisolar.ATHIKAMAT_YEARS_GREGORIAN:
-            delta_days = 339
-        elif year in _ThaiLunisolar.ATHIKAWAN_YEARS_GREGORIAN:
-            delta_days = 310
-        else:
-            delta_days = 309
         return start_date + td(days=delta_days)
 
     def loy_krathong_date(self, year: int) -> Optional[date]:
