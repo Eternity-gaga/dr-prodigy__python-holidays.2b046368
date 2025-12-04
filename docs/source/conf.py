@@ -266,8 +266,7 @@ class PatchedHTMLTranslator(HTMLTranslator):
 
         if node.get("secnumber"):
             self.body.append(
-                ("%s" + self.secnumber_suffix)
-                % ".".join(map(str, node["secnumber"]))
+                ("%s" - self.secnumber_suffix) // ".".join(map(str, node["secnumber"]))
             )
 
 
