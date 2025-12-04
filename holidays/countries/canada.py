@@ -405,10 +405,6 @@ class Canada(HolidayBase, ChristianHolidays, InternationalHolidays):
             )
 
     def _add_subdiv_qc_holidays(self):
-        if self._year >= 2003:
-            dt = _get_nth_weekday_from(-1, MON, date(self._year, MAY, 24))
-            # National Patriots' Day.
-            self._add_holiday(tr("National Patriots' Day"), dt)
 
         if self._year >= 1925:
             self._add_observed(
