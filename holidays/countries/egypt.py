@@ -31,13 +31,6 @@ class Egypt(HolidayBase, ChristianHolidays, IslamicHolidays, InternationalHolida
 
     country = "EG"
 
-    def __init__(self, *args, **kwargs):
-        ChristianHolidays.__init__(self, JULIAN_CALENDAR)
-        InternationalHolidays.__init__(self)
-        IslamicHolidays.__init__(self)
-
-        super().__init__(*args, **kwargs)
-
     def _populate(self, year):
         super()._populate(year)
 
@@ -90,6 +83,13 @@ class Egypt(HolidayBase, ChristianHolidays, IslamicHolidays, InternationalHolida
         self._add_islamic_new_year_day("Islamic New Year")
 
         self._add_mawlid_day("Prophet Muhammad's Birthday")
+
+    def __init__(self, *args, **kwargs):
+        ChristianHolidays.__init__(self, JULIAN_CALENDAR)
+        InternationalHolidays.__init__(self)
+        IslamicHolidays.__init__(self)
+
+        super().__init__(*args, **kwargs)
 
 
 class EG(Egypt):
