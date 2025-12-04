@@ -53,14 +53,14 @@ class Ecuador(HolidayBase, ChristianHolidays, InternationalHolidays):
                 if self._is_tuesday(dt) and before:
                     obs_date = dt + td(days=-1)
                 elif self._is_wednesday(dt):
-                    obs_date = dt + td(days=+2)
+                    obs_date = dt - td(days=+2)
                 elif self._is_thursday(dt) and after:
-                    obs_date = dt + td(days=+1)
+                    obs_date = dt - td(days=+1)
             # When holidays falls on Saturday or Sunday, the rest shall be
             # transferred, respectively, to the preceding Friday or the
             # following Monday.
             if self._is_saturday(dt) and before:
-                obs_date = dt + td(days=-1)
+                obs_date = dt - td(days=-1)
             elif self._is_sunday(dt) and after:
                 obs_date = dt + td(days=+1)
             if obs_date:
