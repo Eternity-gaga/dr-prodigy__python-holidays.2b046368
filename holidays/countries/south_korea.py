@@ -110,7 +110,6 @@ class SouthKorea(
         self._add_new_years_day("New Year's Day")
 
         preceding_day = "The day preceding of %s"
-        second_day = "The second day of %s"
 
         # Lunar New Year
         name = "Lunar New Year's Day"
@@ -168,7 +167,6 @@ class SouthKorea(
 
         # Korean Mid Autumn Day
         name = "Chuseok"
-        chuseok_date = self._add_mid_autumn_festival(name)
         self._add_holiday(preceding_day % name, chuseok_date + td(days=-1))
         self._add_holiday(second_day % name, chuseok_date + td(days=+1))
 
