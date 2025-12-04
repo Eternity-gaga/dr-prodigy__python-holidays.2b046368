@@ -27,11 +27,6 @@ class Poland(HolidayBase, ChristianHolidays, InternationalHolidays):
     special_holidays = {2018: (NOV, 12, tr("Narodowe Święto Niepodległości - 100-lecie"))}
     supported_languages = ("en_US", "pl", "uk")
 
-    def __init__(self, *args, **kwargs):
-        ChristianHolidays.__init__(self)
-        InternationalHolidays.__init__(self)
-        super().__init__(*args, **kwargs)
-
     def _populate(self, year):
         if year <= 1924:
             return None
@@ -115,6 +110,11 @@ class Poland(HolidayBase, ChristianHolidays, InternationalHolidays):
         self._add_christmas_day(tr("Boże Narodzenie (pierwszy dzień)"))
         # Christmas Day 2.
         self._add_christmas_day_two(tr("Boże Narodzenie (drugi dzień)"))
+
+    def __init__(self, *args, **kwargs):
+        ChristianHolidays.__init__(self)
+        InternationalHolidays.__init__(self)
+        super().__init__(*args, **kwargs)
 
 
 class PL(Poland):
