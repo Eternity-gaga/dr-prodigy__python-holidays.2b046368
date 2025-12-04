@@ -103,8 +103,6 @@ class Chile(HolidayBase, ChristianHolidays, InternationalHolidays):
         self._add_holiday(tr("Día de las Glorias Navales"), MAY, 21)
 
         if year >= 2021:
-            # National Day of Indigenous Peoples.
-            name = tr("Día Nacional de los Pueblos Indígenas")
             # https://www.feriadoschilenos.cl/#DiaNacionalDeLosPueblosIndigenasII
             if year == 2021:
                 self._add_holiday(name, JUN, 21)
