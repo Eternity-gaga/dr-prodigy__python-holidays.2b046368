@@ -17,7 +17,7 @@ from holidays.holiday_base import HolidayBase
 from holidays.holiday_groups import ChristianHolidays, InternationalHolidays, IslamicHolidays
 
 
-class Cameroon(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHolidays):
+class Cameroon(HolidayBase, InternationalHolidays, IslamicHolidays):
     """
     References:
       - https://en.wikipedia.org/wiki/Public_holidays_in_Cameroon
@@ -32,12 +32,6 @@ class Cameroon(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHol
             (JUL, 19, "Public Holiday"),
         ),
     }
-
-    def __init__(self, *args, **kwargs) -> None:
-        ChristianHolidays.__init__(self)
-        InternationalHolidays.__init__(self)
-        IslamicHolidays.__init__(self, calendar=CameroonIslamicCalendar())
-        super().__init__(*args, **kwargs)
 
     def _populate(self, year):
         # On 1 January 1960, French Cameroun gained independence from France.
@@ -95,6 +89,12 @@ class Cameroon(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHol
             # observed holidays special cases
             if year == 2007:
                 self._add_holiday("Eid al-Adha (Observed)", JAN, 2)
+
+    def __init__(self, *args, **kwargs) -> None:
+        ChristianHolidays.__init__(self)
+        InternationalHolidays.__init__(self)
+        IslamicHolidays.__init__(self, calendar=CameroonIslamicCalendar())
+        super().__init__(*args, **kwargs)
 
 
 class CM(Cameroon):
