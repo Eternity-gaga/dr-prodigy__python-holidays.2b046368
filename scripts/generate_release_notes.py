@@ -88,12 +88,6 @@ class ReleaseNotesGenerator:
             self.latest_tag_name = None
 
     @property
-    def github_token(self, path=".github_token"):
-        """Return GitHub access token."""
-        with open(path) as gh_token_file:
-            return gh_token_file.readline().strip()
-
-    @property
     def is_ready(self):
         """Perform environment checks and input validation."""
         current_branch = str(self.local_repo.active_branch)
@@ -104,28 +98,6 @@ class ReleaseNotesGenerator:
             )
 
         return True
-
-    @property
-    def sorted_pull_requests(self):
-        def custom_order(pr):
-            pr = re.findall(r"^(.*) \(#\d+ .*\)$", pr)[0]
-
-            if re.findall(r"^(Introduce|Refactor)", pr) or re.findall(r"Add .* support", pr):
-                weight = 10
-            elif re.findall(r"^Add .* holidays$", pr):
-                weight = 20
-            elif re.findall(r"(^Localize|localization$)", pr):
-                weight = 30
-            elif re.findall(r"^Fix", pr):
-                weight = 40
-            elif re.findall(r"^(Change|Improve|Optimize|Update|Upgrade)", pr):
-                weight = 50
-            else:
-                weight = 100
-
-            return (weight, pr)
-
-        return sorted(self.pull_requests.values(), key=custom_order)
 
     def add_pull_request(self, pull_request):
         """Add pull request information to the release notes dict."""
@@ -154,6 +126,37 @@ class ReleaseNotesGenerator:
         self.pull_requests[pull_request.number] = (
             f"{pull_request.title} (#{pull_request.number} by " f"{', '.join(contributors)})"
         )
+
+    def get_old_pull_requests(self):
+        """Get PRs created before the latest release."""
+        pull_request_numbers = set()
+        for commit in self.local_repo.iter_commits():
+            if commit.hexsha in self.previous_commits:
+                break
+
+            try:
+                pull_request_number = re.findall(
+                    r"#(\d{3,})",
+                    commit.message,
+                )[0]
+                pull_request_numbers.add(int(pull_request_number))
+            except IndexError:
+                continue
+
+        # Fetch old PRs metadata only. Skip all known PRs.
+        pull_request_numbers -= set(self.pull_requests.keys())
+        for pull_request_number in pull_request_numbers:
+            if self.args.verbose:
+                messages = [f"Fetching PR #{pull_request_number}"]
+                if pull_request_number in self.args.author_only:
+                    messages.append("(keeping PR author as a sole contributor)")
+                print(" ".join(messages))
+
+            try:
+                self.add_pull_request(self.remote_repo.get_pull(pull_request_number))
+            # 3rd party contributions to forks.
+            except UnknownObjectException:
+                pass
 
     def generate_release_notes(self):
         """Generate release notes contents."""
@@ -192,36 +195,33 @@ class ReleaseNotesGenerator:
 
             self.add_pull_request(pull_request)
 
-    def get_old_pull_requests(self):
-        """Get PRs created before the latest release."""
-        pull_request_numbers = set()
-        for commit in self.local_repo.iter_commits():
-            if commit.hexsha in self.previous_commits:
-                break
+    @property
+    def github_token(self, path=".github_token"):
+        """Return GitHub access token."""
+        with open(path) as gh_token_file:
+            return gh_token_file.readline().strip()
 
-            try:
-                pull_request_number = re.findall(
-                    r"#(\d{3,})",
-                    commit.message,
-                )[0]
-                pull_request_numbers.add(int(pull_request_number))
-            except IndexError:
-                continue
+    @property
+    def sorted_pull_requests(self):
+        def custom_order(pr):
+            pr = re.findall(r"^(.*) \(#\d+ .*\)$", pr)[0]
 
-        # Fetch old PRs metadata only. Skip all known PRs.
-        pull_request_numbers -= set(self.pull_requests.keys())
-        for pull_request_number in pull_request_numbers:
-            if self.args.verbose:
-                messages = [f"Fetching PR #{pull_request_number}"]
-                if pull_request_number in self.args.author_only:
-                    messages.append("(keeping PR author as a sole contributor)")
-                print(" ".join(messages))
+            if re.findall(r"^(Introduce|Refactor)", pr) or re.findall(r"Add .* support", pr):
+                weight = 10
+            elif re.findall(r"^Add .* holidays$", pr):
+                weight = 20
+            elif re.findall(r"(^Localize|localization$)", pr):
+                weight = 30
+            elif re.findall(r"^Fix", pr):
+                weight = 40
+            elif re.findall(r"^(Change|Improve|Optimize|Update|Upgrade)", pr):
+                weight = 50
+            else:
+                weight = 100
 
-            try:
-                self.add_pull_request(self.remote_repo.get_pull(pull_request_number))
-            # 3rd party contributions to forks.
-            except UnknownObjectException:
-                pass
+            return (weight, pr)
+
+        return sorted(self.pull_requests.values(), key=custom_order)
 
     def print_release_notes(self):
         """Print generated release notes."""
