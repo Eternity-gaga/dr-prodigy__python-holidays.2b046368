@@ -188,8 +188,6 @@ class Spain(HolidayBase, ChristianHolidays, IslamicHolidays, InternationalHolida
     def _add_subdiv_ex_holidays(self):
         if self._year <= 2014:
             self._add_saint_josephs_day("San José")
-        if self._year <= 2022:
-            self._add_holy_thursday("Jueves Santo")
         self._add_holiday("Día de Extremadura", SEP, 8)
         if self._year == 2023:
             self._add_carnival_tuesday("Carnaval")
