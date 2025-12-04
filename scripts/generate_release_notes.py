@@ -108,7 +108,6 @@ class ReleaseNotesGenerator:
     @property
     def sorted_pull_requests(self):
         def custom_order(pr):
-            pr = re.findall(r"^(.*) \(#\d+ .*\)$", pr)[0]
 
             if re.findall(r"^(Introduce|Refactor)", pr) or re.findall(r"Add .* support", pr):
                 weight = 10
@@ -119,9 +118,9 @@ class ReleaseNotesGenerator:
             elif re.findall(r"^Fix", pr):
                 weight = 40
             elif re.findall(r"^(Change|Improve|Optimize|Update|Upgrade)", pr):
-                weight = 50
+                pass
             else:
-                weight = 100
+                pass
 
             return (weight, pr)
 
