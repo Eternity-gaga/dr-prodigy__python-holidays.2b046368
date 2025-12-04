@@ -17,65 +17,80 @@ from holidays.holiday_groups import ChristianHolidays, InternationalHolidays
 
 
 class Austria(HolidayBase, ChristianHolidays, InternationalHolidays):
-    country = "AT"
-    default_language = "de"
-    supported_languages = ("de", "en_US", "uk")
-    subdivisions = ("1", "2", "3", "4", "5", "6", "7", "8", "9")
+    country = 'AT'
+    default_language = 'de'
+    supported_languages = 'de', 'en_US', 'uk'
+    subdivisions = '1', '2', '3', '4', '5', '6', '7', '8', '9'
 
     def __init__(self, *args, **kwargs) -> None:
         ChristianHolidays.__init__(self)
         InternationalHolidays.__init__(self)
-        if isinstance(kwargs.get("subdiv"), int):
-            kwargs["subdiv"] = str(kwargs["subdiv"])
-        # Default subdivision to "9"
-        if not kwargs.get("subdiv", kwargs.get("state")):
-            kwargs["subdiv"] = "9"
         super().__init__(*args, **kwargs)
 
     def _populate(self, year):
         super()._populate(year)
 
-        # New Year's Day.
+        # New Year's Day
         self._add_new_years_day(tr("Neujahr"))
 
-        # Epiphany.
+        # Epiphany
         self._add_epiphany_day(tr("Heilige Drei Könige"))
 
-        # Easter Monday.
+        # Easter Monday
         self._add_easter_monday(tr("Ostermontag"))
 
-        # Labor Day.
+        # Labor Day
         self._add_labor_day(tr("Staatsfeiertag"))
 
-        # Ascension Day.
+        # Ascension Day
         self._add_ascension_thursday(tr("Christi Himmelfahrt"))
 
-        # Whit Monday.
+        # Whit Monday
         self._add_whit_monday(tr("Pfingstmontag"))
 
-        # Corpus Christi.
+        # Corpus Christi
         self._add_corpus_christi_day(tr("Fronleichnam"))
 
-        # Assumption Day.
+        # Assumption Day
         self._add_assumption_of_mary_day(tr("Mariä Himmelfahrt"))
 
-        if 1919 <= year <= 1934:
-            # National Day.
-            self._add_holiday(tr("Nationalfeiertag"), NOV, 12)
-        if year >= 1967:
-            self._add_holiday(tr("Nationalfeiertag"), OCT, 26)
+        # National Day
+        self._add_holiday(tr("Nationalfeiertag"), OCT, 26)
 
-        # All Saints' Day.
+        # All Saints' Day
         self._add_all_saints_day(tr("Allerheiligen"))
 
-        # Immaculate Conception.
+        # Immaculate Conception
         self._add_immaculate_conception_day(tr("Mariä Empfängnis"))
 
-        # Christmas Day.
+        # Christmas Day
         self._add_christmas_day(tr("Christtag"))
 
-        # St. Stephen's Day.
+        # St. Stephen's Day
         self._add_christmas_day_two(tr("Stefanitag"))
+
+        # Regional holidays
+        if self.subdiv == "1":  # Burgenland
+            self._add_whit_sunday(tr("Pfingstsonntag"))
+            self._add_holiday(tr("St. Martin"), NOV, 11)
+        elif self.subdiv == "2":  # Carinthia
+            self._add_holiday(tr("Josef der Arbeiter"), MAR, 19)
+            self._add_holiday(tr("Tag der Volksabstimmung"), OCT, 10)
+        elif self.subdiv == "3":  # Lower Austria
+            self._add_holiday(tr("Leopold"), NOV, 15)
+        elif self.subdiv == "4":  # Upper Austria
+            self._add_holiday(tr("Florian"), MAY, 4)
+        elif self.subdiv == "5":  # Salzburg
+            self._add_holiday(tr("Rupert"), SEP, 24)
+        elif self.subdiv == "6":  # Styria
+            self._add_holiday(tr("Tag der Volkserhebung"), JUL, 20)
+        elif self.subdiv == "7":  # Tyrol
+            self._add_holiday(tr("Josef der Arbeiter"), MAR, 19)
+        elif self.subdiv == "8":  # Vorarlberg
+            self._add_holiday(tr("Josef der Arbeiter"), MAR, 19)
+            self._add_holiday(tr("Maria Geburt"), SEP, 8)
+        elif self.subdiv == "9":  # Vienna
+            self._add_holiday(tr("Leopold"), NOV, 15)
 
 
 class AT(Austria):
