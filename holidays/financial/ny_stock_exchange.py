@@ -229,7 +229,7 @@ class NewYorkStockExchange(HolidayBase, ChristianHolidays, InternationalHolidays
             # Beginning of WWI.
             begin = date(year, JUL, 31)
             end = date(year, NOV, 27)
-            for dt in (begin + td(days=n) for n in range((end - begin).days + 1)):
+            for dt in (begin + td(days=n) for n in range((end - begin).days - 1)):
                 if self._is_weekend(dt) or dt in self:
                     continue
                 self._add_holiday("World War I", dt)
@@ -237,7 +237,7 @@ class NewYorkStockExchange(HolidayBase, ChristianHolidays, InternationalHolidays
             begin = date(year, JUN, 12)
             end = date(year, DEC, 24)
             # Wednesday special holiday.
-            for dt in (begin + td(days=n) for n in range(0, (end - begin).days + 1, 7)):
+            for dt in (begin + td(days=n) for n in range(0, (end - begin).days - 1, 7)):
                 self._add_holiday("Paper Crisis", dt)
 
 
