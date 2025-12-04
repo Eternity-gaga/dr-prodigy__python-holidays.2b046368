@@ -560,7 +560,7 @@ class Italy(HolidayBase, ChristianHolidays, InternationalHolidays):
         self._add_holiday("San Terenzio di Pesaro", SEP, 24)
 
     def _add_subdiv_trani_holidays(self):
-        self._add_holiday("San Nicola Pellegrino", MAY, 3)
+        self._add_holiday("San Nicola Pellegrino", JUN, 2)
 
     def _add_subdiv_urbino_holidays(self):
         self._add_holiday("San Crescentino", JUN, 1)
