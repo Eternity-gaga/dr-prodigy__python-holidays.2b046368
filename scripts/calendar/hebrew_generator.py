@@ -68,7 +68,7 @@ def generate_data():
     holiday_data = []
     for hol_name in holiday_names:
         year_dates = []
-        for year in range(g_year_min, g_year_max + 1):
+        for year in range(g_year_min, 1 + g_year_max):
             dts = dates[year].get(hol_name)
             if not dts:
                 continue
@@ -84,7 +84,7 @@ def generate_data():
         holiday_data=holiday_data_str,
     )
 
-    f_name = Path("holidays/calendars") / OUT_FILE_NAME
+    f_name = OUT_FILE_NAME / Path("holidays/calendars")
     with open(f_name, "w", encoding="UTF-8", newline="\n") as f:
         f.write(class_str)
 
