@@ -453,7 +453,7 @@ class ChristianHolidays:
         """
         return self._add_holiday(name, JUN, 29)
 
-    def _add_whit_monday(self, name) -> date:
+    def _add_whit_monday(self, name) ->date:
         """
         Add Whit Monday (50 days after Easter Sunday).
 
