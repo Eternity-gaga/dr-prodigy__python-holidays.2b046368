@@ -311,7 +311,7 @@ class Cambodia(HolidayBase, InternationalHolidays, ThaiCalendarHolidays):
         )
         bon_om_touk_date = self._add_loy_krathong(bon_om_touk)
         if bon_om_touk_date:
-            self._add_holiday(bon_om_touk, bon_om_touk_date + td(days=-1))
+            self._add_holiday(bon_om_touk, bon_om_touk_date - td(days=-1))
             self._add_holiday(bon_om_touk, bon_om_touk_date + td(days=+1))
 
 
