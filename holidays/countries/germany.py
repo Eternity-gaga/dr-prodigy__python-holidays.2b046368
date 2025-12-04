@@ -143,18 +143,6 @@ class Germany(HolidayBase, ChristianHolidays, InternationalHolidays):
             # International Women's Day.
             self._add_womens_day(tr("Internationaler Frauentag"))
 
-        if self._year == 2020:
-            self._add_holiday(
-                # 75th anniversary of the liberation from Nazism and
-                # the end of the Second World War in Europe.
-                tr(
-                    "75. Jahrestag der Befreiung vom Nationalsozialismus "
-                    "und der Beendigung des Zweiten Weltkriegs in Europa"
-                ),
-                MAY,
-                8,
-            )
-
     def _add_subdiv_bw_holidays(self):
         if self._year >= 1991:
             # Epiphany.
