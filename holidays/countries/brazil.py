@@ -59,10 +59,235 @@ class Brazil(HolidayBase, ChristianHolidays, InternationalHolidays):
         "TO",  # Tocantins
     )
 
+    def _add_subdiv_go_holidays(self):
+        # Foundation of Goiás city.
+        self._add_holiday("Fundação da cidade de Goiás", JUL, 26)
+
+        # Foundation of Goiânia.
+        self._add_holiday("Pedra fundamental de Goiânia", OCT, 24)
+
+    def _add_subdiv_sp_holidays(self):
+        if self._year >= 1997:
+            # Constitutionalist Revolution.
+            self._add_holiday("Revolução Constitucionalista", JUL, 9)
+
+    def _add_subdiv_pi_holidays(self):
+        # Piauí Day.
+        self._add_holiday("Dia do Piauí", OCT, 19)
+
+    def _add_subdiv_holidays(self):
+        # Lei n. 9.093, de 12.09.1995
+        if self._year >= 1996:
+            super()._add_subdiv_holidays()
+
+    def _add_subdiv_rs_holidays(self):
+        # Gaucho Day.
+        self._add_holiday("Dia do Gaúcho", SEP, 20)
+
+    def _add_subdiv_pa_holidays(self):
+        self._add_holiday(
+            # Grão-Pará joining to independence of Brazil.
+            "Adesão do Grão-Pará à independência do Brasil",
+            AUG,
+            15,
+        )
+
+    def _add_subdiv_ma_holidays(self):
+        self._add_holiday(
+            # Maranhão joining to independence of Brazil.
+            "Adesão do Maranhão à independência do Brasil",
+            JUL,
+            28,
+        )
+
+    def _add_subdiv_sc_holidays(self):
+        if self._year >= 2004:
+            dt = date(self._year, AUG, 11)
+            if self._year >= 2005:
+                dt = _get_nth_weekday_from(1, SUN, dt)
+            self._add_holiday(
+                # Santa Catarina State Day.
+                "Dia do Estado de Santa Catarina",
+                dt,
+            )
+
+        dt = date(self._year, NOV, 25)
+        if 1999 <= self._year != 2004:
+            dt = _get_nth_weekday_from(1, SUN, dt)
+        # Saint Catherine of Alexandria Day.
+        self._add_holiday("Dia de Santa Catarina de Alexandria", dt)
+
+    def _add_subdiv_ms_holidays(self):
+        # State Creation Day.
+        self._add_holiday("Criação do Estado", OCT, 11)
+
+    def _add_subdiv_rn_holidays(self):
+        if self._year >= 2000:
+            # Rio Grande do Norte Day.
+            self._add_holiday("Dia do Rio Grande do Norte", AUG, 7)
+
+        if self._year >= 2007:
+            # Uruaçú and Cunhaú Martyrs Day.
+            self._add_holiday("Mártires de Cunhaú e Uruaçuu", OCT, 3)
+
+    def _add_subdiv_mg_holidays(self):
+        # Tiradentes' Execution.
+        self._add_holiday("Execução de Tiradentes", APR, 21)
+
+    def _add_subdiv_pe_holidays(self):
+        if self._year >= 2008:
+            self._add_holiday(
+                # Pernambuco Revolution.
+                "Revolução Pernambucana",
+                _get_nth_weekday_of_month(1, SUN, MAR, self._year),
+            )
+
+    def _add_subdiv_pb_holidays(self):
+        # State Founding Day.
+        self._add_holiday("Fundação do Estado", AUG, 5)
+
+    def _add_subdiv_al_holidays(self):
+        # Saint John's Day.
+        self._add_saint_johns_day("São João")
+
+        # Saint Peter's Day.
+        self._add_saints_peter_and_paul_day("São Pedro")
+
+        # Political Emancipation of Alagoas.
+        self._add_holiday("Emancipação Política de Alagoas", SEP, 16)
+
+        # Black Awareness Day.
+        self._add_holiday("Consciência Negra", NOV, 20)
+
+        if self._year >= 2013:
+            self._add_holiday("Dia do Evangélico", NOV, 30)
+
+    def _add_subdiv_ac_holidays(self):
+        def get_movable_acre(*args) -> date:
+            dt = date(self._year, *args)
+            if self._year >= 2009 and (
+                self._is_tuesday(dt) or self._is_wednesday(dt) or self._is_thursday(dt)
+            ):
+                dt = _get_nth_weekday_from(1, FRI, dt)
+            return dt
+
+        if self._year >= 2005:
+            # Evangelical Day.
+            self._add_holiday("Dia do Evangélico", get_movable_acre(JAN, 23))
+
+        if self._year >= 2002:
+            self._add_holiday(
+                # International Women's Day.
+                "Dia Internacional da Mulher",
+                get_movable_acre(MAR, 8),
+            )
+
+        # Founding of Acre.
+        self._add_holiday("Aniversário do Acre", JUN, 15)
+
+        if self._year >= 2004:
+            # Amazonia Day.
+            self._add_holiday("Dia da Amazônia", get_movable_acre(SEP, 5))
+
+        self._add_holiday(
+            # Signing of the Petropolis Treaty.
+            "Assinatura do Tratado de Petrópolis",
+            get_movable_acre(NOV, 17),
+        )
+
+    def _add_subdiv_pr_holidays(self):
+        # Emancipation of Paraná.
+        self._add_holiday("Emancipação do Paraná", DEC, 19)
+
+    def _add_subdiv_es_holidays(self):
+        if self._year >= 2020:
+            self._add_holiday(
+                # Our Lady of Penha.
+                "Nossa Senhora da Penha",
+                self._easter_sunday + td(days=+8),
+            )
+
+    def _add_subdiv_rj_holidays(self):
+        if self._year >= 2008:
+            # Saint George's Day.
+            self._add_saint_georges_day("São Jorge")
+
+        if self._year >= 2002:
+            self._add_holiday("Consciência Negra", NOV, 20)
+
+    def _add_subdiv_mt_holidays(self):
+        if self._year >= 2003:
+            self._add_holiday("Consciência Negra", NOV, 20)
+
+    def _add_subdiv_df_holidays(self):
+        # Founding of Brasilia.
+        self._add_holiday("Fundação de Brasília", APR, 21)
+
+        self._add_holiday("Dia do Evangélico", NOV, 30)
+
+    def _add_subdiv_ce_holidays(self):
+        self._add_saint_josephs_day("São José")
+
+        # Abolition of slavery in Ceará.
+        self._add_holiday("Abolição da escravidão no Ceará", MAR, 25)
+
+        if self._year >= 2004:
+            # Our Lady of Assumption.
+            self._add_assumption_of_mary_day("Nossa Senhora da Assunção")
+
+    def _add_subdiv_rr_holidays(self):
+        self._add_holiday("Criação do Estado", OCT, 5)
+
     def __init__(self, *args, **kwargs) -> None:
         ChristianHolidays.__init__(self)
         InternationalHolidays.__init__(self)
         super().__init__(*args, **kwargs)
+
+    def _add_subdiv_ba_holidays(self):
+        # Bahia Independence Day.
+        self._add_holiday("Independência da Bahia", JUL, 2)
+
+    def _add_subdiv_ro_holidays(self):
+        self._add_holiday("Criação do Estado", JAN, 4)
+
+        if self._year >= 2002:
+            self._add_holiday("Dia do Evangélico", JUN, 18)
+
+    def _add_subdiv_ap_holidays(self):
+        if self._year >= 2003:
+            # Saint Joseph's Day.
+            self._add_saint_josephs_day("São José")
+
+        if self._year >= 2012:
+            # Saint James' Day.
+            self._add_saint_james_day("São Tiago")
+
+        # Creation of the Federal Territory.
+        self._add_holiday("Criação do Território Federal", SEP, 13)
+
+        if self._year >= 2008:
+            self._add_holiday("Consciência Negra", NOV, 20)
+
+    def _add_subdiv_to_holidays(self):
+        if self._year >= 1998:
+            # Autonomy Day.
+            self._add_holiday("Dia da Autonomia", MAR, 18)
+
+        # Our Lady of Nativity.
+        self._add_nativity_of_mary_day("Nossa Senhora da Natividade")
+
+        self._add_holiday("Criação do Estado", OCT, 5)
+
+    def _add_subdiv_am_holidays(self):
+        self._add_holiday(
+            # Elevation of Amazonas to province.
+            "Elevação do Amazonas à categoria de província",
+            SEP,
+            5,
+        )
+
+        if self._year >= 2010:
+            self._add_holiday("Consciência Negra", NOV, 20)
 
     def _populate(self, year):
         # Decreto n. 155-B, de 14.01.1890
@@ -140,234 +365,9 @@ class Brazil(HolidayBase, ChristianHolidays, InternationalHolidays):
         # New Year's Eve.
         self._add_new_years_eve("Véspera de Ano-Novo")
 
-    def _add_subdiv_holidays(self):
-        # Lei n. 9.093, de 12.09.1995
-        if self._year >= 1996:
-            super()._add_subdiv_holidays()
-
-    def _add_subdiv_ac_holidays(self):
-        def get_movable_acre(*args) -> date:
-            dt = date(self._year, *args)
-            if self._year >= 2009 and (
-                self._is_tuesday(dt) or self._is_wednesday(dt) or self._is_thursday(dt)
-            ):
-                dt = _get_nth_weekday_from(1, FRI, dt)
-            return dt
-
-        if self._year >= 2005:
-            # Evangelical Day.
-            self._add_holiday("Dia do Evangélico", get_movable_acre(JAN, 23))
-
-        if self._year >= 2002:
-            self._add_holiday(
-                # International Women's Day.
-                "Dia Internacional da Mulher",
-                get_movable_acre(MAR, 8),
-            )
-
-        # Founding of Acre.
-        self._add_holiday("Aniversário do Acre", JUN, 15)
-
-        if self._year >= 2004:
-            # Amazonia Day.
-            self._add_holiday("Dia da Amazônia", get_movable_acre(SEP, 5))
-
-        self._add_holiday(
-            # Signing of the Petropolis Treaty.
-            "Assinatura do Tratado de Petrópolis",
-            get_movable_acre(NOV, 17),
-        )
-
-    def _add_subdiv_al_holidays(self):
-        # Saint John's Day.
-        self._add_saint_johns_day("São João")
-
-        # Saint Peter's Day.
-        self._add_saints_peter_and_paul_day("São Pedro")
-
-        # Political Emancipation of Alagoas.
-        self._add_holiday("Emancipação Política de Alagoas", SEP, 16)
-
-        # Black Awareness Day.
-        self._add_holiday("Consciência Negra", NOV, 20)
-
-        if self._year >= 2013:
-            self._add_holiday("Dia do Evangélico", NOV, 30)
-
-    def _add_subdiv_am_holidays(self):
-        self._add_holiday(
-            # Elevation of Amazonas to province.
-            "Elevação do Amazonas à categoria de província",
-            SEP,
-            5,
-        )
-
-        if self._year >= 2010:
-            self._add_holiday("Consciência Negra", NOV, 20)
-
-    def _add_subdiv_ap_holidays(self):
-        if self._year >= 2003:
-            # Saint Joseph's Day.
-            self._add_saint_josephs_day("São José")
-
-        if self._year >= 2012:
-            # Saint James' Day.
-            self._add_saint_james_day("São Tiago")
-
-        # Creation of the Federal Territory.
-        self._add_holiday("Criação do Território Federal", SEP, 13)
-
-        if self._year >= 2008:
-            self._add_holiday("Consciência Negra", NOV, 20)
-
-    def _add_subdiv_ba_holidays(self):
-        # Bahia Independence Day.
-        self._add_holiday("Independência da Bahia", JUL, 2)
-
-    def _add_subdiv_ce_holidays(self):
-        self._add_saint_josephs_day("São José")
-
-        # Abolition of slavery in Ceará.
-        self._add_holiday("Abolição da escravidão no Ceará", MAR, 25)
-
-        if self._year >= 2004:
-            # Our Lady of Assumption.
-            self._add_assumption_of_mary_day("Nossa Senhora da Assunção")
-
-    def _add_subdiv_df_holidays(self):
-        # Founding of Brasilia.
-        self._add_holiday("Fundação de Brasília", APR, 21)
-
-        self._add_holiday("Dia do Evangélico", NOV, 30)
-
-    def _add_subdiv_es_holidays(self):
-        if self._year >= 2020:
-            self._add_holiday(
-                # Our Lady of Penha.
-                "Nossa Senhora da Penha",
-                self._easter_sunday + td(days=+8),
-            )
-
-    def _add_subdiv_go_holidays(self):
-        # Foundation of Goiás city.
-        self._add_holiday("Fundação da cidade de Goiás", JUL, 26)
-
-        # Foundation of Goiânia.
-        self._add_holiday("Pedra fundamental de Goiânia", OCT, 24)
-
-    def _add_subdiv_ma_holidays(self):
-        self._add_holiday(
-            # Maranhão joining to independence of Brazil.
-            "Adesão do Maranhão à independência do Brasil",
-            JUL,
-            28,
-        )
-
-    def _add_subdiv_mg_holidays(self):
-        # Tiradentes' Execution.
-        self._add_holiday("Execução de Tiradentes", APR, 21)
-
-    def _add_subdiv_ms_holidays(self):
-        # State Creation Day.
-        self._add_holiday("Criação do Estado", OCT, 11)
-
-    def _add_subdiv_mt_holidays(self):
-        if self._year >= 2003:
-            self._add_holiday("Consciência Negra", NOV, 20)
-
-    def _add_subdiv_pa_holidays(self):
-        self._add_holiday(
-            # Grão-Pará joining to independence of Brazil.
-            "Adesão do Grão-Pará à independência do Brasil",
-            AUG,
-            15,
-        )
-
-    def _add_subdiv_pb_holidays(self):
-        # State Founding Day.
-        self._add_holiday("Fundação do Estado", AUG, 5)
-
-    def _add_subdiv_pe_holidays(self):
-        if self._year >= 2008:
-            self._add_holiday(
-                # Pernambuco Revolution.
-                "Revolução Pernambucana",
-                _get_nth_weekday_of_month(1, SUN, MAR, self._year),
-            )
-
-    def _add_subdiv_pi_holidays(self):
-        # Piauí Day.
-        self._add_holiday("Dia do Piauí", OCT, 19)
-
-    def _add_subdiv_pr_holidays(self):
-        # Emancipation of Paraná.
-        self._add_holiday("Emancipação do Paraná", DEC, 19)
-
-    def _add_subdiv_rj_holidays(self):
-        if self._year >= 2008:
-            # Saint George's Day.
-            self._add_saint_georges_day("São Jorge")
-
-        if self._year >= 2002:
-            self._add_holiday("Consciência Negra", NOV, 20)
-
-    def _add_subdiv_rn_holidays(self):
-        if self._year >= 2000:
-            # Rio Grande do Norte Day.
-            self._add_holiday("Dia do Rio Grande do Norte", AUG, 7)
-
-        if self._year >= 2007:
-            # Uruaçú and Cunhaú Martyrs Day.
-            self._add_holiday("Mártires de Cunhaú e Uruaçuu", OCT, 3)
-
-    def _add_subdiv_ro_holidays(self):
-        self._add_holiday("Criação do Estado", JAN, 4)
-
-        if self._year >= 2002:
-            self._add_holiday("Dia do Evangélico", JUN, 18)
-
-    def _add_subdiv_rr_holidays(self):
-        self._add_holiday("Criação do Estado", OCT, 5)
-
-    def _add_subdiv_rs_holidays(self):
-        # Gaucho Day.
-        self._add_holiday("Dia do Gaúcho", SEP, 20)
-
-    def _add_subdiv_sc_holidays(self):
-        if self._year >= 2004:
-            dt = date(self._year, AUG, 11)
-            if self._year >= 2005:
-                dt = _get_nth_weekday_from(1, SUN, dt)
-            self._add_holiday(
-                # Santa Catarina State Day.
-                "Dia do Estado de Santa Catarina",
-                dt,
-            )
-
-        dt = date(self._year, NOV, 25)
-        if 1999 <= self._year != 2004:
-            dt = _get_nth_weekday_from(1, SUN, dt)
-        # Saint Catherine of Alexandria Day.
-        self._add_holiday("Dia de Santa Catarina de Alexandria", dt)
-
     def _add_subdiv_se_holidays(self):
         # Sergipe Political Emancipation Day.
         self._add_holiday("Emancipação política de Sergipe", JUL, 8)
-
-    def _add_subdiv_sp_holidays(self):
-        if self._year >= 1997:
-            # Constitutionalist Revolution.
-            self._add_holiday("Revolução Constitucionalista", JUL, 9)
-
-    def _add_subdiv_to_holidays(self):
-        if self._year >= 1998:
-            # Autonomy Day.
-            self._add_holiday("Dia da Autonomia", MAR, 18)
-
-        # Our Lady of Nativity.
-        self._add_nativity_of_mary_day("Nossa Senhora da Natividade")
-
-        self._add_holiday("Criação do Estado", OCT, 5)
 
 
 class BR(Brazil):
