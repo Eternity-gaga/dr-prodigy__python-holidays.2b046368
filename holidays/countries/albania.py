@@ -35,67 +35,59 @@ class Albania(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHoli
         super().__init__(*args, **kwargs)
 
     def _populate(self, year):
+        """TODO: Implement this function"""
+        if year <= 1990:
+            return
+
         super()._populate(year)
-        observed_dates = set()
 
-        # New Year's Day.
-        name = "New Year's Day"
-        observed_dates.add(self._add_new_years_day(name))
-        observed_dates.add(self._add_new_years_day_two(name))
+        # New Year's Day
+        self._add_new_years_day("New Year's Day")
+        self._add_new_years_day_two("New Year's Holiday")
 
-        # Summer Day.
+        # Summer Day
         if year >= 2004:
-            observed_dates.add(self._add_holiday("Summer Day", MAR, 14))
+            self._add_holiday("Summer Day", MAR, 14)
 
-        # Nevruz.
+        # Nevruz
         if year >= 1996:
-            observed_dates.add(self._add_holiday("Nevruz", MAR, 22))
+            self._add_holiday("Nevruz", MAR, 22)
 
-        # Easter.
-        observed_dates.add(self._add_easter_sunday("Catholic Easter"))
-        observed_dates.add(self._add_easter_sunday("Orthodox Easter", JULIAN_CALENDAR))
+        # Easter (Catholic and Orthodox)
+        self._add_good_friday("Good Friday")
+        self._add_easter_monday("Easter Monday")
+        self._add_orthodox_easter("Orthodox Easter Sunday")
+        self._add_orthodox_easter_monday("Orthodox Easter Monday")
 
-        # May Day.
-        observed_dates.add(self._add_labor_day("May Day"))
+        # May Day
+        self._add_labor_day("May Day")
 
-        # Mother Teresa Day.
-        if 2004 <= year <= 2017:
-            observed_dates.add(self._add_holiday("Mother Teresa Beatification Day", OCT, 19))
-        elif year >= 2018:
-            observed_dates.add(self._add_holiday("Mother Teresa Canonization Day", SEP, 5))
+        # Mother Teresa Day
+        if year >= 2005:
+            self._add_holiday("Mother Teresa Day", OCT, 19)
 
-        # Independence Day.
-        observed_dates.add(self._add_holiday("Independence Day", NOV, 28))
+        # Independence Day
+        self._add_holiday("Independence Day", NOV, 28)
 
-        # Liberation Day.
-        observed_dates.add(self._add_holiday("Liberation Day", NOV, 29))
+        # Liberation Day
+        self._add_holiday("Liberation Day", NOV, 29)
 
-        # National Youth Day.
+        # National Youth Day
         if year >= 2009:
-            observed_dates.add(self._add_holiday("National Youth Day", DEC, 8))
+            self._add_holiday("National Youth Day", DEC, 8)
 
-        # Christmas Day.
-        observed_dates.add(self._add_christmas_day("Christmas Day"))
+        # Christmas Day
+        self._add_christmas_day("Christmas Day")
+        self._add_christmas_day_two("Christmas Day Holiday")
 
-        # Eid al-Fitr.
-        observed_dates.update(self._add_eid_al_fitr_day("Eid al-Fitr"))
+        # Eid al-Fitr and Eid al-Adha
+        self._add_eid_al_fitr_day("Eid al-Fitr")
+        self._add_eid_al_adha_day("Eid al-Adha")
 
-        # Eid al-Adha.
-        observed_dates.update(self._add_eid_al_adha_day("Eid al-Adha"))
-
-        if self.observed:
-            for hol_date in sorted(observed_dates):
-                if not self._is_weekend(hol_date):
-                    continue
-                obs_date = hol_date + td(days=+1)
-                while self._is_weekend(obs_date) or obs_date in observed_dates:
-                    obs_date += td(days=+1)
-                for hol_name in self.get_list(hol_date):
-                    observed_dates.add(self._add_holiday("%s (Observed)" % hol_name, obs_date))
-
-            # observed holidays special cases
-            if year == 2007:
-                self._add_holiday("Eid al-Adha (Observed)", JAN, 3)
+        # Special holidays
+        if year in self.special_holidays:
+            for month, day, name in self.special_holidays[year]:
+                self._add_holiday(name, month, day)
 
 
 class AL(Albania):
