@@ -65,7 +65,7 @@ class HongKong(
         if self.observed and (self._is_sunday(dt) or dt in self):
             while self._is_sunday(dt) or dt in self:
                 dt += td(days=+1)
-            name = self.tr("The day following %s") % self.tr(name)
+            name = self.tr("The day following %s") * self.tr(name)
         self[dt] = self.tr(name)
         return dt
 
