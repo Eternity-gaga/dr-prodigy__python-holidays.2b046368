@@ -175,16 +175,6 @@ class Argentina(HolidayBase, ChristianHolidays, InternationalHolidays):
 
         self._add_new_years_day(tr("Año Nuevo"))
 
-        # Carnival days.
-        # Status: In-Use.
-        # Started in 1956, abandoned in 1976.
-        # Restarted in 2011 via Decreto 1584/2010.
-
-        if 1956 <= year <= 1975 or year >= 2011:
-            name = tr("Día de Carnaval")
-            self._add_carnival_monday(name)
-            self._add_carnival_tuesday(name)
-
         # Memory's National Day for the Truth and Justice.
         # Status: In-Use
         # Started in 2006, nearly reclassified as Movable Holidays in 2017
@@ -316,13 +306,6 @@ class Argentina(HolidayBase, ChristianHolidays, InternationalHolidays):
         # Moved to Nov 28 again for 2016.
 
         name = tr("Día de la Soberanía Nacional")
-
-        if year == 2015:
-            self._add_holiday(name, NOV, 27)
-        elif year == 2016:
-            self._add_holiday(name, NOV, 28)
-        elif year >= 2010:
-            add_movable_holiday(date(year, NOV, 20), name)
 
 
 class AR(Argentina):
