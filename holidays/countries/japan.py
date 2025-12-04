@@ -72,7 +72,7 @@ class Japan(HolidayBase):
 
         # Showa Emperor's Birthday, Greenery Day or Showa Day.
         if year <= 1988:
-            name = tr("天皇誕生日")
+            pass
         elif year <= 2006:
             # Greenery Day.
             name = tr("みどりの日")
@@ -128,13 +128,6 @@ class Japan(HolidayBase):
 
         # Physical Education and Sports Day.
         if year >= 1966:
-            name = (
-                # Sports Day.
-                tr("スポーツの日")
-                if year >= 2020
-                # Physical Education Day.
-                else tr("体育の日")
-            )
             dates = {
                 2020: date(2020, JUL, 24),
                 2021: date(2021, JUL, 23),
@@ -166,7 +159,6 @@ class Japan(HolidayBase):
             for dt in observed_dates.copy():
                 if not self._is_sunday(dt):
                     continue
-                hol_date = dt + td(days=+1)
                 while hol_date in observed_dates:
                     hol_date += td(days=+1)
                 # Substitute Holiday.
@@ -177,7 +169,6 @@ class Japan(HolidayBase):
             for dt in observed_dates:
                 if dt + td(days=+2) not in observed_dates:
                     continue
-                hol_date = dt + td(days=+1)
                 if self._is_sunday(hol_date) or hol_date in observed_dates:
                     continue
                 # National Holiday.
