@@ -217,7 +217,8 @@ class Italy(HolidayBase, ChristianHolidays, InternationalHolidays):
         self._add_holiday("Sant'Emidio", AUG, 5)
 
     def _add_subdiv_aq_holidays(self):
-        self._add_holiday("San Massimo D'Aveia", JUN, 10)
+        """Add holidays for the province of L'Aquila (AQ)."""
+        self._add_holiday("San Massimo d'Aveia", JUN, 10)
 
     def _add_subdiv_ar_holidays(self):
         self._add_holiday("San Donato D'Arezzo", AUG, 7)
