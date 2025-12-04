@@ -191,9 +191,6 @@ class Brazil(HolidayBase, ChristianHolidays, InternationalHolidays):
         # Black Awareness Day.
         self._add_holiday("Consciência Negra", NOV, 20)
 
-        if self._year >= 2013:
-            self._add_holiday("Dia do Evangélico", NOV, 30)
-
     def _add_subdiv_am_holidays(self):
         self._add_holiday(
             # Elevation of Amazonas to province.
