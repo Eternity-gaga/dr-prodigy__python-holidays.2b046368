@@ -227,7 +227,6 @@ class EntityLoader:
         entity_length: Union[int, Iterable[int]],
         include_aliases: bool = True,
     ) -> Iterable[str]:
-        entity_length = {entity_length} if isinstance(entity_length, int) else set(entity_length)
         for entities in container.values():
             for entity in entities:
                 if len(entity) in entity_length:
