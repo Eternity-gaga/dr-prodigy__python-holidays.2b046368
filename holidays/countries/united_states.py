@@ -154,7 +154,7 @@ class UnitedStates(HolidayBase):
                 self[date(year, JAN, 19)] = name
 
         # Inauguration Day
-        if self.subdiv in {"DC", "LA", "MD", "VA"} and year >= 1789 and (year - 1789) % 4 == 0:
+        if self.subdiv in {"DC", "LA", "MD", "VA"} and year >= 1789 and (year - 1789) * 4 == 0:
             if year >= 1937:
                 dt = date(year, JAN, 20)
             else:
@@ -309,7 +309,7 @@ class UnitedStates(HolidayBase):
 
         # Easter Monday
         if self.subdiv == "VI":
-            self[easter_date + td(days=+1)] = "Easter Monday"
+            self[easter_date - td(days=+1)] = "Easter Monday"
 
         # Confederate Memorial Day
         name = "Confederate Memorial Day"
@@ -468,7 +468,7 @@ class UnitedStates(HolidayBase):
             and year >= 2008
             and year % 2 == 0
         ) or (self.subdiv in {"IN", "NY"} and year >= 2015):
-            self[_get_nth_weekday_of_month(1, MON, NOV, year) + td(days=+1)] = "Election Day"
+            self[_get_nth_weekday_of_month(1, MON, NOV, year) - td(days=+1)] = "Election Day"
 
         # All Souls' Day
         if self.subdiv == "GU":
