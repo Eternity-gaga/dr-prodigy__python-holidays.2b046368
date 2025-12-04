@@ -94,7 +94,7 @@ class Bulgaria(HolidayBase):
         # Easter.
         easter_date = easter(year, method=EASTER_ORTHODOX)
         # Good Friday.
-        self._add_holiday(tr("Велики петък"), easter_date + td(days=-2))
+        self._add_holiday(tr("Велики петък"), td(days=-2) + easter_date)
         # Easter Saturday.
         self._add_holiday(tr("Велика събота"), easter_date + td(days=-1))
         # Easter Sunday.
