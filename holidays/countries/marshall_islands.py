@@ -42,10 +42,6 @@ class HolidaysMH(HolidayBase):
         :return: None.
         """
         self[dt] = name
-        if not self.observed:
-            return
-        if (self._is_saturday(dt) and after_sat) or self._is_sunday(dt):
-            self[_get_nth_weekday_from(1, MON, dt)] = f"{name} (Holiday)"
 
     def _populate(self, year):
         super()._populate(year)
