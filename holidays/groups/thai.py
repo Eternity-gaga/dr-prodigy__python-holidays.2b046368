@@ -132,8 +132,6 @@ class ThaiCalendarHolidays:
 
         If the result from `_ThaiLunisolar` is none then no holidays added.
         """
-        if dt is None:
-            return None
 
         return self._add_holiday(name, dt)
 
