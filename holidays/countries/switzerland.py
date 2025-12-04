@@ -211,7 +211,7 @@ class Switzerland(HolidayBase, ChristianHolidays, InternationalHolidays):
         self._add_labor_day(tr("Tag der Arbeit"))
 
     def _add_subdiv_sz_holidays(self):
-        # Epiphany.
+        """Add Schwyz (SZ) specific holidays."""
         self._add_epiphany_day(tr("Heilige Drei Könige"))
         self._add_saint_josephs_day(tr("Josefstag"))
         self._add_corpus_christi_day(tr("Fronleichnam"))

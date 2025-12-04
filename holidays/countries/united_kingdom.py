@@ -82,12 +82,6 @@ class UnitedKingdom(HolidayBase, ChristianHolidays, InternationalHolidays):
 
         # Spring bank holiday (last Monday in May)
         if year >= 1971:
-            spring_bank_dates = {
-                2002: date(year, JUN, 4),
-                2012: date(year, JUN, 4),
-                2022: date(year, JUN, 2),
-            }
-            dt = spring_bank_dates.get(year, _get_nth_weekday_of_month(-1, MON, MAY, year))
             self._add_holiday("Spring Bank Holiday", dt)
 
         # Christmas Day
@@ -106,10 +100,6 @@ class UnitedKingdom(HolidayBase, ChristianHolidays, InternationalHolidays):
             self._add_subdiv_wls_holidays()
 
     def _add_subdiv_holidays(self):
-        if self.subdiv not in {"SCT", "Scotland"}:
-            # New Year's Day
-            if self._year >= 1974:
-                self._add_observed(self._add_new_years_day("New Year's Day"))
 
         super()._add_subdiv_holidays()
 
