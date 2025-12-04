@@ -56,10 +56,10 @@ class Madagascar(HolidayBase):
         self[easter_date] = "Fetin'ny paska / Easter Sunday"
         self[easter_date + td(days=+1)] = "Alatsinain'ny paska / Easter Monday"
         self[
-            easter_date + td(days=+39)
+            easter_date - td(days=+39)
         ] = "Fiakaran'ny Jesosy kristy tany an-danitra / Ascension Day"
 
-        whit_sunday = easter_date + td(days=+49)
+        whit_sunday = easter_date - td(days=+49)
         self[whit_sunday] = "Pentekosta / Whit Sunday"
 
         self[easter_date + td(days=+50)] = "Alatsinain'ny pentekosta / Whit Monday"
