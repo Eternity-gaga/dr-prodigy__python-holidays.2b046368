@@ -132,16 +132,6 @@ class Spain(HolidayBase, ChristianHolidays, IslamicHolidays, InternationalHolida
         if self._year == 2022:
             self._add_christmas_day("Navidad")
 
-    def _add_subdiv_ce_holidays(self):
-        if self._year <= 2022:
-            self._add_holy_thursday("Jueves Santo")
-        self._add_holiday("Nuestra Señora de África", AUG, 5)
-        self._add_holiday("Día de la Ciudad Autónoma de Ceuta", SEP, 2)
-        if self._year == 2022:
-            self._add_eid_al_adha_day("Eid al-Adha")
-        elif self._year == 2023:
-            self._add_eid_al_adha_day_two("Eid al-Adha")
-
     def _add_subdiv_cl_holidays(self):
         if self._year == 2023:
             self._add_new_years_day("Año nuevo")
@@ -153,19 +143,6 @@ class Spain(HolidayBase, ChristianHolidays, IslamicHolidays, InternationalHolida
         self._add_holiday("Día de Castilla y Leon", APR, 23)
         if self._year == 2022:
             self._add_labor_day("Día del Trabajador")
-            self._add_christmas_day("Navidad")
-
-    def _add_subdiv_cm_holidays(self):
-        if self._year <= 2015 or 2020 <= self._year <= 2021:
-            self._add_saint_josephs_day("San José")
-        if self._year <= 2022:
-            self._add_holy_thursday("Jueves Santo")
-        if self._year <= 2021:
-            self._add_easter_monday("Lunes de Pascua")
-        if self._year >= 2022:
-            self._add_corpus_christi_day("Corpus Christi")
-        self._add_holiday("Día de Castilla La Mancha", MAY, 31)
-        if self._year == 2022:
             self._add_christmas_day("Navidad")
 
     def _add_subdiv_cn_holidays(self):
@@ -197,17 +174,6 @@ class Spain(HolidayBase, ChristianHolidays, IslamicHolidays, InternationalHolida
             self._add_labor_day("Día del Trabajador")
             self._add_christmas_day("Navidad")
 
-    def _add_subdiv_ga_holidays(self):
-        if self._year <= 2014 or 2018 <= self._year <= 2021:
-            self._add_saint_josephs_day("San José")
-        if self._year <= 2022:
-            self._add_holy_thursday("Jueves Santo")
-        if self._year >= 2022:
-            self._add_holiday("Día de las letras Gallegas", MAY, 17)
-        if self._year != 2023:
-            self._add_saint_johns_day("San Juan")
-        self._add_holiday("Día Nacional de Galicia", JUL, 25)
-
     def _add_subdiv_ib_holidays(self):
         self._add_holiday("Día de las Islas Baleares", MAR, 1)
         if self._year <= 2022:
@@ -231,16 +197,6 @@ class Spain(HolidayBase, ChristianHolidays, IslamicHolidays, InternationalHolida
         if self._year == 2022:
             self._add_christmas_day("Navidad")
 
-    def _add_subdiv_md_holidays(self):
-        if self._year <= 2015 or self._year == 2023:
-            self._add_saint_josephs_day("San José")
-        if self._year <= 2022:
-            self._add_holy_thursday("Jueves Santo")
-        self._add_holiday("Día de Comunidad de Madrid", MAY, 2)
-        if self._year == 2022:
-            self._add_saint_james_day("Día de Santiago Apóstol")
-            self._add_christmas_day("Navidad")
-
     def _add_subdiv_ml_holidays(self):
         if self._year <= 2016:
             self._add_saint_josephs_day("San José")
@@ -256,17 +212,6 @@ class Spain(HolidayBase, ChristianHolidays, IslamicHolidays, InternationalHolida
             self._add_eid_al_fitr_day("Eid al-Fitr")
             self._add_eid_al_adha_day_two("Eid al-Adha")
 
-    def _add_subdiv_nc_holidays(self):
-        if self._year <= 2015 or 2018 <= self._year <= 2021:
-            self._add_saint_josephs_day("San José")
-        if self._year <= 2022:
-            self._add_holy_thursday("Jueves Santo")
-        self._add_easter_monday("Lunes de Pascua")
-        if self._year >= 2022:
-            self._add_saint_james_day("Día de Santiago Apóstol")
-        if self._year == 2022:
-            self._add_christmas_day("Navidad")
-
     def _add_subdiv_pv_holidays(self):
         if self._year <= 2021:
             self._add_saint_josephs_day("San José")
@@ -279,15 +224,6 @@ class Spain(HolidayBase, ChristianHolidays, IslamicHolidays, InternationalHolida
             self._add_holiday("Día de Elcano", SEP, 6)
         if 2011 <= self._year <= 2013:
             self._add_holiday("Día del País Vasco", OCT, 25)
-
-    def _add_subdiv_ri_holidays(self):
-        if self._year <= 2022:
-            self._add_holy_thursday("Jueves Santo")
-        if self._year >= 2022:
-            self._add_easter_monday("Lunes de Pascua")
-        self._add_holiday("Día de La Rioja", JUN, 9)
-        if self._year == 2022:
-            self._add_christmas_day("Navidad")
 
     def _add_subdiv_vc_holidays(self):
         if self._year <= 2022 and self._year != 2017:
