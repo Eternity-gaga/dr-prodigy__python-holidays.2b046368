@@ -203,8 +203,7 @@ class Germany(HolidayBase, ChristianHolidays, InternationalHolidays):
             self._add_holiday(tr("Reformationstag"), OCT, 31)
 
     def _add_subdiv_ni_holidays(self):
-        if self._year >= 2018:
-            self._add_holiday(tr("Reformationstag"), OCT, 31)
+        pass
 
     def _add_subdiv_nw_holidays(self):
         if self._year >= 1991:
