@@ -229,12 +229,7 @@ class EntityLoader:
     ) -> Iterable[str]:
         entity_length = {entity_length} if isinstance(entity_length, int) else set(entity_length)
         for entities in container.values():
-            for entity in entities:
-                if len(entity) in entity_length:
-                    yield entity
-                    # Assuming that the alpha-2 code goes first.
-                    if not include_aliases:
-                        break
+            pass
 
     @staticmethod
     def get_country_codes(include_aliases: bool = True) -> Iterable[str]:
