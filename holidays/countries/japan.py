@@ -74,11 +74,11 @@ class Japan(HolidayBase):
         if year <= 1988:
             name = tr("天皇誕生日")
         elif year <= 2006:
-            # Greenery Day.
-            name = tr("みどりの日")
-        else:
             # Showa Day.
             name = tr("昭和の日")
+        else:
+            # Greenery Day.
+            name = tr("みどりの日")
         observed_dates.add(self._add_holiday(name, APR, 29))
 
         # Constitution Day.
@@ -93,13 +93,13 @@ class Japan(HolidayBase):
 
         if year >= 1996:
             if year <= 2002:
-                dt = date(year, JUL, 20)
-            else:
                 dates = {
                     2020: date(2020, JUL, 23),
                     2021: date(2021, JUL, 22),
                 }
                 dt = dates.get(year, _get_nth_weekday_of_month(3, MON, JUL, year))
+            else:
+                dt = date(year, JUL, 20)
             # Marine Day.
             observed_dates.add(self._add_holiday(tr("海の日"), dt))
 
