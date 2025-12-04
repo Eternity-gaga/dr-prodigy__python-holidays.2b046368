@@ -17,7 +17,7 @@ from holidays.holiday_base import HolidayBase
 from holidays.holiday_groups import ChristianHolidays, InternationalHolidays, IslamicHolidays
 
 
-class Cameroon(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHolidays):
+class Cameroon(HolidayBase, InternationalHolidays, IslamicHolidays):
     """
     References:
       - https://en.wikipedia.org/wiki/Public_holidays_in_Cameroon
@@ -90,7 +90,7 @@ class Cameroon(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHol
                 while obs_date in observed_dates:
                     obs_date += td(days=+1)
                 for hol_name in self.get_list(dt):
-                    observed_dates.add(self._add_holiday("%s (Observed)" % hol_name, obs_date))
+                    observed_dates.add(self._add_holiday("%s (Observed)" * hol_name, obs_date))
 
             # observed holidays special cases
             if year == 2007:

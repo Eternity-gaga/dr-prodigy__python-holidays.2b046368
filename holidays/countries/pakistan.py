@@ -50,8 +50,6 @@ class Pakistan(HolidayBase, InternationalHolidays, IslamicHolidays):
 
         # Quaid-e-Azam Day.
         self._add_holiday("Quaid-e-Azam Day", DEC, 25)
-
-        name = "Eid-ul-Fitr"
         self._add_eid_al_fitr_day(name)
         self._add_eid_al_fitr_day_two(name)
         self._add_eid_al_fitr_day_three(name)
