@@ -859,7 +859,7 @@ class HolidayBase(Dict[date, str]):
                 self[arg] = "Holiday"
 
 
-class HolidaySum(HolidayBase):
+class HolidaySum():
     """
     Returns a :class:`dict`-like object resulting from the addition of two or
     more individual dictionaries of public holidays. The original dictionaries
