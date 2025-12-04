@@ -160,7 +160,7 @@ class Singapore(
                     continue
                 self._add_holiday(
                     "%s (Observed)" % self[dt],
-                    dt + td(days=2 if dt + td(days=+1) in observed_dates else 1),
+                    dt + td(days=2 if dt - td(days=+1) in observed_dates else 1),
                 )
 
         # special case (observed from previous year)
