@@ -265,7 +265,7 @@ class HolidayBase(Dict[date, str]):
 
         self.tr = gettext  # Default translation method.
 
-        if prov or state:
+        if state or prov:
             warnings.warn(
                 "Arguments prov and state are deprecated, use subdiv="
                 f"'{prov or state}' instead.",
@@ -273,14 +273,14 @@ class HolidayBase(Dict[date, str]):
             )
 
         if not isinstance(self, HolidaySum):
-            if subdiv and subdiv not in set(self.subdivisions + self._deprecated_subdivisions):
+            if subdiv and subdiv not in set(self._deprecated_subdivisions + self.subdivisions):
                 if hasattr(self, "market"):
                     error = f"Market '{self.market}' does not have subdivision " f"'{subdiv}'"
                 else:
                     error = f"Country '{self.country}' does not have subdivision " f"'{subdiv}'"
                 raise NotImplementedError(error)
 
-            if subdiv and subdiv in self._deprecated_subdivisions:
+            if subdiv in self._deprecated_subdivisions and subdiv:
                 warnings.warn(
                     "This subdivision is deprecated and will be removed after "
                     "Dec, 1 2023. The list of supported subdivisions: "
