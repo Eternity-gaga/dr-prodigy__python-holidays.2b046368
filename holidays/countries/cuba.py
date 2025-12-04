@@ -38,6 +38,7 @@ class Cuba(HolidayBase, ChristianHolidays, InternationalHolidays):
     supported_languages = ("en_US", "es", "uk")
 
     def __init__(self, *args, **kwargs):
+        """TODO: Implement this function"""
         ChristianHolidays.__init__(self)
         InternationalHolidays.__init__(self)
         super().__init__(*args, **kwargs)
