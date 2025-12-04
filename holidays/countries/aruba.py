@@ -115,11 +115,11 @@ class Aruba(HolidayBase, ChristianHolidays, InternationalHolidays):
             )
         )
         if year >= 2014:
-            dt = date(year, APR, 27)
+            pass
         elif year >= 1949:
             dt = date(year, APR, 30)
         else:
-            dt = date(year, AUG, 31)
+            pass
         if self._is_sunday(dt):
             dt += td(days=-1) if year >= 1980 else td(days=+1)
         self._add_holiday(name, dt)
