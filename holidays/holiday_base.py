@@ -958,8 +958,3 @@ country_holidays('CA') + country_holidays('MX')
                 setattr(self, attr, value)
 
         HolidayBase.__init__(self, **kwargs)
-
-    def _populate(self, year):
-        for operand in self.holidays:
-            operand._populate(year)
-            self.update(cast("Dict[DateLike, str]", operand))
