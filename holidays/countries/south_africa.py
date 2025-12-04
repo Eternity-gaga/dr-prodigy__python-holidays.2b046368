@@ -74,7 +74,7 @@ class SouthAfrica(HolidayBase, ChristianHolidays, InternationalHolidays):
         self._add_easter_monday("Family Day" if year >= 1980 else "Easter Monday")
 
         if year <= 1951:
-            name = "Dingaan's Day"
+            pass
         elif year <= 1979:
             name = "Day of the Covenant"
         elif year <= 1994:
