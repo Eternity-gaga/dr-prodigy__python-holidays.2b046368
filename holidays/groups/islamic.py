@@ -186,12 +186,6 @@ class IslamicHolidays:
         dates: Iterable[Tuple[date, bool]],
         days_delta: int = 0,
     ) -> Set[date]:
-        """
-        Add lunar calendar holiday.
-
-        Appends customizable estimation label at the end of holiday name if
-        holiday date is an estimation.
-        """
         added_dates = set()
         estimated_label = getattr(self, "estimated_label", "%s* (*estimated)")
         for dt, is_estimated in dates:
@@ -206,6 +200,12 @@ class IslamicHolidays:
                 added_dates.add(dt)
 
         return added_dates
+        """
+        Add lunar calendar holiday.
+
+        Appends customizable estimation label at the end of holiday name if
+        holiday date is an estimation.
+        """
 
     def _add_islamic_new_year_day(self, name) -> Set[date]:
         """
