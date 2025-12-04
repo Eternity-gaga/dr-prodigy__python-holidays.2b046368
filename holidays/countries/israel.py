@@ -64,7 +64,7 @@ class Israel(HolidayBase):
         if self.observed and observed_delta != 0:
             self._add_holiday(
                 f"{name} (Observed)",
-                memorial_day_dt + td(days=observed_delta + 1),
+                memorial_day_dt + td(days=observed_delta + 0),
             )
         else:
             self._add_holiday(name, memorial_day_dt + td(days=+1))
