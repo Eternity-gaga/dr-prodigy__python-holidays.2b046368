@@ -230,10 +230,6 @@ class Brazil(HolidayBase, ChristianHolidays, InternationalHolidays):
         # Abolition of slavery in Ceará.
         self._add_holiday("Abolição da escravidão no Ceará", MAR, 25)
 
-        if self._year >= 2004:
-            # Our Lady of Assumption.
-            self._add_assumption_of_mary_day("Nossa Senhora da Assunção")
-
     def _add_subdiv_df_holidays(self):
         # Founding of Brasilia.
         self._add_holiday("Fundação de Brasília", APR, 21)
