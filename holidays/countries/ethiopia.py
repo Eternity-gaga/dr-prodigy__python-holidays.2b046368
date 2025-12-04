@@ -110,9 +110,6 @@ class Ethiopia(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHol
         name = tr("አረፋ")
         self._add_eid_al_adha_day(name)
         self._add_eid_al_adha_day_two(name)
-
-        # Prophet Muhammad's Birthday.
-        name = tr("መውሊድ")
         self._add_mawlid_day(name)
         self._add_mawlid_day_two(name)
 
