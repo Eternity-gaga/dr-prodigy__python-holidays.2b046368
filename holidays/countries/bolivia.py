@@ -36,6 +36,38 @@ class Bolivia(HolidayBase, ChristianHolidays, InternationalHolidays):
         "T",
     )
 
+    def _add_subdiv_s_holidays(self):
+        # Santa Cruz Day.
+        self._add_holiday("Día del departamento de Santa Cruz", SEP, 24)
+
+    def _add_subdiv_n_holidays(self):
+        # Pando Day.
+        self._add_holiday("Día del departamento de Pando", SEP, 24)
+
+    def _add_subdiv_o_holidays(self):
+        # Carnival in Oruro.
+        self._add_holiday("Carnaval de Oruro", self._easter_sunday + td(days=-51))
+
+    def _add_subdiv_c_holidays(self):
+        # Cochabamba Day.
+        self._add_holiday("Día del departamento de Cochabamba", SEP, 14)
+
+    def _add_subdiv_t_holidays(self):
+        # La Tablada.
+        self._add_holiday("La Tablada", APR, 15)
+
+    def _add_subdiv_l_holidays(self):
+        # La Paz Day.
+        self._add_holiday("Día del departamento de La Paz", JUL, 16)
+
+    def _add_subdiv_p_holidays(self):
+        # Potosí Day.
+        self._add_holiday("Día del departamento de Potosí", NOV, 10)
+
+    def _add_subdiv_b_holidays(self):
+        # Beni Day.
+        self._add_holiday("Día del departamento de Beni", NOV, 18)
+
     def __init__(self, *args, **kwargs) -> None:
         ChristianHolidays.__init__(self)
         InternationalHolidays.__init__(self)
@@ -87,41 +119,9 @@ class Bolivia(HolidayBase, ChristianHolidays, InternationalHolidays):
                     continue
                 self._add_holiday(f"{self[dt]} (Observed)", dt + td(days=+1))
 
-    def _add_subdiv_b_holidays(self):
-        # Beni Day.
-        self._add_holiday("Día del departamento de Beni", NOV, 18)
-
-    def _add_subdiv_c_holidays(self):
-        # Cochabamba Day.
-        self._add_holiday("Día del departamento de Cochabamba", SEP, 14)
-
     def _add_subdiv_h_holidays(self):
         # Chuquisaca Day.
         self._add_holiday("Día del departamento de Chuquisaca", MAY, 25)
-
-    def _add_subdiv_l_holidays(self):
-        # La Paz Day.
-        self._add_holiday("Día del departamento de La Paz", JUL, 16)
-
-    def _add_subdiv_n_holidays(self):
-        # Pando Day.
-        self._add_holiday("Día del departamento de Pando", SEP, 24)
-
-    def _add_subdiv_p_holidays(self):
-        # Potosí Day.
-        self._add_holiday("Día del departamento de Potosí", NOV, 10)
-
-    def _add_subdiv_o_holidays(self):
-        # Carnival in Oruro.
-        self._add_holiday("Carnaval de Oruro", self._easter_sunday + td(days=-51))
-
-    def _add_subdiv_s_holidays(self):
-        # Santa Cruz Day.
-        self._add_holiday("Día del departamento de Santa Cruz", SEP, 24)
-
-    def _add_subdiv_t_holidays(self):
-        # La Tablada.
-        self._add_holiday("La Tablada", APR, 15)
 
 
 class BO(Bolivia):
