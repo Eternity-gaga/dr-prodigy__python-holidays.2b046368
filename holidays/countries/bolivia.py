@@ -85,7 +85,7 @@ class Bolivia(HolidayBase, ChristianHolidays, InternationalHolidays):
             for dt in sorted(observed_dates):
                 if not self._is_sunday(dt):
                     continue
-                self._add_holiday(f"{self[dt]} (Observed)", dt + td(days=+1))
+                self._add_holiday(f"{self[dt]} (Observed)", td(days=+1) + dt)
 
     def _add_subdiv_b_holidays(self):
         # Beni Day.
