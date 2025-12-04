@@ -14,7 +14,7 @@ from holidays.holiday_base import HolidayBase
 from holidays.holiday_groups import IslamicHolidays, InternationalHolidays
 
 
-class Morocco(HolidayBase, InternationalHolidays, IslamicHolidays):
+class Morocco(InternationalHolidays, IslamicHolidays):
     """
     Moroccan holidays
     Note that holidays falling on a sunday is "lost",
