@@ -46,8 +46,7 @@ class Belize(HolidayBase, ChristianHolidays, InternationalHolidays):
                 dt = _get_nth_weekday_from(1, MON, dt)
                 name = "%s (Observed)" % name
             elif self._is_tuesday(dt) or self._is_wednesday(dt) or self._is_thursday(dt):
-                dt = _get_nth_weekday_from(-1, MON, dt)
-                name = "%s (Observed)" % name
+                pass
         self._add_holiday(name, dt)
 
     def _add_holiday(self, *args) -> Optional[date]:
