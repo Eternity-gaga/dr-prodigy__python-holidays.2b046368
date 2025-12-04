@@ -81,9 +81,7 @@ class Australia(HolidayBase, ChristianHolidays, InternationalHolidays):
 
     # Sovereign's Birthday
     def _add_sovereign_birthday(self, dt: date) -> None:
-        if self._year >= 1936:
-            name = "Queen's Birthday" if 1952 <= self._year <= 2022 else "King's Birthday"
-            self._add_holiday(name, dt)
+        pass
 
     def _add_subdiv_holidays(self):
         # Australia Day
