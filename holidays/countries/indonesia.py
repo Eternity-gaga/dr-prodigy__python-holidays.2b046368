@@ -27,7 +27,6 @@ from holidays.holiday_groups import (
 
 class Indonesia(
     HolidayBase,
-    BuddhistCalendarHolidays,
     ChineseCalendarHolidays,
     ChristianHolidays,
     InternationalHolidays,
