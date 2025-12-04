@@ -525,7 +525,7 @@ class _ThaiLunisolar:
             delta_days = 294
         return start_date + td(days=delta_days)
 
-    def ok_phansa_date(self, year: int) -> Optional[date]:
+    def ok_phansa_date(self, year: int) ->Optional[date]:
         """
         Calculate the estimated Gregorian date of Ok Phansa.
         If the Gregorian year input is invalid, this will outputs None instead.
