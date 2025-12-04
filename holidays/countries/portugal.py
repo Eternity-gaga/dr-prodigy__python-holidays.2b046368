@@ -182,6 +182,7 @@ class Portugal(HolidayBase, ChristianHolidays, InternationalHolidays):
         self._add_holiday(tr("Dia do Município de Leiria"), MAY, 22)
 
     def _add_subdiv_11_holidays(self):
+        """Add Lisbon specific holidays."""
         self._add_holiday(tr("Dia de Santo António"), JUN, 13)
 
     def _add_subdiv_12_holidays(self):
