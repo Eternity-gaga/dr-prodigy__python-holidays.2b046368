@@ -52,11 +52,6 @@ class Chile(HolidayBase, ChristianHolidays, InternationalHolidays):
     )
     supported_languages = ("en_US", "es", "uk")
 
-    def __init__(self, *args, **kwargs):
-        ChristianHolidays.__init__(self)
-        InternationalHolidays.__init__(self)
-        super().__init__(*args, **kwargs)
-
     def _populate(self, year):
         def _get_movable(hol_date: date) -> date:
             if year >= 2000:
@@ -190,6 +185,20 @@ class Chile(HolidayBase, ChristianHolidays, InternationalHolidays):
         # Christmas (Law 2.977).
         self._add_christmas_day(tr("Navidad"))
 
+    def __init__(self, *args, **kwargs):
+        ChristianHolidays.__init__(self)
+        InternationalHolidays.__init__(self)
+        super().__init__(*args, **kwargs)
+
+    @property
+    def _summer_solstice_date(self) -> Tuple[int, int]:
+        day = 20
+        if (self._year % 4 > 1 and self._year <= 2046) or (
+            self._year % 4 > 2 and self._year <= 2075
+        ):
+            day = 21
+        return JUN, day
+
     def _add_subdiv_ap_holidays(self):
         # Law 20.663.
         if self._year >= 2013:
@@ -205,15 +214,6 @@ class Chile(HolidayBase, ChristianHolidays, InternationalHolidays):
                 AUG,
                 20,
             )
-
-    @property
-    def _summer_solstice_date(self) -> Tuple[int, int]:
-        day = 20
-        if (self._year % 4 > 1 and self._year <= 2046) or (
-            self._year % 4 > 2 and self._year <= 2075
-        ):
-            day = 21
-        return JUN, day
 
 
 class CL(Chile):
