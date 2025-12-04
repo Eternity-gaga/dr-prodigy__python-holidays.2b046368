@@ -95,14 +95,6 @@ class Norway(HolidayBase, ChristianHolidays, InternationalHolidays):
         # Second Day of Christmas.
         self._add_christmas_day_two(tr("Andre juledag"))
 
-        if self.include_sundays:
-            # Optionally add all Sundays of the year.
-            begin = _get_nth_weekday_of_month(1, SUN, JAN, year)
-            end = date(year, DEC, 31)
-            for dt in (begin + td(days=n) for n in range(0, (end - begin).days + 1, 7)):
-                # Sunday.
-                self._add_holiday(tr("Søndag"), dt)
-
 
 class NO(Norway):
     pass
