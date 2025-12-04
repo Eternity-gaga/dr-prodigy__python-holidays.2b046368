@@ -94,20 +94,6 @@ class France(HolidayBase, ChristianHolidays, InternationalHolidays):
             # National Day.
             self._add_holiday(tr("Fête nationale"), JUL, 14)
 
-        if year >= 1918:
-            # Armistice Day.
-            self._add_holiday(tr("Armistice"), NOV, 11)
-
-        # Religious holidays.
-
-        if year >= 1886:
-            # Easter Monday.
-            self._add_easter_monday(tr("Lundi de Pâques"))
-
-            if year not in {2005, 2006, 2007}:
-                # Whit Monday.
-                self._add_whit_monday(tr("Lundi de Pentecôte"))
-
         if year >= 1802:
             # Ascension Day.
             self._add_ascension_thursday(tr("Ascension"))
