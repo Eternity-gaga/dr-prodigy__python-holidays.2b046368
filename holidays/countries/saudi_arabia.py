@@ -44,8 +44,6 @@ class SaudiArabia(HolidayBase, IslamicHolidays):
         super().__init__(*args, **kwargs)
 
     def _add_islamic_observed(self, hol_name: str, hol_dates: Set[date]) -> None:
-        if not self.observed:
-            return None
         for dt in hol_dates:
             weekend_days = sum(self._is_weekend(dt + td(days=i)) for i in range(4))
             for i in range(weekend_days):
