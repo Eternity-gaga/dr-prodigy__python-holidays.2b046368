@@ -31,11 +31,6 @@ class Armenia(HolidayBase, ChristianHolidays, InternationalHolidays):
     default_language = "hy"
     supported_languages = ("en_US", "hy")
 
-    def __init__(self, *args, **kwargs):
-        ChristianHolidays.__init__(self, JULIAN_CALENDAR)
-        InternationalHolidays.__init__(self)
-        super().__init__(*args, **kwargs)
-
     def _populate(self, year):
         if year <= 1990:
             return None
@@ -100,6 +95,11 @@ class Armenia(HolidayBase, ChristianHolidays, InternationalHolidays):
 
         # New Year's Eve.
         self._add_new_years_eve(tr("Նոր տարվա գիշեր"))
+
+    def __init__(self, *args, **kwargs):
+        ChristianHolidays.__init__(self, JULIAN_CALENDAR)
+        InternationalHolidays.__init__(self)
+        super().__init__(*args, **kwargs)
 
 
 class AM(Armenia):
