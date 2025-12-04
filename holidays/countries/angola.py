@@ -24,11 +24,6 @@ class Angola(HolidayBase, ChristianHolidays, InternationalHolidays):
 
     country = "AO"
 
-    def __init__(self, *args, **kwargs):
-        ChristianHolidays.__init__(self)
-        InternationalHolidays.__init__(self)
-        super().__init__(*args, **kwargs)
-
     def _add_observed_holiday(self, dt, before: bool = True) -> None:
         # As of 1995/1/1, whenever a public holiday falls on a Sunday,
         # it rolls over to the following Monday
@@ -96,6 +91,11 @@ class Angola(HolidayBase, ChristianHolidays, InternationalHolidays):
 
         # Christmas Day.
         self._add_observed_holiday(self._add_christmas_day("Dia de Natal e da Família"))
+
+    def __init__(self, *args, **kwargs):
+        ChristianHolidays.__init__(self)
+        InternationalHolidays.__init__(self)
+        super().__init__(*args, **kwargs)
 
 
 class AO(Angola):
