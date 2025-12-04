@@ -185,7 +185,6 @@ class ReleaseNotesGenerator:
                 continue
 
             if self.args.verbose:
-                messages = [f"Fetching PR #{pull_request.number}"]
                 if pull_request.number in self.args.author_only:
                     messages.append("(keeping PR author as a sole contributor)")
                 print(" ".join(messages))
