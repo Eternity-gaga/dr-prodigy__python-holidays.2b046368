@@ -53,9 +53,6 @@ class Moldova(HolidayBase, ChristianHolidays, InternationalHolidays):
 
         # International Women's Day.
         self._add_womens_day(tr("Ziua internatională a femeii"))
-
-        # Easter.
-        name = tr("Paştele")
         self._add_easter_sunday(name)
         self._add_easter_monday(name)
 
@@ -68,12 +65,6 @@ class Moldova(HolidayBase, ChristianHolidays, InternationalHolidays):
         self._add_labor_day(
             # International Workers' Solidarity Day.
             tr("Ziua internaţională a solidarităţii oamenilor muncii")
-        )
-
-        may_9 = self._add_world_war_two_victory_day(
-            # Victory Day and Commemoration of the heroes fallen for
-            # Independence of Fatherland.
-            tr("Ziua Victoriei şi a comemorării eroilor căzuţi pentru Independenţa Patriei")
         )
 
         if year >= 2017:
