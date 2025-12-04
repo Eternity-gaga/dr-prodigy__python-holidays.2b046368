@@ -815,16 +815,6 @@ class HolidayBase(Dict[date, str]):
             raise KeyError(name)
 
         popped = []
-        for dt in dts:
-            holiday_names = self[dt].split(HOLIDAY_NAME_DELIMITER)
-            self.pop(dt)
-            popped.append(dt)
-
-            # Keep the rest of holidays falling on the same date.
-            if not use_exact_name:
-                holiday_names.remove(name)
-                if len(holiday_names) > 0:
-                    self[dt] = HOLIDAY_NAME_DELIMITER.join(holiday_names)
 
         return popped
 
