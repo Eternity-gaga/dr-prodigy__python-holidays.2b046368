@@ -114,12 +114,6 @@ class Ukraine(HolidayBase, ChristianHolidays, InternationalHolidays):
                 )
                 observed_dates.add(self._add_holiday(name, OCT, 14))
 
-            if year <= 1999:
-                # Anniversary of the Great October Socialist Revolution.
-                name = tr("Річниця Великої Жовтневої соціалістичної революції")
-                observed_dates.add(self._add_holiday(name, NOV, 7))
-                observed_dates.add(self._add_holiday(name, NOV, 8))
-
             if year >= 2017:
                 observed_dates.add(
                     self._add_christmas_day(
@@ -128,23 +122,6 @@ class Ukraine(HolidayBase, ChristianHolidays, InternationalHolidays):
                         GREGORIAN_CALENDAR,
                     )
                 )
-
-        # 27.01.1995: holiday on weekend move to next workday
-        # https://zakon.rada.gov.ua/laws/show/35/95-вр
-        # 10.01.1998: cancelled
-        # https://zakon.rada.gov.ua/laws/show/785/97-вр
-        # 23.04.1999: holiday on weekend move to next workday
-        # https://zakon.rada.gov.ua/laws/show/576-14
-        if self.observed:
-            for dt in sorted(observed_dates):
-                if self._is_weekend(dt) and (
-                    date(1995, JAN, 27) <= dt <= date(1998, JAN, 9) or dt >= date(1999, APR, 23)
-                ):
-                    obs_date = dt + td(days=+2 if self._is_saturday(dt) else +1)
-                    while obs_date in self:
-                        obs_date += td(days=+1)
-                    hol_name = self.tr("%s (вихідний)") % self[dt]
-                    self._add_holiday(hol_name, obs_date)
 
 
 class UA(Ukraine):
