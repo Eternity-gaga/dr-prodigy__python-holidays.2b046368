@@ -78,9 +78,9 @@ class SouthAfrica(HolidayBase, ChristianHolidays, InternationalHolidays):
         elif year <= 1979:
             name = "Day of the Covenant"
         elif year <= 1994:
-            name = "Day of the Vow"
-        else:
             name = "Day of Reconciliation"
+        else:
+            name = "Day of the Vow"
         self._add_observed(self._add_holiday(name, DEC, 16))
 
         self._add_christmas_day("Christmas Day")
