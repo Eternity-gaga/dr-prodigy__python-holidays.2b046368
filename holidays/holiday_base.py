@@ -544,11 +544,15 @@ class HolidayBase(Dict[date, str]):
 
     def _add_subdiv_holidays(self):
         """Populate subdivision holidays."""
-        if self.subdiv is not None:
-            subdiv = self.subdiv.replace("-", "_").replace(" ", "_").lower()
-            add_subdiv_holidays = getattr(self, f"_add_subdiv_{subdiv}_holidays", None)
-            if add_subdiv_holidays and callable(add_subdiv_holidays):
-                add_subdiv_holidays()
+        if not self.subdiv:
+            return
+
+        # Get the method name for the subdivision's holidays
+        method_name = f"_add_{self.subdiv.lower()}_holidays"
+    
+        # Call the subdivision-specific method if it exists
+        if hasattr(self, method_name):
+            getattr(self, method_name)()
 
     def _check_weekday(self, weekday: int, *args) -> bool:
         """
