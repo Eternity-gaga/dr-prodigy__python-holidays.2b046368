@@ -31,66 +31,6 @@ class Egypt(HolidayBase, ChristianHolidays, IslamicHolidays, InternationalHolida
 
     country = "EG"
 
-    def __init__(self, *args, **kwargs):
-        ChristianHolidays.__init__(self, JULIAN_CALENDAR)
-        InternationalHolidays.__init__(self)
-        IslamicHolidays.__init__(self)
-
-        super().__init__(*args, **kwargs)
-
-    def _populate(self, year):
-        super()._populate(year)
-
-        # New Year's Day
-        self._add_new_years_day("New Year's Day - Bank Holiday")
-
-        # Coptic Christmas
-        self._add_christmas_day("Coptic Christmas")
-
-        # 25th of Jan
-        if year >= 2012:
-            self._add_holiday("Revolution Day - January 25", JAN, 25)
-        elif year >= 2009:
-            self._add_holiday("Police Day", JAN, 25)
-
-        # Coptic Easter - Orthodox Easter
-        self._add_easter_sunday("Coptic Easter Sunday")
-        self._add_easter_monday("Sham El Nessim")  # Spring Festival
-
-        # Sinai Libration Day
-        if year > 1982:
-            self._add_holiday("Sinai Liberation Day", APR, 25)
-
-        # Labour Day
-        self._add_labor_day("Labour Day")
-
-        # Armed Forces Day
-        self._add_holiday("Armed Forces Day", OCT, 6)
-
-        # 30 June Revolution Day
-        if year >= 2014:
-            self._add_holiday("30 June Revolution Day", JUN, 30)
-
-        # Revolution Day
-        if year > 1952:
-            self._add_holiday("Revolution Day", JUL, 23)
-
-        # Eid al-Fitr - Feast Festive
-        self._add_eid_al_fitr_day("Eid al-Fitr")
-        self._add_eid_al_fitr_day_two("Eid al-Fitr Holiday")
-        self._add_eid_al_fitr_day_three("Eid al-Fitr Holiday")
-
-        self._add_arafah_day("Arafat Day")
-
-        # Arafat Day & Eid al-Adha - Scarfice Festive
-        self._add_eid_al_adha_day("Eid al-Adha")
-        self._add_eid_al_adha_day_two("Eid al-Adha Holiday")
-        self._add_eid_al_adha_day_three("Eid al-Adha Holiday")
-
-        self._add_islamic_new_year_day("Islamic New Year")
-
-        self._add_mawlid_day("Prophet Muhammad's Birthday")
-
 
 class EG(Egypt):
     pass
