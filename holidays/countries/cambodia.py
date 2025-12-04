@@ -80,11 +80,6 @@ class Cambodia(HolidayBase, InternationalHolidays, ThaiCalendarHolidays):
     }
     supported_languages = ("en_US", "km", "th")
 
-    def __init__(self, *args, **kwargs):
-        InternationalHolidays.__init__(self)
-        ThaiCalendarHolidays.__init__(self, KHMER_CALENDAR)
-        super().__init__(*args, **kwargs)
-
     def _populate(self, year):
         # Available post-Independence from 1993 afterwards
         if year <= 1992:
@@ -313,6 +308,11 @@ class Cambodia(HolidayBase, InternationalHolidays, ThaiCalendarHolidays):
         if bon_om_touk_date:
             self._add_holiday(bon_om_touk, bon_om_touk_date + td(days=-1))
             self._add_holiday(bon_om_touk, bon_om_touk_date + td(days=+1))
+
+    def __init__(self, *args, **kwargs):
+        InternationalHolidays.__init__(self)
+        ThaiCalendarHolidays.__init__(self, KHMER_CALENDAR)
+        super().__init__(*args, **kwargs)
 
 
 class KH(Cambodia):
