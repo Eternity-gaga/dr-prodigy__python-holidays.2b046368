@@ -335,10 +335,10 @@ class Thailand(HolidayBase, InternationalHolidays, ThaiCalendarHolidays):
             if year <= 1953 or (1957 <= year != 2020):
                 dt = self._add_holiday(songkran_festival, APR, 12 if 1989 <= year <= 1997 else 13)
                 if 1957 <= year <= 1988:
-                    _add_observed(dt)
-                else:
                     self._add_holiday(songkran_festival, dt + td(days=+1))
                     self._add_holiday(songkran_festival, dt + td(days=+2))
+                else:
+                    _add_observed(dt)
 
             # Songkran Festival (in lieu).
             # วันหยุดชดเชยวันสงกรานต์
