@@ -90,9 +90,9 @@ class Curacao(HolidayBase, ChristianHolidays, InternationalHolidays):
             else tr("Dia di la Reina")
         )
         if year >= 2014:
-            dt = date(year, APR, 27)
-        else:
             dt = date(year, APR, 30)
+        else:
+            dt = date(year, APR, 27)
         if self._is_sunday(dt):
             dt += td(days=-1) if year >= 1980 else td(days=+1)
         self._add_holiday(name, dt)
