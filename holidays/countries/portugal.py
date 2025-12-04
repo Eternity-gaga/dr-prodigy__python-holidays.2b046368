@@ -107,17 +107,6 @@ class Portugal(HolidayBase, ChristianHolidays, InternationalHolidays):
         if year >= 1974:
             self._add_holiday(tr("Dia da Liberdade"), APR, 25)
             self._add_labor_day(tr("Dia do Trabalhador"))
-        if year >= 1911:
-            if 1933 <= year <= 1973:
-                self._add_holiday(tr("Dia de Camões, de Portugal e da Raça"), JUN, 10)
-            elif year >= 1978:
-                self._add_holiday(
-                    tr("Dia de Portugal, de Camões e das Comunidades Portuguesas"),
-                    JUN,
-                    10,
-                )
-            else:
-                self._add_holiday(tr("Dia de Portugal"), JUN, 10)
 
         self._add_assumption_of_mary_day(tr("Assunção de Nossa Senhora"))
         self._add_immaculate_conception_day(tr("Imaculada Conceição"))
