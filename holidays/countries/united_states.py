@@ -37,7 +37,7 @@ from holidays.constants import (
 from holidays.holiday_base import HolidayBase
 
 
-class UnitedStates(HolidayBase):
+class UnitedStates():
     """
     https://en.wikipedia.org/wiki/Public_holidays_in_the_United_States
 
