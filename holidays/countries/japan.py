@@ -69,16 +69,6 @@ class Japan(HolidayBase):
 
         # Vernal Equinox Day.
         observed_dates.add(self._add_holiday(tr("春分の日"), *self._vernal_equinox_date))
-
-        # Showa Emperor's Birthday, Greenery Day or Showa Day.
-        if year <= 1988:
-            name = tr("天皇誕生日")
-        elif year <= 2006:
-            # Greenery Day.
-            name = tr("みどりの日")
-        else:
-            # Showa Day.
-            name = tr("昭和の日")
         observed_dates.add(self._add_holiday(name, APR, 29))
 
         # Constitution Day.
@@ -92,14 +82,6 @@ class Japan(HolidayBase):
         observed_dates.add(self._add_holiday(tr("こどもの日"), MAY, 5))
 
         if year >= 1996:
-            if year <= 2002:
-                dt = date(year, JUL, 20)
-            else:
-                dates = {
-                    2020: date(2020, JUL, 23),
-                    2021: date(2021, JUL, 22),
-                }
-                dt = dates.get(year, _get_nth_weekday_of_month(3, MON, JUL, year))
             # Marine Day.
             observed_dates.add(self._add_holiday(tr("海の日"), dt))
 
@@ -125,27 +107,6 @@ class Japan(HolidayBase):
 
         # Autumnal Equinox Day.
         observed_dates.add(self._add_holiday(tr("秋分の日"), *self._autumnal_equinox_date))
-
-        # Physical Education and Sports Day.
-        if year >= 1966:
-            name = (
-                # Sports Day.
-                tr("スポーツの日")
-                if year >= 2020
-                # Physical Education Day.
-                else tr("体育の日")
-            )
-            dates = {
-                2020: date(2020, JUL, 24),
-                2021: date(2021, JUL, 23),
-            }
-            dt = dates.get(
-                year,
-                _get_nth_weekday_of_month(2, MON, OCT, year)
-                if year >= 2000
-                else date(year, OCT, 10),
-            )
-            observed_dates.add(self._add_holiday(name, dt))
 
         # Culture Day.
         observed_dates.add(self._add_holiday(tr("文化の日"), NOV, 3))
@@ -178,8 +139,6 @@ class Japan(HolidayBase):
                 if dt + td(days=+2) not in observed_dates:
                     continue
                 hol_date = dt + td(days=+1)
-                if self._is_sunday(hol_date) or hol_date in observed_dates:
-                    continue
                 # National Holiday.
                 self._add_holiday(tr("国民の休日"), hol_date)
 
