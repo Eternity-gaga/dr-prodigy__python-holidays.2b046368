@@ -41,15 +41,6 @@ class Australia(HolidayBase, ChristianHolidays, InternationalHolidays):
         InternationalHolidays.__init__(self)
         super().__init__(*args, **kwargs)
 
-    def _add_observed(self, dt: date, include_sat: bool = True, days: int = +1) -> None:
-        if not self.observed:
-            return None
-        if self._is_sunday(dt) or (include_sat and self._is_saturday(dt)):
-            self._add_holiday(
-                "%s (Observed)" % self[dt],
-                dt + td(days=+2 if self._is_saturday(dt) else days),
-            )
-
     def _populate(self, year):
         super()._populate(year)
 
@@ -115,61 +106,6 @@ class Australia(HolidayBase, ChristianHolidays, InternationalHolidays):
         )
 
         super()._add_subdiv_holidays()
-
-    def _add_subdiv_act_holidays(self):
-        # Easter
-        self._add_holy_saturday("Easter Saturday")
-        self._add_easter_sunday("Easter Sunday")
-
-        # Labour Day
-        self._add_holiday("Labour Day", _get_nth_weekday_of_month(1, MON, OCT, self._year))
-
-        # Sovereign's Birthday
-        self._add_sovereign_birthday(_get_nth_weekday_of_month(2, MON, JUN, self._year))
-
-        # Anzac Day
-        if self._year >= 1921:
-            self._add_observed(date(self._year, APR, 25), include_sat=False)
-
-        # Canberra Day
-        # Info from https://www.timeanddate.com/holidays/australia/canberra-day
-        # and https://en.wikipedia.org/wiki/Canberra_Day
-        if self._year >= 1913:
-            if self._year <= 1957:
-                dt = date(self._year, MAR, 12)
-            elif self._year <= 2007:
-                dt = _get_nth_weekday_of_month(3, MON, MAR, self._year)
-            elif self._year == 2012:
-                dt = date(self._year, MAR, 12)
-            else:
-                dt = _get_nth_weekday_of_month(2, MON, MAR, self._year)
-            self._add_holiday("Canberra Day", dt)
-
-        # Family & Community Day
-        if 2007 <= self._year <= 2017:
-            # first Monday of the September/October school holidays
-            # moved to the second Monday if this falls on Labour day
-            # TODO need a formula for the ACT school holidays then
-            # http://www.cmd.act.gov.au/communication/holidays
-            fc_dates = {
-                2010: date(2010, SEP, 26),
-                2011: date(2011, OCT, 10),
-                2012: date(2012, OCT, 8),
-                2013: date(2013, SEP, 30),
-                2014: date(2014, SEP, 29),
-                2015: date(2015, SEP, 28),
-                2016: date(2016, SEP, 26),
-                2017: date(2017, SEP, 25),
-            }
-            dt = fc_dates.get(self._year, _get_nth_weekday_of_month(1, TUE, NOV, self._year))
-            self._add_holiday("Family & Community Day", dt)
-
-        # Reconciliation Day
-        if self._year >= 2018:
-            self._add_holiday(
-                "Reconciliation Day",
-                _get_nth_weekday_from(1, MON, date(self._year, MAY, 27)),
-            )
 
     def _add_subdiv_nsw_holidays(self):
         # Easter
@@ -312,24 +248,6 @@ class Australia(HolidayBase, ChristianHolidays, InternationalHolidays):
                 _get_nth_weekday_from(1, FRI, date(self._year, SEP, 24)),
             )
             self._add_holiday("Grand Final Day", dt)
-
-    def _add_subdiv_wa_holidays(self):
-        # Labour Day
-        self._add_holiday("Labour Day", _get_nth_weekday_of_month(1, MON, MAR, self._year))
-
-        # Sovereign's Birthday
-        self._add_sovereign_birthday(_get_nth_weekday_from(-1, MON, date(self._year, OCT, 1)))
-
-        # Anzac Day
-        if self._year >= 1921:
-            self._add_observed(date(self._year, APR, 25))
-
-        # Western Australia Day
-        if self._year >= 1833:
-            self._add_holiday(
-                "Western Australia Day" if self._year >= 2015 else "Foundation Day",
-                _get_nth_weekday_of_month(1, MON, JUN, self._year),
-            )
 
 
 class AU(Australia):
