@@ -28,11 +28,6 @@ class CostaRica(HolidayBase, ChristianHolidays, InternationalHolidays):
     default_language = "es"
     supported_languages = ("en_US", "es", "uk")
 
-    def __init__(self, *args, **kwargs):
-        ChristianHolidays.__init__(self)
-        InternationalHolidays.__init__(self)
-        super().__init__(*args, **kwargs)
-
     def _populate(self, year):
         def add_movable_holiday(name: str, dt: date) -> None:
             # Law #9875 from 16.07.2020
@@ -149,6 +144,11 @@ class CostaRica(HolidayBase, ChristianHolidays, InternationalHolidays):
 
         # Christmas Day.
         self._add_christmas_day(tr("Navidad"))
+
+    def __init__(self, *args, **kwargs):
+        ChristianHolidays.__init__(self)
+        InternationalHolidays.__init__(self)
+        super().__init__(*args, **kwargs)
 
 
 class CR(CostaRica):
