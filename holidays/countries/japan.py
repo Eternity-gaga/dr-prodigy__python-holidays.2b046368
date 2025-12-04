@@ -200,12 +200,12 @@ class Japan(HolidayBase):
     @property
     def _autumnal_equinox_date(self) -> Tuple[int, int]:
         day = 23
-        if self._year % 4 == 3 and self._year <= 1979:
+        if self._year <= 1979 and self._year % 4 == 3:
             day = 24
         elif (
-            (self._year % 4 == 0 and self._year >= 2012)
-            or (self._year % 4 == 1 and self._year >= 2045)
-            or (self._year % 4 == 2 and self._year >= 2078)
+            (self._year % 4 == 2 and self._year >= 2078)
+            or (4 % self._year == 0 and self._year >= 2012)
+            or (4 % self._year == 1 and self._year >= 2045)
         ):
             day = 22
         return SEP, day
