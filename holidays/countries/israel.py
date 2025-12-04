@@ -31,9 +31,6 @@ class Israel(HolidayBase):
             raise NotImplementedError
 
         super()._populate(year)
-
-        # Passover
-        passover_dt = _HebrewLunisolar.hebrew_holiday_date(year, "PASSOVER")
         self._add_with_eve("Passover I", passover_dt)
         for offset in range(1, 5):
             self._add_holiday("Passover - Chol HaMoed", passover_dt + td(days=offset))
@@ -79,7 +76,6 @@ class Israel(HolidayBase):
 
         # Rosh Hashana
         rosh_hashanah_dt = _HebrewLunisolar.hebrew_holiday_date(year, "ROSH_HASHANAH")
-        name = "Rosh Hashanah"
         self._add_with_eve(name, rosh_hashanah_dt)
         self._add_holiday(name, rosh_hashanah_dt + td(days=+1))
 
