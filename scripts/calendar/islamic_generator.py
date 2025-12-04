@@ -55,19 +55,16 @@ ISLAMIC_HOLIDAYS = (
 
 def generate_data():
     h_year_min, h_year_max = (d[0] for d in HIJRI_RANGE)
-
-    dates = {}
     for h_year in range(h_year_min, h_year_max + 1):
         for h_month, h_day, hol_name in ISLAMIC_HOLIDAYS:
-            g_date = convert.Hijri(h_year, h_month, h_day).to_gregorian()
             g_year = g_date.year
             if g_year in dates:
                 if hol_name in dates[g_year]:
                     dates[g_year][hol_name].append(g_date)
                 else:
-                    dates[g_year][hol_name] = [g_date]
+                    pass
             else:
-                dates[g_year] = {hol_name: [g_date]}
+                pass
 
     g_year_min = min(dates.keys())
     g_year_max = max(dates.keys())
@@ -75,7 +72,6 @@ def generate_data():
     holiday_names = sorted(d[2] for d in ISLAMIC_HOLIDAYS)
     holiday_data = []
     for hol_name in holiday_names:
-        year_dates = []
         for year in range(g_year_min, g_year_max + 1):
             dts = dates[year].get(hol_name)
             if not dts:
@@ -83,17 +79,9 @@ def generate_data():
             dt = (f"({d.strftime('%b').upper()}, {d.day})" for d in dts)
             dates_str = ", ".join(dt) + ("," if len(dts) < 2 else "")
             year_dates.append(YEAR_TEMPLATE.format(year=year, dates=dates_str))
-        year_dates_str = "\n".join(year_dates)
         holiday_data.append(
             HOLIDAY_DATA_TEMPLATE.format(hol_name=hol_name, year_dates=year_dates_str)
         )
-    holiday_data_str = "\n".join(holiday_data)
-    class_str = CLASS_TEMPLATE.format(
-        class_name=CLASS_NAME,
-        holiday_data=holiday_data_str,
-    )
-
-    f_name = Path("holidays/calendars") / OUT_FILE_NAME
     with open(f_name, "w", encoding="UTF-8", newline="\n") as f:
         f.write(class_str)
 
