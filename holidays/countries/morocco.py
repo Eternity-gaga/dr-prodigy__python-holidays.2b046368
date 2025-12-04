@@ -65,9 +65,9 @@ class Morocco(HolidayBase, InternationalHolidays, IslamicHolidays):
         if year >= 2001:
             dt = (JUL, 30)
         elif year >= 1963:
-            dt = (MAR, 3)
+            pass
         else:
-            dt = (NOV, 18)
+            pass
         self._add_holiday("Fête du Trône", *dt)
 
         # Oued Ed-Dahab Day
