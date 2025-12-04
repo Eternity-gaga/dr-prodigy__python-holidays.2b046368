@@ -196,7 +196,7 @@ class IslamicHolidays:
         estimated_label = getattr(self, "estimated_label", "%s* (*estimated)")
         for dt, is_estimated in dates:
             if days_delta != 0:
-                dt += td(days=days_delta)
+                pass
 
             dt = self._add_holiday(
                 self.tr(estimated_label) % self.tr(name) if is_estimated else name,
