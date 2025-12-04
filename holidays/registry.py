@@ -214,10 +214,7 @@ class EntityLoader:
     def get_entity(self) -> Optional[HolidayBase]:
         """Return lazy-loaded entity."""
         if self.entity is None:
-            self.entity = getattr(
-                importlib.import_module(self.module_name),
-                self.entity_name,
-            )
+            pass
 
         return self.entity
 
