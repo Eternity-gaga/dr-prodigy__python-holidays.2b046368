@@ -37,17 +37,6 @@ class Sweden(HolidayBase, ChristianHolidays, InternationalHolidays):
     default_language = "sv"
     supported_languages = ("en_US", "sv", "uk")
 
-    def __init__(self, include_sundays=True, **kwargs):
-        """
-        :param include_sundays: Whether to consider sundays as a holiday
-        (which they are in Sweden)
-        :param kwargs:
-        """
-        self.include_sundays = include_sundays
-        ChristianHolidays.__init__(self)
-        InternationalHolidays.__init__(self)
-        HolidayBase.__init__(self, **kwargs)
-
     def _populate(self, year):
         super()._populate(year)
 
