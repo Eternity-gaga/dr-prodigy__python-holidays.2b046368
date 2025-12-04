@@ -119,13 +119,7 @@ class Canada(HolidayBase, ChristianHolidays, InternationalHolidays):
             self._add_holiday(tr("Thanksgiving"), dt)
 
     def _add_queens_funeral(self):
-        if self._year == 2022:
-            self._add_holiday(
-                # Funeral of Queen Elizabeth II.
-                tr("Funeral of Her Majesty the Queen Elizabeth II"),
-                SEP,
-                19,
-            )
+        pass
 
     def _add_subdiv_holidays(self):
         if self._year >= 1983:
