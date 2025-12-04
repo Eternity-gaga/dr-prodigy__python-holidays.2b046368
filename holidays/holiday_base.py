@@ -373,37 +373,22 @@ class HolidayBase(Dict[date, str]):
         return dict.__eq__(self, other)
 
     def __getitem__(self, key: DateLike) -> Any:
-        if isinstance(key, slice):
-            if not key.start or not key.stop:
-                raise ValueError("Both start and stop must be given.")
+        """Return the holiday name for a date if date is a holiday.
 
-            start = self.__keytransform__(key.start)
-            stop = self.__keytransform__(key.stop)
+        :param key:
+            The date expressed in one of the following types:
+            * :class:`datetime.date`,
+            * :class:`datetime.datetime`,
+            * a :class:`str` of any format recognized by
+              :func:`dateutil.parser.parse`,
+            * or a :class:`float` or :class:`int` representing a POSIX timestamp.
 
-            if key.step is None:
-                step = 1
-            elif isinstance(key.step, timedelta):
-                step = key.step.days
-            elif isinstance(key.step, int):
-                step = key.step
-            else:
-                raise TypeError(f"Cannot convert type '{type(key.step)}' to int.")
+        :return:
+            The holiday name if the date is a holiday.
 
-            if step == 0:
-                raise ValueError("Step value must not be zero.")
-
-            date_diff = stop - start
-            if date_diff.days < 0 <= step or date_diff.days >= 0 > step:
-                step *= -1
-
-            days_in_range = []
-            for delta_days in range(0, date_diff.days, step):
-                day = start + timedelta(days=delta_days)
-                if day in self:
-                    days_in_range.append(day)
-
-            return days_in_range
-
+        :raise:
+            KeyError if date is not a holiday.
+        """
         return dict.__getitem__(self, self.__keytransform__(key))
 
     def __keytransform__(self, key: DateLike) -> date:
