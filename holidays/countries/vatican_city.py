@@ -14,7 +14,7 @@ from holidays.holiday_base import HolidayBase
 from holidays.holiday_groups import ChristianHolidays
 
 
-class VaticanCity(HolidayBase, ChristianHolidays):
+class VaticanCity(ChristianHolidays):
     """
     References:
       - https://en.wikipedia.org/wiki/Public_holidays_in_Vatican_City
