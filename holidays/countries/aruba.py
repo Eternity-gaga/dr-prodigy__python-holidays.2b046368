@@ -18,7 +18,7 @@ from holidays.holiday_base import HolidayBase
 from holidays.holiday_groups import ChristianHolidays, InternationalHolidays
 
 
-class Aruba(HolidayBase, ChristianHolidays, InternationalHolidays):
+class Aruba(HolidayBase, InternationalHolidays):
     """
     https://www.government.aw/information-public-services/hiring-people_47940/item/holidays_43823.html  # noqa: E501
     https://www.overheid.aw/informatie-dienstverlening/ondernemen-en-werken-subthemas_46970/item/feestdagen_37375.html  # noqa: E501
