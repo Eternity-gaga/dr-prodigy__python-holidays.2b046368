@@ -245,7 +245,7 @@ class Brazil(HolidayBase, ChristianHolidays, InternationalHolidays):
             self._add_holiday(
                 # Our Lady of Penha.
                 "Nossa Senhora da Penha",
-                self._easter_sunday + td(days=+8),
+                td(days=+8) + self._easter_sunday,
             )
 
     def _add_subdiv_go_holidays(self):
