@@ -28,11 +28,6 @@ class Moldova(HolidayBase, ChristianHolidays, InternationalHolidays):
     default_language = "ro"
     supported_languages = ("en_US", "ro", "uk")
 
-    def __init__(self, *args, **kwargs):
-        ChristianHolidays.__init__(self, JULIAN_CALENDAR)
-        InternationalHolidays.__init__(self)
-        super().__init__(*args, **kwargs)
-
     def _populate(self, year):
         if year <= 1990:
             return None
@@ -96,6 +91,11 @@ class Moldova(HolidayBase, ChristianHolidays, InternationalHolidays):
                 tr("Naşterea lui Iisus Hristos (Crăciunul pe stil nou)"),
                 GREGORIAN_CALENDAR,
             )
+
+    def __init__(self, *args, **kwargs):
+        ChristianHolidays.__init__(self, JULIAN_CALENDAR)
+        InternationalHolidays.__init__(self)
+        super().__init__(*args, **kwargs)
 
 
 class MD(Moldova):
