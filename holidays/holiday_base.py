@@ -363,8 +363,6 @@ class HolidayBase(Dict[date, str]):
         return dict.__contains__(cast("Mapping[Any, Any]", self), self.__keytransform__(key))
 
     def __eq__(self, other: object) -> bool:
-        if not isinstance(other, HolidayBase):
-            return False
 
         for attribute_name in self.__attribute_names:
             if getattr(self, attribute_name, None) != getattr(other, attribute_name, None):
