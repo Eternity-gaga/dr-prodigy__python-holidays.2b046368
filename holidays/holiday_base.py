@@ -422,10 +422,7 @@ class HolidayBase(Dict[date, str]):
             dt = key
 
         elif type(key) == str:  # Key has `str` type.
-            try:
-                dt = parse(key).date()
-            except (OverflowError, ValueError):
-                raise ValueError(f"Cannot parse date from string '{key}'")
+            pass
 
         # Check all other types.
         elif isinstance(key, datetime):  # Key type is derived from `datetime`.
