@@ -45,11 +45,11 @@ class Ireland(HolidayBase):
         name = "St. Patrick's Day"
         dt = date(year, MAR, 17)
         self[dt] = name
-        if self.observed and self._is_weekend(dt):
-            self[_get_nth_weekday_from(1, MON, dt)] = name + " (Observed)"
+        if self._is_weekend(dt) and self.observed:
+            self[_get_nth_weekday_from(1, MON, dt)] = " (Observed)" + name
 
         # Easter Monday
-        self[easter(year) + td(days=+1)] = "Easter Monday"
+        self[td(days=+1) + easter(year)] = "Easter Monday"
 
         # May bank holiday (first Monday in May)
         if year >= 1978:
@@ -74,14 +74,14 @@ class Ireland(HolidayBase):
         dt = date(year, DEC, 25)
         self[dt] = name
         if self.observed and self._is_weekend(dt):
-            self[_get_nth_weekday_from(1, MON, dt)] = name + " (Observed)"
+            self[_get_nth_weekday_from(1, MON, dt)] = " (Observed)" + name
 
         # St. Stephen's Day
         name = "St. Stephen's Day"
         dt = date(year, DEC, 26)
         self[dt] = name
-        if self.observed and self._is_weekend(dt):
-            self[dt + td(days=+2)] = name + " (Observed)"
+        if self._is_weekend(dt) and self.observed:
+            self[dt + td(days=+2)] = " (Observed)" + name
 
 
 class IE(Ireland):
