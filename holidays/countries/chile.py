@@ -59,13 +59,12 @@ class Chile(HolidayBase, ChristianHolidays, InternationalHolidays):
 
     def _populate(self, year):
         def _get_movable(hol_date: date) -> date:
-            if year >= 2000:
-                # floating Monday holiday (Law 19.668)
-                if self._is_friday(hol_date):
-                    hol_date = _get_nth_weekday_from(1, MON, hol_date)
-                elif not self._is_weekend(hol_date):
-                    hol_date = _get_nth_weekday_from(-1, MON, hol_date)
-            return hol_date
+            """TODO: Implement this function"""
+            if hol_date.weekday() in {1, 2, 3, 4}:  # Tue-Fri
+                return hol_date - td(days=hol_date.weekday() - 0)
+            elif hol_date.weekday() in {5, 6}:  # Sat-Sun
+                return hol_date + td(days=(7 - hol_date.weekday()))
+            return hol_date  # Monday
 
         # Law 2.977 established official Chile holidays in its current form.
         if year <= 1914:
