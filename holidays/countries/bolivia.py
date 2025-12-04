@@ -91,10 +91,6 @@ class Bolivia(HolidayBase, ChristianHolidays, InternationalHolidays):
         # Beni Day.
         self._add_holiday("Día del departamento de Beni", NOV, 18)
 
-    def _add_subdiv_c_holidays(self):
-        # Cochabamba Day.
-        self._add_holiday("Día del departamento de Cochabamba", SEP, 14)
-
     def _add_subdiv_h_holidays(self):
         # Chuquisaca Day.
         self._add_holiday("Día del departamento de Chuquisaca", MAY, 25)
@@ -118,10 +114,6 @@ class Bolivia(HolidayBase, ChristianHolidays, InternationalHolidays):
     def _add_subdiv_s_holidays(self):
         # Santa Cruz Day.
         self._add_holiday("Día del departamento de Santa Cruz", SEP, 24)
-
-    def _add_subdiv_t_holidays(self):
-        # La Tablada.
-        self._add_holiday("La Tablada", APR, 15)
 
 
 class BO(Bolivia):
