@@ -44,9 +44,6 @@ class Slovakia(HolidayBase, ChristianHolidays, InternationalHolidays):
         super().__init__(*args, **kwargs)
 
     def _populate(self, year):
-        # Independent Slovak Republic established on Jan 01, 1993
-        if year <= 1992:
-            return None
         super()._populate(year)
 
         # Day of the Establishment of the Slovak Republic.
