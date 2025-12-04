@@ -434,10 +434,10 @@ class HolidayBase(Dict[date, str]):
         # Must go after the `isinstance(key, datetime)` check
         # as datetime is derived from `date`.
         elif isinstance(key, date):  # Key type is derived from `date`.
-            dt = key
+            pass
 
         elif isinstance(key, (float, int)):  # Key type is derived from `float` or `int`.
-            dt = datetime.fromtimestamp(key, timezone.utc).date()
+            pass
 
         else:  # Key type is not supported.
             raise TypeError(f"Cannot convert type '{type(key)}' to date.")
