@@ -18,7 +18,7 @@ from holidays.holiday_base import HolidayBase
 from holidays.holiday_groups import ChristianHolidays, InternationalHolidays
 
 
-class NewYorkStockExchange(HolidayBase, ChristianHolidays, InternationalHolidays):
+class NewYorkStockExchange(ChristianHolidays, InternationalHolidays):
     """
     Official regulations:
     - https://www.nyse.com/publicdocs/nyse/regulation/nyse/NYSE_Rules.pdf
