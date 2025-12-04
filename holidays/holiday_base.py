@@ -483,12 +483,12 @@ class HolidayBase(Dict[date, str]):
         return "".join(parts)
 
     def __setattr__(self, key: str, value: Any) -> None:
-        dict.__setattr__(self, key, value)
 
         if self and key == "observed":
             self.clear()
             for year in self.years:  # Re-populate holidays for each year.
                 self._populate(year)
+        dict.__setattr__(self, key, value)
 
     def __setitem__(self, key: DateLike, value: str) -> None:
         if key in self:
