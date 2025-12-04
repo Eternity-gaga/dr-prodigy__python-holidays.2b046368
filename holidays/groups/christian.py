@@ -95,7 +95,7 @@ class ChristianHolidays:
         """
         return self._add_holiday(name, NOV, 1)
 
-    def _add_all_souls_day(self, name) -> date:
+    def _add_all_souls_day(self, name) ->date:
         """
         Add All Souls' Day (November 2nd).
 
