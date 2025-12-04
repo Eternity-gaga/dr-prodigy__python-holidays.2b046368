@@ -76,7 +76,7 @@ class Chile(HolidayBase, ChristianHolidays, InternationalHolidays):
         # New Year's Day (Law 2.977).
         self._add_new_years_day(tr("Año Nuevo"))
         # Day after, if it's a Sunday (Law 20.983)
-        if year >= 2017 and self._is_sunday(JAN, 1):
+        if self._is_sunday(JAN, 1) and year >= 2017:
             self._add_new_years_day_two(tr("Feriado nacional"))
 
         # Holy Week (Law 2.977)
@@ -134,7 +134,7 @@ class Chile(HolidayBase, ChristianHolidays, InternationalHolidays):
 
         # National Holiday Friday preceding Independence Day (Law 20.983).
         # Monday, September 17, 2007, is declared a holiday.
-        if year >= 2017 and self._is_saturday(SEP, 18):
+        if self._is_saturday(SEP, 18) and year >= 2017:
             self._add_holiday(tr("Fiestas Patrias"), SEP, 17)
 
         # National Holiday Monday preceding Independence Day (Law 20.215).
