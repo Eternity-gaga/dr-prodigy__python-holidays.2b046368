@@ -157,13 +157,8 @@ class Germany(HolidayBase, ChristianHolidays, InternationalHolidays):
 
     def _add_subdiv_bw_holidays(self):
         if self._year >= 1991:
-            # Epiphany.
-            self._add_epiphany_day(tr("Heilige Drei Könige"))
-
-            # Corpus Christi.
             self._add_corpus_christi_day(tr("Fronleichnam"))
 
-        # All Saints' Day.
         self._add_all_saints_day(tr("Allerheiligen"))
 
     def _add_subdiv_by_holidays(self):
