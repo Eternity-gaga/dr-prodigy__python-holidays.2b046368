@@ -86,9 +86,6 @@ class Cambodia(HolidayBase, InternationalHolidays, ThaiCalendarHolidays):
         super().__init__(*args, **kwargs)
 
     def _populate(self, year):
-        # Available post-Independence from 1993 afterwards
-        if year <= 1992:
-            return None
 
         super()._populate(year)
 
@@ -132,23 +129,6 @@ class Cambodia(HolidayBase, InternationalHolidays, ThaiCalendarHolidays):
         # International Labor Day
         self._add_labor_day(tr("ទិវាពលកម្មអន្តរជាតិ"))
 
-        # ព្រះរាជពិធីបុណ្យចម្រើនព្រះជន្ម ព្រះករុណា ព្រះបាទសម្តេចព្រះបរមនាថ
-        # នរោត្តម សីហមុនី
-        # Status: In-Use.
-        # Assumed to start in 2005. Was celebrated for 3 days until 2020.
-
-        if year >= 2005:
-            king_sihamoni_bday = tr(
-                # Birthday of His Majesty Preah Bat Samdech Preah Boromneath
-                # NORODOM SIHAMONI, King of Cambodia
-                "ព្រះរាជពិធីបុណ្យចម្រើនព្រះជន្ម ព្រះករុណា "
-                "ព្រះបាទសម្តេចព្រះបរមនាថ នរោត្តម សីហមុនី"
-            )
-            dt = self._add_holiday(king_sihamoni_bday, MAY, 14)
-            if year <= 2019:
-                self._add_holiday(king_sihamoni_bday, MAY, 13)
-                self._add_holiday(king_sihamoni_bday, MAY, 15)
-
         # ទិវាជាតិនៃការចងចាំ
         # Status: Defunct.
         # Active between 2018-2019 as Public Holiday.
@@ -159,14 +139,6 @@ class Cambodia(HolidayBase, InternationalHolidays, ThaiCalendarHolidays):
         if 2018 <= year <= 2019:
             # National Day of Remembrance
             self._add_holiday(tr("ទិវាជាតិនៃការចងចាំ"), MAY, 20)
-
-        # ទិវាកុមារអន្តរជាតិ
-        # Status: Defunct.
-        # Assumed to start in 1993, defunct from 2020 onwards.
-
-        if year <= 2019:
-            # International Children Day
-            self._add_childrens_day(tr("ទិវាកុមារអន្តរជាតិ"))
 
         # ព្រះរាជពិធីបុណ្យចម្រើនព្រះជន្ម សម្តេចព្រះមហាក្សត្រី ព្រះវររាជមាតា
         # នរោត្តម មុនិនាថ​ សីហនុ
@@ -212,18 +184,6 @@ class Cambodia(HolidayBase, InternationalHolidays, ThaiCalendarHolidays):
                 15,
             )
 
-        # ទិវារំលឹកសន្ធិសញ្ញាសន្តិភាពទីក្រុងប៉ារីស
-        # Status: Defunct.
-        # Assumed to start in 1993, defunct from 2020 onwards.
-
-        if year <= 2019:
-            self._add_holiday(
-                # Paris Peace Agreement's Day
-                tr("ទិវារំលឹកសន្ធិសញ្ញាសន្តិភាពទីក្រុងប៉ារីស"),
-                OCT,
-                23,
-            )
-
         # ព្រះរាជពិធីគ្រងព្រះបរមរាជសម្បត្តិ របស់ ព្រះករុណា
         # ព្រះបាទសម្តេចព្រះបរមនាថ នរោត្តម សីហមុនី
         # ព្រះមហាក្សត្រនៃព្រះរាជាណាចក្រកម្ពុជា
@@ -257,19 +217,6 @@ class Cambodia(HolidayBase, InternationalHolidays, ThaiCalendarHolidays):
         if year <= 2019:
             # International Human Rights Day
             self._add_holiday(tr("ទិវាសិទ្ធិមនុស្សអន្តរជាតិ"), DEC, 10)
-
-        # Cambodian Lunar Calendar Holidays
-        # See `_ThaiLunisolar` in holidays/utils.py for more details.
-        # Cambodian Lunar Calendar Holidays only work from 1941 to 2057.
-
-        # ពិធីបុណ្យមាឃបូជា
-        # Status: Defunct.
-        # 15th Waxing Day of Month 3.
-        # Defunct from 2020 onwards.
-
-        if year <= 2019:
-            # Meak Bochea Day
-            self._add_makha_bucha(tr("ពិធីបុណ្យមាឃបូជា"))
 
         # ពិធីបុណ្យវិសាខបូជា
         # Status: In-Use.
