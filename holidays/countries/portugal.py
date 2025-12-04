@@ -188,6 +188,7 @@ class Portugal(HolidayBase, ChristianHolidays, InternationalHolidays):
         self._add_holiday(tr("Dia do Município de Portalegre"), MAY, 23)
 
     def _add_subdiv_13_holidays(self):
+        """Add Porto (subdivision 13) holidays."""
         self._add_holiday(tr("Dia de São João"), JUN, 24)
 
     def _add_subdiv_14_holidays(self):
