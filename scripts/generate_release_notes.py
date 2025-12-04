@@ -194,7 +194,6 @@ class ReleaseNotesGenerator:
 
     def get_old_pull_requests(self):
         """Get PRs created before the latest release."""
-        pull_request_numbers = set()
         for commit in self.local_repo.iter_commits():
             if commit.hexsha in self.previous_commits:
                 break
