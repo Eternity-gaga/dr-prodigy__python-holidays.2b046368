@@ -64,9 +64,6 @@ class Kyrgyzstan(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicH
 
         # Independence Day.
         self._add_holiday("Independence Day", AUG, 31)
-
-        # Days History and Commemoration of Ancestors.
-        name = "Days of History and Commemoration of Ancestors"
         self._add_holiday(name, NOV, 7)
         self._add_holiday(name, NOV, 8)
 
