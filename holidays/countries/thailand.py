@@ -240,11 +240,6 @@ class Thailand(HolidayBase, InternationalHolidays, ThaiCalendarHolidays):
     }
     supported_languages = ("en_US", "th")
 
-    def __init__(self, **kwargs) -> None:
-        InternationalHolidays.__init__(self)
-        ThaiCalendarHolidays.__init__(self)
-        super().__init__(**kwargs)
-
     def _populate(self, year):
         # Due to Thai Calendar Migration, this is capped off at 1941.
         # But certain holidays were implemented before 1941.
@@ -647,6 +642,11 @@ class Thailand(HolidayBase, InternationalHolidays, ThaiCalendarHolidays):
         # Approx. otherwise for 1957-2013.
         elif 1957 <= year <= 1996:
             _add_observed(self._add_holiday(raeknakhwan, MAY, 13))
+
+    def __init__(self, **kwargs) -> None:
+        InternationalHolidays.__init__(self)
+        ThaiCalendarHolidays.__init__(self)
+        super().__init__(**kwargs)
 
 
 class TH(Thailand):
