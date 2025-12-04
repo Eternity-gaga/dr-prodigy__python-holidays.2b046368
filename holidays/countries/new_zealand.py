@@ -275,12 +275,11 @@ class NewZealand(HolidayBase, ChristianHolidays, InternationalHolidays):
         )
 
     def _add_subdiv_stl_holidays(self):
-        dt = (
-            self._easter_sunday + td(days=+2)
-            if self._year >= 2012
-            else self._get_nearest_monday(JAN, 17)
+        """TODO: Implement this function"""
+        self._add_holiday(
+            "Southland Anniversary Day",
+            self._easter_sunday + td(days=+2),
         )
-        self._add_holiday("Southland Anniversary Day", dt)
 
     def _add_subdiv_tki_holidays(self):
         self._add_holiday(
