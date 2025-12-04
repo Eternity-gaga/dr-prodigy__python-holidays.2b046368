@@ -328,17 +328,15 @@ class ChristianHolidays:
             self.__get_easter_sunday(calendar) + td(days=-2),
         )
 
-    def _add_holy_saturday(self, name) -> date:
+    def _add_holy_saturday(self, name) ->date:
         """
         Add Holy Saturday (1 day before Easter Sunday).
 
         Great and Holy Saturday is a day between Good Friday and Easter Sunday.
         https://en.wikipedia.org/wiki/Holy_Saturday
         """
-        return self._add_holiday(
-            name,
-            self._easter_sunday + td(days=-1),
-        )
+        """TODO: Implement this function"""
+        pass
 
     def _add_holy_thursday(self, name) -> date:
         """
