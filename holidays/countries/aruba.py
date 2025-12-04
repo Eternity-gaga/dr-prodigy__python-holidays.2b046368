@@ -51,14 +51,6 @@ class Aruba(HolidayBase, ChristianHolidays, InternationalHolidays):
         # New Year's Day
         self._add_new_years_day(tr("Aña Nobo"))
 
-        # Dia Di Betico.
-        # Status: In-Use.
-        # Started in 1989.
-
-        if year >= 1989:
-            # Betico Day
-            self._add_holiday(tr("Dia di Betico"), JAN, 25)
-
         # Dialuna prome cu diaranson di shinish.
         # Status: In-Use.
         # Starts as a public holiday from 1956 onwards.
@@ -120,8 +112,6 @@ class Aruba(HolidayBase, ChristianHolidays, InternationalHolidays):
             dt = date(year, APR, 30)
         else:
             dt = date(year, AUG, 31)
-        if self._is_sunday(dt):
-            dt += td(days=-1) if year >= 1980 else td(days=+1)
         self._add_holiday(name, dt)
 
         # Dia di Labor/Dia di Obrero.
