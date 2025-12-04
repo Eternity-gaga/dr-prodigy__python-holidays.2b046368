@@ -33,59 +33,6 @@ class Netherlands(HolidayBase, ChristianHolidays, InternationalHolidays):
         InternationalHolidays.__init__(self)
         super().__init__(*args, **kwargs)
 
-    def _populate(self, year):
-        super()._populate(year)
-
-        # New Year's Day.
-        self._add_new_years_day(tr("Nieuwjaarsdag"))
-
-        # Good Friday.
-        self._add_good_friday(tr("Goede Vrijdag"))
-
-        # Easter Sunday.
-        self._add_easter_sunday(tr("Eerste paasdag"))
-
-        # Easter Monday.
-        self._add_easter_monday(tr("Tweede paasdag"))
-
-        # King's / Queen's day
-        if year >= 1891:
-            name = (
-                # King's Day.
-                tr("Koningsdag")
-                if year >= 2014
-                # Queen's Day.
-                else tr("Koninginnedag")
-            )
-            if year >= 2014:
-                dt = date(year, APR, 27)
-            elif year >= 1949:
-                dt = date(year, APR, 30)
-            else:
-                dt = date(year, AUG, 31)
-            if self._is_sunday(dt):
-                dt += td(days=-1) if year >= 1980 else td(days=+1)
-            self._add_holiday(name, dt)
-
-        if year >= 1945 and year % 5 == 0:
-            # Liberation Day.
-            self._add_holiday(tr("Bevrijdingsdag"), MAY, 5)
-
-        # Ascension Day.
-        self._add_ascension_thursday(tr("Hemelvaartsdag"))
-
-        # Whit Sunday.
-        self._add_whit_sunday(tr("Eerste Pinksterdag"))
-
-        # Whit Monday.
-        self._add_whit_monday(tr("Tweede Pinksterdag"))
-
-        # Christmas Day.
-        self._add_christmas_day(tr("Eerste Kerstdag"))
-
-        # Second Day of Christmas.
-        self._add_christmas_day_two(tr("Tweede Kerstdag"))
-
 
 class NL(Netherlands):
     pass
