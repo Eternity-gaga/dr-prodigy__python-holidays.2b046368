@@ -145,14 +145,6 @@ class Switzerland(HolidayBase, ChristianHolidays, InternationalHolidays):
     def _add_subdiv_gl_holidays(self):
         self._add_new_years_day_two(tr("Berchtoldstag"))
 
-        # Näfelser Fahrt (first Thursday in April but not in Holy Week)
-        if self._year >= 1835:
-            dt = _get_nth_weekday_of_month(1, THU, APR, self._year)
-            if dt == self._easter_sunday + td(days=-3):
-                dt += td(days=+7)
-            # Battle of Naefels Victory Day.
-            self._add_holiday(tr("Näfelser Fahrt"), dt)
-
         self._add_all_saints_day(tr("Allerheiligen"))
 
     def _add_subdiv_gr_holidays(self):
