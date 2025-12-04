@@ -88,12 +88,6 @@ class ReleaseNotesGenerator:
             self.latest_tag_name = None
 
     @property
-    def github_token(self, path=".github_token"):
-        """Return GitHub access token."""
-        with open(path) as gh_token_file:
-            return gh_token_file.readline().strip()
-
-    @property
     def is_ready(self):
         """Perform environment checks and input validation."""
         current_branch = str(self.local_repo.active_branch)
