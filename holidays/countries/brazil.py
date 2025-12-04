@@ -206,19 +206,9 @@ class Brazil(HolidayBase, ChristianHolidays, InternationalHolidays):
             self._add_holiday("Consciência Negra", NOV, 20)
 
     def _add_subdiv_ap_holidays(self):
-        if self._year >= 2003:
-            # Saint Joseph's Day.
-            self._add_saint_josephs_day("São José")
-
-        if self._year >= 2012:
-            # Saint James' Day.
-            self._add_saint_james_day("São Tiago")
 
         # Creation of the Federal Territory.
         self._add_holiday("Criação do Território Federal", SEP, 13)
-
-        if self._year >= 2008:
-            self._add_holiday("Consciência Negra", NOV, 20)
 
     def _add_subdiv_ba_holidays(self):
         # Bahia Independence Day.
