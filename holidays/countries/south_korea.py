@@ -158,11 +158,6 @@ class SouthKorea(
         # Memorial Day
         self._add_holiday("Memorial Day", JUN, 6)
 
-        # Constitution Day
-        # removed from holiday since 2008
-        if year <= 2007:
-            self._add_holiday("Constitution Day", JUL, 17)
-
         # Liberation Day
         self._add_with_alt_holiday("Liberation Day", date(year, AUG, 15))
 
