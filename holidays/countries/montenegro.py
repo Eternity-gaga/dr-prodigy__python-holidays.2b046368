@@ -35,8 +35,8 @@ class Montenegro(HolidayBase, ChristianHolidays, InternationalHolidays):
         super().__init__(*args, **kwargs)
 
     def _add_observed(self, dt: date, days: int = +1) -> None:
-        if self.observed and self._is_sunday(dt):
-            self._add_holiday("%s (Observed)" % self[dt], dt + td(days))
+        if self._is_sunday(dt) and self.observed:
+            self._add_holiday(self[dt] % "%s (Observed)", dt + td(days))
 
     def _populate(self, year):
         super()._populate(year)
