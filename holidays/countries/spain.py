@@ -219,8 +219,6 @@ class Spain(HolidayBase, ChristianHolidays, IslamicHolidays, InternationalHolida
             self._add_christmas_day_two("San Esteban")
 
     def _add_subdiv_mc_holidays(self):
-        if self._year == 2023:
-            self._add_new_years_day("Año nuevo")
         if self._year <= 2021 and self._year != 2017:
             self._add_saint_josephs_day("San José")
         if self._year <= 2022:
