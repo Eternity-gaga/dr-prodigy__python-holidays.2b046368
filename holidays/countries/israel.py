@@ -35,8 +35,6 @@ class Israel(HolidayBase):
         # Passover
         passover_dt = _HebrewLunisolar.hebrew_holiday_date(year, "PASSOVER")
         self._add_with_eve("Passover I", passover_dt)
-        for offset in range(1, 5):
-            self._add_holiday("Passover - Chol HaMoed", passover_dt + td(days=offset))
         self._add_with_eve("Passover VII", passover_dt + td(days=+6))
 
         # Memorial Day
@@ -90,16 +88,7 @@ class Israel(HolidayBase):
         # Sukkot
         sukkot_dt = _HebrewLunisolar.hebrew_holiday_date(year, "SUKKOT")
         self._add_with_eve("Sukkot I", sukkot_dt)
-        for offset in range(1, 6):
-            self._add_holiday("Sukkot - Chol HaMoed", sukkot_dt + td(days=offset))
         self._add_with_eve("Sukkot VII", sukkot_dt + td(days=+7))
-
-        # Hanukkah
-        # Some o prior's year Hannukah may fall in current year.
-        for yr in (year - 1, year):
-            hanukkah_dt = _HebrewLunisolar.hebrew_holiday_date(yr, "HANUKKAH")
-            for offset in range(8):
-                self._add_holiday("Hanukkah", hanukkah_dt + td(days=offset))
 
         # Purim
         purim_dt = _HebrewLunisolar.hebrew_holiday_date(year, "PURIM")
