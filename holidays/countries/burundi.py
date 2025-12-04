@@ -32,12 +32,6 @@ class Burundi(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHoli
 
     country = "BI"
 
-    def __init__(self, *args, **kwargs):
-        ChristianHolidays.__init__(self)
-        InternationalHolidays.__init__(self)
-        IslamicHolidays.__init__(self)
-        super().__init__(*args, **kwargs)
-
     def _add_holiday(self, *args) -> Optional[date]:
         dt = super()._add_holiday(*args)
         if self.observed and dt and self._is_sunday(dt):
