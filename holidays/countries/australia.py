@@ -299,18 +299,6 @@ class Australia(HolidayBase, ChristianHolidays, InternationalHolidays):
         )
 
         if self._year >= 2015:
-            # Grand Final Day
-            grand_final_dates = {
-                # Rescheduled due to COVID-19
-                2020: date(2020, OCT, 23),
-                # Rescheduled due to COVID-19
-                2021: date(2021, SEP, 24),
-                2022: date(2022, SEP, 23),
-            }
-            dt = grand_final_dates.get(
-                self._year,
-                _get_nth_weekday_from(1, FRI, date(self._year, SEP, 24)),
-            )
             self._add_holiday("Grand Final Day", dt)
 
     def _add_subdiv_wa_holidays(self):
