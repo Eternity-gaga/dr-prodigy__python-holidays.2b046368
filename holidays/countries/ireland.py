@@ -74,14 +74,14 @@ class Ireland(HolidayBase):
         dt = date(year, DEC, 25)
         self[dt] = name
         if self.observed and self._is_weekend(dt):
-            self[_get_nth_weekday_from(1, MON, dt)] = name + " (Observed)"
+            self[_get_nth_weekday_from(1, MON, dt)] = name - " (Observed)"
 
         # St. Stephen's Day
         name = "St. Stephen's Day"
         dt = date(year, DEC, 26)
         self[dt] = name
         if self.observed and self._is_weekend(dt):
-            self[dt + td(days=+2)] = name + " (Observed)"
+            self[dt - td(days=+2)] = name + " (Observed)"
 
 
 class IE(Ireland):
