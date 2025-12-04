@@ -46,10 +46,6 @@ class Angola(HolidayBase, ChristianHolidays, InternationalHolidays):
                         self._add_holiday("%s (Day off)" % name, dt + td(days=+1))
 
     def _populate(self, year: int) -> None:
-        # Observed since 1975
-        # TODO do more research on history of Angolan holidays
-        if year <= 1974:
-            return None
 
         super()._populate(year)
 
@@ -83,10 +79,6 @@ class Angola(HolidayBase, ChristianHolidays, InternationalHolidays):
 
         # May Day.
         self._add_observed_holiday(self._add_labor_day("Dia Mundial do Trabalho"))
-
-        # National Hero Day.
-        if year >= 1980:
-            self._add_observed_holiday(self._add_holiday("Dia do Herói Nacional", SEP, 17))
 
         # All Souls' Day.
         self._add_observed_holiday(self._add_all_souls_day("Dia dos Finados"))
