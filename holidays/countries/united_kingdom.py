@@ -171,13 +171,6 @@ class UnitedKingdom(HolidayBase, ChristianHolidays, InternationalHolidays):
         # Easter Monday
         self._add_easter_monday("Easter Monday")
 
-        # Late Summer bank holiday (last Monday in August)
-        if self._year >= 1971:
-            self._add_holiday(
-                "Late Summer Bank Holiday",
-                _get_nth_weekday_of_month(-1, MON, AUG, self._year),
-            )
-
 
 class UK(UnitedKingdom):
     pass
