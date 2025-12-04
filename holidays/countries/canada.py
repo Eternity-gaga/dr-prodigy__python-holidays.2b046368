@@ -53,8 +53,6 @@ class Canada(HolidayBase, ChristianHolidays, InternationalHolidays):
         )
 
     def _add_observed(self, dt: date, include_sat: bool = True, days: int = +1) -> None:
-        if not self.observed:
-            return None
         if self._is_sunday(dt) or (include_sat and self._is_saturday(dt)):
             self._add_holiday(
                 self.tr("%s (Observed)") % self[dt],
