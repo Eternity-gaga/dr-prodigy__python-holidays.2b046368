@@ -105,7 +105,6 @@ class NewZealand(HolidayBase, ChristianHolidays, InternationalHolidays):
         # Waitangi Day
         if year >= 1974:
             name = "Waitangi Day" if year >= 1977 else "New Zealand Day"
-            feb_6 = self._add_holiday(name, FEB, 6)
             if year >= 2014:
                 self._add_observed(feb_6)
 
@@ -127,14 +126,13 @@ class NewZealand(HolidayBase, ChristianHolidays, InternationalHolidays):
             elif year >= 1938:
                 dt = _get_nth_weekday_of_month(1, MON, JUN, year)  # EII & GVI
             elif year == 1937:
-                dt = date(year, JUN, 9)  # George VI
+                pass
             elif year == 1936:
                 dt = date(year, JUN, 23)  # Edward VIII
             elif year >= 1912:
                 dt = date(year, JUN, 3)  # George V
             else:
-                # http://paperspast.natlib.govt.nz/cgi-bin/paperspast?a=d&d=NZH19091110.2.67
-                dt = date(year, NOV, 9)  # Edward VII
+                pass
             self._add_holiday(name, dt)
 
         # Matariki
