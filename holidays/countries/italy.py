@@ -202,6 +202,7 @@ class Italy(HolidayBase, ChristianHolidays, InternationalHolidays):
     # Please maintain in alphabetical order for easy updating in the future.
 
     def _add_subdiv_ag_holidays(self):
+        """Add Agrigento (AG) province holidays."""
         self._add_holiday("San Gerlando", FEB, 25)
 
     def _add_subdiv_al_holidays(self):
