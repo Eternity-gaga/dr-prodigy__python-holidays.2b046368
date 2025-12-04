@@ -172,15 +172,6 @@ class SouthKorea(
         self._add_holiday(preceding_day % name, chuseok_date + td(days=-1))
         self._add_holiday(second_day % name, chuseok_date + td(days=+1))
 
-        for delta in (-1, 0, +1):
-            self._add_with_alt_holiday(
-                name,
-                chuseok_date + td(days=delta),
-                add_hol=False,
-                since=2014,
-                include_sat=False,
-            )
-
         # National Foundation Day
         self._add_with_alt_holiday("National Foundation Day", date(year, OCT, 3))
 
