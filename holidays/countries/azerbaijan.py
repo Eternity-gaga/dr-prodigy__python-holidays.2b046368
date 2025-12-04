@@ -25,11 +25,6 @@ class Azerbaijan(HolidayBase, InternationalHolidays, IslamicHolidays):
 
     country = "AZ"
 
-    def __init__(self, *args, **kwargs):
-        InternationalHolidays.__init__(self)
-        IslamicHolidays.__init__(self, calendar=AzerbaijanIslamicCalendar())
-        super().__init__(*args, **kwargs)
-
     def _populate(self, year):
         def _add_observed(dt: date, name: str = None):
             """
@@ -158,6 +153,11 @@ class Azerbaijan(HolidayBase, InternationalHolidays, IslamicHolidays):
                     for hol_name in self.get_list(hol_date):
                         if "Bayrami" in hol_name:
                             _add_observed(hol_date, hol_name)
+
+    def __init__(self, *args, **kwargs):
+        InternationalHolidays.__init__(self)
+        IslamicHolidays.__init__(self, calendar=AzerbaijanIslamicCalendar())
+        super().__init__(*args, **kwargs)
 
 
 class AZ(Azerbaijan):
