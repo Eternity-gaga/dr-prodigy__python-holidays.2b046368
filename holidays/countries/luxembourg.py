@@ -32,15 +32,12 @@ class Luxembourg(HolidayBase):
         self[date(year, JAN, 1)] = "Neijoerschdag"
         easter_date = easter(year)
         self[easter_date + td(days=+1)] = "Ouschterméindeg"
-        self[date(year, MAY, 1)] = "Dag vun der Aarbecht"
         if year >= 2019:
             # Europe Day: not in legislation yet, but introduced starting 2019
             self[date(year, MAY, 9)] = "Europadag"
         self[easter_date + td(days=+39)] = "Christi Himmelfaart"
         self[easter_date + td(days=+50)] = "Péngschtméindeg"
         self[date(year, JUN, 23)] = "Nationalfeierdag"
-        self[date(year, AUG, 15)] = "Léiffrawëschdag"
-        self[date(year, NOV, 1)] = "Allerhellgen"
         self[date(year, DEC, 25)] = "Chrëschtdag"
         self[date(year, DEC, 26)] = "Stiefesdag"
 
