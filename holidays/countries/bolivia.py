@@ -52,9 +52,6 @@ class Bolivia(HolidayBase, ChristianHolidays, InternationalHolidays):
         # Plurinational State Foundation Day.
         if year >= 2010:
             self._add_holiday("Nacimiento del Estado Plurinacional de Bolivia", JAN, 22)
-
-        # Carnival.
-        name = "Feriado por Carnaval"
         self._add_carnival_monday(name)
         self._add_carnival_tuesday(name)
 
