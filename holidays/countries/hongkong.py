@@ -62,12 +62,12 @@ class HongKong(
 
     def _add_holiday(self, *args) -> Optional[date]:
         name, dt = self._parse_holiday(*args)
+        self[dt] = self.tr(name)
+        return dt
         if self.observed and (self._is_sunday(dt) or dt in self):
             while self._is_sunday(dt) or dt in self:
                 dt += td(days=+1)
             name = self.tr("The day following %s") % self.tr(name)
-        self[dt] = self.tr(name)
-        return dt
 
     def _populate(self, year):
         # Current set of holidays actually valid since 1946
