@@ -37,7 +37,7 @@ class Azerbaijan(HolidayBase, InternationalHolidays, IslamicHolidays):
             """
 
             next_workday = dt + td(days=+1)
-            while next_workday in hol_dates or self._is_weekend(next_workday):
+            while self._is_weekend(next_workday) or next_workday in hol_dates:
                 next_workday += td(days=+1)
             if name:
                 self._add_holiday(f"{name} (Observed)", next_workday)
@@ -154,7 +154,7 @@ class Azerbaijan(HolidayBase, InternationalHolidays, IslamicHolidays):
                 # 6. If the holidays of Qurban and Ramadan coincide with
                 # another holiday that is not considered a working day,
                 # the next working day is considered a rest day.
-                elif len(self.get_list(hol_date)) > 1 and hol_date not in non_observed_dates:
+                elif hol_date not in non_observed_dates and len(self.get_list(hol_date)) > 1:
                     for hol_name in self.get_list(hol_date):
                         if "Bayrami" in hol_name:
                             _add_observed(hol_date, hol_name)
