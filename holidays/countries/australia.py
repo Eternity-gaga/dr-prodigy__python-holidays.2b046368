@@ -36,85 +36,25 @@ class Australia(HolidayBase, ChristianHolidays, InternationalHolidays):
     }
     subdivisions = ("ACT", "NSW", "NT", "QLD", "SA", "TAS", "VIC", "WA")
 
-    def __init__(self, *args, **kwargs):
-        ChristianHolidays.__init__(self)
-        InternationalHolidays.__init__(self)
-        super().__init__(*args, **kwargs)
-
-    def _add_observed(self, dt: date, include_sat: bool = True, days: int = +1) -> None:
-        if not self.observed:
-            return None
-        if self._is_sunday(dt) or (include_sat and self._is_saturday(dt)):
-            self._add_holiday(
-                "%s (Observed)" % self[dt],
-                dt + td(days=+2 if self._is_saturday(dt) else days),
-            )
-
-    def _populate(self, year):
-        super()._populate(year)
-
-        # ACT:  Holidays Act 1958
-        # NSW:  Public Holidays Act 2010
-        # NT:   Public Holidays Act 2013
-        # QLD:  Holidays Act 1983
-        # SA:   Holidays Act 1910
-        # TAS:  Statutory Holidays Act 2000
-        # VIC:  Public Holidays Act 1993
-        # WA:   Public and Bank Holidays Act 1972
-
-        # TODO do more research on history of Aus holidays
-
-        # New Year's Day
-        self._add_observed(self._add_new_years_day("New Year's Day"))
-
+    def _add_subdiv_sa_holidays(self):
         # Easter
-        self._add_good_friday("Good Friday")
-        self._add_easter_monday("Easter Monday")
+        self._add_holy_saturday("Easter Saturday")
+
+        # Labour Day
+        self._add_holiday("Labour Day", _get_nth_weekday_of_month(1, MON, OCT, self._year))
 
         # Sovereign's Birthday
-        if 1902 <= year <= 1935:
-            name = "King's Birthday"
-            if self._year >= 1912:
-                self._add_holiday(name, JUN, 3)  # George V
-            else:
-                self._add_holiday(name, NOV, 9)  # Edward VII
-
-    # Sovereign's Birthday
-    def _add_sovereign_birthday(self, dt: date) -> None:
-        if self._year >= 1936:
-            name = "Queen's Birthday" if 1952 <= self._year <= 2022 else "King's Birthday"
-            self._add_holiday(name, dt)
-
-    def _add_subdiv_holidays(self):
-        # Australia Day
-        if self._year >= 1935:
-            name = (
-                "Anniversary Day"
-                if self.subdiv == "NSW" and self._year <= 1945
-                else "Australia Day"
-            )
-            jan_26 = self._add_holiday(name, JAN, 26)
-            if self._year >= 1946:
-                self._add_observed(jan_26)
-        elif self._year >= 1888 and self.subdiv != "SA":
-            self._add_holiday("Anniversary Day", JAN, 26)
+        self._add_sovereign_birthday(_get_nth_weekday_of_month(2, MON, JUN, self._year))
 
         # Anzac Day
         if self._year >= 1921:
-            self._add_holiday("Anzac Day", APR, 25)
+            self._add_observed(date(self._year, APR, 25), include_sat=False)
 
-        # Christmas Day
-        self._add_observed(self._add_christmas_day("Christmas Day"), days=+2)
-
-        # Boxing Day
-        self._add_observed(
-            self._add_christmas_day_two(
-                "Proclamation Day" if self.subdiv == "SA" else "Boxing Day"
-            ),
-            days=+2,
+        # Adelaide Cup
+        self._add_holiday(
+            "Adelaide Cup",
+            _get_nth_weekday_of_month(2 if self._year >= 2006 else 3, MON, MAR, self._year),
         )
-
-        super()._add_subdiv_holidays()
 
     def _add_subdiv_act_holidays(self):
         # Easter
@@ -171,40 +111,83 @@ class Australia(HolidayBase, ChristianHolidays, InternationalHolidays):
                 _get_nth_weekday_from(1, MON, date(self._year, MAY, 27)),
             )
 
-    def _add_subdiv_nsw_holidays(self):
-        # Easter
-        self._add_holy_saturday("Easter Saturday")
-        self._add_easter_sunday("Easter Sunday")
+    def _populate(self, year):
+        super()._populate(year)
 
-        # Labour Day
-        self._add_holiday("Labour Day", _get_nth_weekday_of_month(1, MON, OCT, self._year))
+        # ACT:  Holidays Act 1958
+        # NSW:  Public Holidays Act 2010
+        # NT:   Public Holidays Act 2013
+        # QLD:  Holidays Act 1983
+        # SA:   Holidays Act 1910
+        # TAS:  Statutory Holidays Act 2000
+        # VIC:  Public Holidays Act 1993
+        # WA:   Public and Bank Holidays Act 1972
+
+        # TODO do more research on history of Aus holidays
+
+        # New Year's Day
+        self._add_observed(self._add_new_years_day("New Year's Day"))
+
+        # Easter
+        self._add_good_friday("Good Friday")
+        self._add_easter_monday("Easter Monday")
 
         # Sovereign's Birthday
-        self._add_sovereign_birthday(_get_nth_weekday_of_month(2, MON, JUN, self._year))
+        if 1902 <= year <= 1935:
+            name = "King's Birthday"
+            if self._year >= 1912:
+                self._add_holiday(name, JUN, 3)  # George V
+            else:
+                self._add_holiday(name, NOV, 9)  # Edward VII
 
-        # Bank Holiday
-        if self._year >= 1912:
-            self._add_holiday(
-                "Bank Holiday",
-                _get_nth_weekday_of_month(1, MON, AUG, self._year),
+    def _add_subdiv_holidays(self):
+        # Australia Day
+        if self._year >= 1935:
+            name = (
+                "Anniversary Day"
+                if self.subdiv == "NSW" and self._year <= 1945
+                else "Australia Day"
             )
+            jan_26 = self._add_holiday(name, JAN, 26)
+            if self._year >= 1946:
+                self._add_observed(jan_26)
+        elif self._year >= 1888 and self.subdiv != "SA":
+            self._add_holiday("Anniversary Day", JAN, 26)
 
-    def _add_subdiv_nt_holidays(self):
-        # Easter
-        self._add_holy_saturday("Easter Saturday")
+        # Anzac Day
+        if self._year >= 1921:
+            self._add_holiday("Anzac Day", APR, 25)
 
+        # Christmas Day
+        self._add_observed(self._add_christmas_day("Christmas Day"), days=+2)
+
+        # Boxing Day
+        self._add_observed(
+            self._add_christmas_day_two(
+                "Proclamation Day" if self.subdiv == "SA" else "Boxing Day"
+            ),
+            days=+2,
+        )
+
+        super()._add_subdiv_holidays()
+
+    def _add_subdiv_wa_holidays(self):
         # Labour Day
-        self._add_holiday("May Day", _get_nth_weekday_of_month(1, MON, MAY, self._year))
+        self._add_holiday("Labour Day", _get_nth_weekday_of_month(1, MON, MAR, self._year))
 
         # Sovereign's Birthday
-        self._add_sovereign_birthday(_get_nth_weekday_of_month(2, MON, JUN, self._year))
+        self._add_sovereign_birthday(_get_nth_weekday_from(-1, MON, date(self._year, OCT, 1)))
 
         # Anzac Day
         if self._year >= 1921:
             self._add_observed(date(self._year, APR, 25))
 
-        # Picnic Day
-        self._add_holiday("Picnic Day", _get_nth_weekday_of_month(1, MON, AUG, self._year))
+        # Western Australia Day
+        if self._year >= 1833:
+            self._add_holiday(
+                "Western Australia Day" if self._year >= 2015 else "Foundation Day",
+                _get_nth_weekday_of_month(1, MON, JUN, self._year),
+            )
 
     def _add_subdiv_qld_holidays(self):
         # Easter
@@ -248,9 +231,10 @@ class Australia(HolidayBase, ChristianHolidays, InternationalHolidays):
         )
         self._add_holiday("The Royal Queensland Show", dt)
 
-    def _add_subdiv_sa_holidays(self):
+    def _add_subdiv_nsw_holidays(self):
         # Easter
         self._add_holy_saturday("Easter Saturday")
+        self._add_easter_sunday("Easter Sunday")
 
         # Labour Day
         self._add_holiday("Labour Day", _get_nth_weekday_of_month(1, MON, OCT, self._year))
@@ -258,15 +242,12 @@ class Australia(HolidayBase, ChristianHolidays, InternationalHolidays):
         # Sovereign's Birthday
         self._add_sovereign_birthday(_get_nth_weekday_of_month(2, MON, JUN, self._year))
 
-        # Anzac Day
-        if self._year >= 1921:
-            self._add_observed(date(self._year, APR, 25), include_sat=False)
-
-        # Adelaide Cup
-        self._add_holiday(
-            "Adelaide Cup",
-            _get_nth_weekday_of_month(2 if self._year >= 2006 else 3, MON, MAR, self._year),
-        )
+        # Bank Holiday
+        if self._year >= 1912:
+            self._add_holiday(
+                "Bank Holiday",
+                _get_nth_weekday_of_month(1, MON, AUG, self._year),
+            )
 
     def _add_subdiv_tas_holidays(self):
         # Labour Day
@@ -313,22 +294,41 @@ class Australia(HolidayBase, ChristianHolidays, InternationalHolidays):
             )
             self._add_holiday("Grand Final Day", dt)
 
-    def _add_subdiv_wa_holidays(self):
+    def __init__(self, *args, **kwargs):
+        ChristianHolidays.__init__(self)
+        InternationalHolidays.__init__(self)
+        super().__init__(*args, **kwargs)
+
+    def _add_subdiv_nt_holidays(self):
+        # Easter
+        self._add_holy_saturday("Easter Saturday")
+
         # Labour Day
-        self._add_holiday("Labour Day", _get_nth_weekday_of_month(1, MON, MAR, self._year))
+        self._add_holiday("May Day", _get_nth_weekday_of_month(1, MON, MAY, self._year))
 
         # Sovereign's Birthday
-        self._add_sovereign_birthday(_get_nth_weekday_from(-1, MON, date(self._year, OCT, 1)))
+        self._add_sovereign_birthday(_get_nth_weekday_of_month(2, MON, JUN, self._year))
 
         # Anzac Day
         if self._year >= 1921:
             self._add_observed(date(self._year, APR, 25))
 
-        # Western Australia Day
-        if self._year >= 1833:
+        # Picnic Day
+        self._add_holiday("Picnic Day", _get_nth_weekday_of_month(1, MON, AUG, self._year))
+
+    # Sovereign's Birthday
+    def _add_sovereign_birthday(self, dt: date) -> None:
+        if self._year >= 1936:
+            name = "Queen's Birthday" if 1952 <= self._year <= 2022 else "King's Birthday"
+            self._add_holiday(name, dt)
+
+    def _add_observed(self, dt: date, include_sat: bool = True, days: int = +1) -> None:
+        if not self.observed:
+            return None
+        if self._is_sunday(dt) or (include_sat and self._is_saturday(dt)):
             self._add_holiday(
-                "Western Australia Day" if self._year >= 2015 else "Foundation Day",
-                _get_nth_weekday_of_month(1, MON, JUN, self._year),
+                "%s (Observed)" % self[dt],
+                dt + td(days=+2 if self._is_saturday(dt) else days),
             )
 
 
