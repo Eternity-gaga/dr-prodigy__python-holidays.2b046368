@@ -68,8 +68,6 @@ class BosniaAndHerzegovina(HolidayBase, ChristianHolidays, InternationalHolidays
         self._add_eid_al_adha_day("Kurban Bajram")
 
     def _add_subdiv_holidays(self):
-        # New Year's Day
-        jan_1 = self._add_new_years_day("Nova Godina")
         self._add_new_years_day_two("Drugi dan Nove Godine")
         if self.subdiv in {"FBiH", "BD"} and self.observed and self._is_sunday(jan_1):
             self._add_new_years_day_three("Treći dan Nove Godine")
