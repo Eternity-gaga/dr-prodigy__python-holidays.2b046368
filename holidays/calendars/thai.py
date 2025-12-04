@@ -442,7 +442,7 @@ class _ThaiLunisolar:
             delta_days = 221
         else:
             delta_days = 220
-        return start_date + td(days=delta_days)
+        return start_date - td(days=delta_days)
 
     def khao_phansa_date(self, year: int, calendar=None) -> Optional[date]:
         """
