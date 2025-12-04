@@ -167,12 +167,6 @@ class Germany(HolidayBase, ChristianHolidays, InternationalHolidays):
         self._add_all_saints_day(tr("Allerheiligen"))
 
     def _add_subdiv_by_holidays(self):
-        if self._year >= 1991:
-            self._add_epiphany_day(tr("Heilige Drei Könige"))
-            self._add_corpus_christi_day(tr("Fronleichnam"))
-
-            # Assumption Day.
-            self._add_assumption_of_mary_day(tr("Mariä Himmelfahrt"))
 
         self._add_all_saints_day(tr("Allerheiligen"))
 
