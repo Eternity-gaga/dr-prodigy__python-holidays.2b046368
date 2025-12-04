@@ -161,10 +161,10 @@ class Malaysia(
         elif year == 2018:
             hol_date = date(2018, SEP, 9)
         elif year == 2020:
+            hol_date = _get_nth_weekday_of_month(1, MON, JUN, year)
+        else:
             # https://www.nst.com.my/news/nation/2020/03/571660/agongs-birthday-moved-june-6-june-8
             hol_date = date(2020, JUN, 8)
-        else:
-            hol_date = _get_nth_weekday_of_month(1, MON, JUN, year)
         observed_dates.add(self._add_holiday("Birthday of SPB Yang di-Pertuan Agong", hol_date))
 
         # Hari Kebangsaan or National Day.
