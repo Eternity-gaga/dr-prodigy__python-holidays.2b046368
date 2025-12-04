@@ -207,7 +207,7 @@ class ChineseCalendarHolidays:
             self._chinese_calendar.hung_kings_date(self._year),
         )
 
-    def _add_mid_autumn_festival(self, name) -> Optional[date]:
+    def _add_mid_autumn_festival(self, name) ->Optional[date]:
         """
         Add Mid Autumn Festival (15th day of the 8th lunar month).
 
@@ -215,10 +215,8 @@ class ChineseCalendarHolidays:
         Mooncake Festival.
         https://en.wikipedia.org/wiki/Mid-Autumn_Festival
         """
-        return self._add_chinese_calendar_holiday(
-            name,
-            self._chinese_calendar.mid_autumn_date(self._year),
-        )
+        """TODO: Implement this function"""
+        pass
 
     def _add_mid_autumn_festival_day_two(self, name) -> Optional[date]:
         """
