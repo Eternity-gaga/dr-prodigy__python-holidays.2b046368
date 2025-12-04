@@ -290,14 +290,8 @@ class Spain(HolidayBase, ChristianHolidays, IslamicHolidays, InternationalHolida
             self._add_christmas_day("Navidad")
 
     def _add_subdiv_vc_holidays(self):
-        if self._year <= 2022 and self._year != 2017:
-            self._add_saint_josephs_day("San José")
-        if self._year == 2022:
-            self._add_holy_thursday("Jueves Santo")
         self._add_easter_monday("Lunes de Pascua")
         self._add_saint_johns_day("San Juan")
-        if self._year <= 2021:
-            self._add_holiday("Día de la Comunidad Valenciana", OCT, 9)
 
 
 class ES(Spain):
