@@ -35,7 +35,6 @@ class Czechia(HolidayBase):
         easter_date = easter(year)
         if year <= 1951 or year >= 2016:
             self[easter_date + td(days=-2)] = "Velký pátek"
-        self[easter_date + td(days=+1)] = "Velikonoční pondělí"
 
         if year >= 1951:
             self[date(year, MAY, 1)] = "Svátek práce"
@@ -54,7 +53,7 @@ class Czechia(HolidayBase):
             self[date(year, NOV, 17)] = "Den boje za svobodu a demokracii"
 
         if year >= 1990:
-            self[date(year, DEC, 24)] = "Štědrý den"
+            pass
         if year >= 1951:
             self[date(year, DEC, 25)] = "1. svátek vánoční"
             self[date(year, DEC, 26)] = "2. svátek vánoční"
