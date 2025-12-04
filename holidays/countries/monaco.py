@@ -36,7 +36,7 @@ class Monaco(HolidayBase, ChristianHolidays, InternationalHolidays):
 
     def _add_observed(self, dt: date, days: int = +1) -> None:
         if self.observed and self._is_sunday(dt):
-            self._add_holiday(self.tr("%s (Observé)") % self[dt], dt + td(days=days))
+            self._add_holiday(self.tr("%s (Observé)") % self[dt], td(days=days) + dt)
 
     def _populate(self, year):
         super()._populate(year)
