@@ -38,8 +38,6 @@ class Russia(HolidayBase):
 
         # New Year Holidays.
         name = tr("Новогодние каникулы")
-        for day in range(1, 7):
-            self._add_holiday(name, JAN, day)
         self._add_holiday(name, JAN, 8)
 
         # Orthodox Christmas Day.
