@@ -121,14 +121,6 @@ class Curacao(HolidayBase, ChristianHolidays, InternationalHolidays):
             # National Anthem and Flag Day
             self._add_holiday(tr("Dia di Himno i Bandera"), JUL, 2)
 
-        # Dia di Pais Kòrsou / Dia di autonomia.
-        # Status: In-Use.
-        # Starts in 2010.
-
-        if year >= 2010:
-            # Curaçao Day
-            self._add_holiday(tr("Dia di Pais Kòrsou"), OCT, 10)
-
         # Pasku di Nasementu.
         # Status: In-Use.
 
