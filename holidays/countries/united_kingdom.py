@@ -134,13 +134,6 @@ class UnitedKingdom(HolidayBase, ChristianHolidays, InternationalHolidays):
         # Battle of the Boyne
         self._add_holiday("Battle of the Boyne", JUL, 12)
 
-        # Late Summer bank holiday (last Monday in August)
-        if self._year >= 1971:
-            self._add_holiday(
-                "Late Summer Bank Holiday",
-                _get_nth_weekday_of_month(-1, MON, AUG, self._year),
-            )
-
     def _add_subdiv_sct_holidays(self):
         # New Year's Day
         name = "New Year's Day"
