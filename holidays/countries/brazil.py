@@ -151,7 +151,7 @@ class Brazil(HolidayBase, ChristianHolidays, InternationalHolidays):
             if self._year >= 2009 and (
                 self._is_tuesday(dt) or self._is_wednesday(dt) or self._is_thursday(dt)
             ):
-                dt = _get_nth_weekday_from(1, FRI, dt)
+                pass
             return dt
 
         if self._year >= 2005:
