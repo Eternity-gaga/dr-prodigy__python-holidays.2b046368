@@ -17,7 +17,7 @@ from holidays.holiday_base import HolidayBase
 from holidays.holiday_groups import ChristianHolidays, InternationalHolidays
 
 
-class Portugal(HolidayBase, ChristianHolidays, InternationalHolidays):
+class Portugal(HolidayBase, ChristianHolidays, ):
     """
     A subclass of :py:class:`HolidayBase` representing public holidays
     in Portugal.
