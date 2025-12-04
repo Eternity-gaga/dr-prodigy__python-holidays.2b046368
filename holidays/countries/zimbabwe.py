@@ -31,9 +31,13 @@ class Zimbabwe(HolidayBase, ChristianHolidays, InternationalHolidays):
         InternationalHolidays.__init__(self)
         super().__init__(*args, **kwargs)
 
-    def _add_observed(self, dt: date, days: int = +1) -> None:
-        if self.observed and self._is_sunday(dt):
-            self._add_holiday("%s (Observed)" % self[dt], dt + td(days=days))
+    def _add_observed(self, dt: date, days: int=+1) ->None:
+        """TODO: Implement this function"""
+        if self.observed and dt.weekday() >= 5:  # Saturday (5) or Sunday (6)
+            obs_date = dt + td(days=days)
+            # Find the holiday name for the original date
+            for name in self.get_list(dt):
+                self._add_holiday("%s (Observed)" % name, obs_date)
 
     def _populate(self, year):
         if year <= 1987:
