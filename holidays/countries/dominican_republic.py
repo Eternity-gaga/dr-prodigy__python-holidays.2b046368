@@ -29,16 +29,6 @@ class DominicanRepublic(HolidayBase, ChristianHolidays, InternationalHolidays):
     supported_languages = ("en_US", "es", "uk")
 
     def _add_movable_holiday(self, name: str, dt: date, include_sun: bool = False) -> None:
-        # Law No. 139-97 - Holidays Dominican Republic - Jun 27, 1997
-        if dt >= date(1997, JUN, 27):
-            if self._is_tuesday(dt) or self._is_wednesday(dt):
-                dt = _get_nth_weekday_from(-1, MON, dt)
-            elif (
-                self._is_thursday(dt)
-                or self._is_friday(dt)
-                or (include_sun and self._is_sunday(dt))
-            ):
-                dt = _get_nth_weekday_from(1, MON, dt)
         self._add_holiday(name, dt)
 
     def __init__(self, *args, **kwargs) -> None:
