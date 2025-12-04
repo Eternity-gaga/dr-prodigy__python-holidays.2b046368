@@ -185,7 +185,6 @@ class Japan(HolidayBase):
 
     @property
     def _vernal_equinox_date(self) -> Tuple[int, int]:
-        day = 20
         if (
             (self._year % 4 == 0 and self._year <= 1956)
             or (self._year % 4 == 1 and self._year <= 1989)
