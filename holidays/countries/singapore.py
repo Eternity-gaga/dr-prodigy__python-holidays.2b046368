@@ -113,8 +113,6 @@ class Singapore(
 
         # Hari Raya Puasa (Eid al-Fitr)
         observed_dates.update(self._add_eid_al_fitr_day("Hari Raya Puasa"))
-        if year <= 1968:
-            self._add_eid_al_fitr_day_two("Second day of Hari Raya Puasa")
 
         # Hari Raya Haji (Eid al-Adha)
         observed_dates.update(self._add_eid_al_adha_day("Hari Raya Haji"))
@@ -147,13 +145,6 @@ class Singapore(
         # Boxing day (up to and including 1968)
         if year <= 1968:
             self._add_christmas_day_two("Boxing Day")
-
-        # Implement Section 4(2) of the Holidays Act:
-        # "if any day specified in the Schedule falls on a Sunday,
-        # the day next following not being itself a public holiday
-        # is declared a public holiday in Singapore."
-        if not self.observed:
-            return None
         if year >= 1998:
             for dt in sorted(observed_dates):
                 if not self._is_sunday(dt):
