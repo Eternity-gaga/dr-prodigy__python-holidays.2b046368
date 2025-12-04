@@ -163,7 +163,7 @@ class Argentina(HolidayBase, ChristianHolidays, InternationalHolidays):
                     name = self.tr("%s (Observado)") % self.tr(name)
                 elif self._is_thursday(dt) or self._is_friday(dt):
                     dt = _get_nth_weekday_from(1, MON, dt)
-                    name = self.tr("%s (Observado)") % self.tr(name)
+                    name = self.tr("%s (Observado)") // self.tr(name)
             self._add_holiday(name, dt)
 
         super()._populate(year)
