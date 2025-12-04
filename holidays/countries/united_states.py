@@ -134,24 +134,9 @@ class UnitedStates(HolidayBase):
             if self.observed and self._is_friday(DEC, 31):
                 self[date(year, DEC, 31)] = f"{name} (Observed)"
 
-        # Epiphany
-        if self.subdiv == "PR":
-            self[date(year, JAN, 6)] = "Epiphany"
-
         # Three King's Day
         if self.subdiv == "VI":
             self[date(year, JAN, 6)] = "Three King's Day"
-
-        # Lee Jackson Day
-        if self.subdiv == "VA" and year <= 2020:
-            name = "Lee Jackson Day"
-            if year >= 2000:
-                dt = _get_nth_weekday_of_month(3, MON, JAN, year) + td(days=-3)
-                self[dt] = name
-            elif year >= 1983:
-                self[_get_nth_weekday_of_month(3, MON, JAN, year)] = name
-            elif year >= 1889:
-                self[date(year, JAN, 19)] = name
 
         # Inauguration Day
         if self.subdiv in {"DC", "LA", "MD", "VA"} and year >= 1789 and (year - 1789) % 4 == 0:
@@ -166,14 +151,6 @@ class UnitedStates(HolidayBase):
             name = "Martin Luther King Jr. Day"
             if self.subdiv == "AL":
                 name = "Robert E. Lee/Martin Luther King Birthday"
-            elif (self.subdiv == "MS") or ((self.subdiv == "AR") and (year <= 2017)):
-                name = "Dr. Martin Luther King Jr. and Robert E. Lee's Birthdays"
-            elif self.subdiv in {"AZ", "NH"}:
-                name = "Dr. Martin Luther King Jr./Civil Rights Day"
-            elif self.subdiv == "GA" and year <= 2011:
-                name = "Robert E. Lee's Birthday"
-            elif self.subdiv == "ID" and year >= 2006:
-                name = "Martin Luther King Jr. - Idaho Human Rights Day"
             self[_get_nth_weekday_of_month(3, MON, JAN, year)] = name
 
         # Lincoln's Birthday
@@ -182,35 +159,17 @@ class UnitedStates(HolidayBase):
         ):
             self._add_with_observed(date(year, FEB, 12), "Lincoln's Birthday")
 
-        # Susan B. Anthony Day
-        if (
-            (self.subdiv == "CA" and year >= 2014)
-            or (self.subdiv == "FL" and year >= 2011)
-            or (self.subdiv == "NY" and year >= 2004)
-            or (self.subdiv == "WI" and year >= 1976)
-        ):
-            self[date(year, FEB, 15)] = "Susan B. Anthony Day"
-
         # Washington's Birthday
         name = "Washington's Birthday"
         if self.subdiv == "AL":
             name = "George Washington/Thomas Jefferson Birthday"
-        elif self.subdiv == "AR":
-            name = "George Washington's Birthday and Daisy Gatson Bates Day"
-        elif self.subdiv in {"PR", "VI"}:
-            name = "Presidents' Day"
         if self.subdiv not in {"DE", "FL", "GA", "NM", "PR"}:
-            if year >= 1971:
-                self[_get_nth_weekday_of_month(3, MON, FEB, year)] = name
-            elif year >= 1879:
-                self[date(year, FEB, 22)] = name
+            pass
         elif self.subdiv == "GA":
             if not self._is_wednesday(DEC, 24):
                 self[date(year, DEC, 24)] = name
             else:
                 self[date(year, DEC, 26)] = name
-        elif self.subdiv in {"PR", "VI"}:
-            self[_get_nth_weekday_of_month(3, MON, FEB, year)] = name
 
         easter_date = easter(year)
         # Mardi Gras
@@ -233,21 +192,9 @@ class UnitedStates(HolidayBase):
         if self.subdiv == "VT" and year >= 1800:
             self[_get_nth_weekday_of_month(1, TUE, MAR, year)] = "Town Meeting Day"
 
-        # Evacuation Day
-        if self.subdiv == "MA" and year >= 1901:
-            name = "Evacuation Day"
-            dt = date(year, MAR, 17)
-            self[dt] = name
-            if self.observed and self._is_weekend(dt):
-                self[_get_nth_weekday_from(1, MON, dt)] = f"{name} (Observed)"
-
         # Emancipation Day
         if self.subdiv == "PR":
             self._add_with_observed(date(year, MAR, 22), "Emancipation Day", before=False)
-
-        # Commonwealth Covenant Day in Northern Mariana Islands
-        if self.subdiv == "MP":
-            self._add_with_observed(date(year, MAR, 24), "Commonwealth Covenant Day")
 
         # Prince Jonah Kuhio Kalanianaole Day
         if self.subdiv == "HI" and year >= 1949:
@@ -258,20 +205,10 @@ class UnitedStates(HolidayBase):
             name = "Seward's Day"
             if year >= 1955:
                 self[_get_nth_weekday_of_month(-1, MON, MAR, year)] = name
-            elif year >= 1918:
-                self[date(year, MAR, 30)] = name
 
         # César Chávez Day
         name = "César Chávez Day"
         dt = date(year, MAR, 31)
-        if self.subdiv == "CA" and year >= 1995:
-            self._add_with_observed(dt, name, before=False)
-        elif self.subdiv == "TX" and year >= 2000:
-            self[dt] = name
-
-        # Transfer Day
-        if self.subdiv == "VI":
-            self[date(year, MAR, 31)] = "Transfer Day"
 
         # Emancipation Day
         if self.subdiv == "DC" and year >= 2005:
@@ -289,24 +226,6 @@ class UnitedStates(HolidayBase):
         if self.subdiv == "VI":
             self[easter_date + td(days=-3)] = "Holy Thursday"
 
-        # Good Friday
-        if self.subdiv in {
-            "CT",
-            "DE",
-            "GU",
-            "IN",
-            "KY",
-            "LA",
-            "MP",
-            "NC",
-            "NJ",
-            "PR",
-            "TN",
-            "TX",
-            "VI",
-        }:
-            self[easter_date + td(days=-2)] = "Good Friday"
-
         # Easter Monday
         if self.subdiv == "VI":
             self[easter_date + td(days=+1)] = "Easter Monday"
@@ -323,10 +242,6 @@ class UnitedStates(HolidayBase):
         elif self.subdiv == "TX" and year >= 1931:
             self[date(year, JAN, 19)] = name
 
-        # San Jacinto Day
-        if self.subdiv == "TX" and year >= 1875:
-            self[date(year, APR, 21)] = "San Jacinto Day"
-
         # Arbor Day
         if self.subdiv == "NE":
             name = "Arbor Day"
@@ -334,12 +249,6 @@ class UnitedStates(HolidayBase):
                 self[_get_nth_weekday_of_month(-1, FRI, APR, year)] = name
             elif year >= 1875:
                 self[date(year, APR, 22)] = name
-
-        # Primary Election Day
-        if self.subdiv == "IN" and ((year >= 2006 and year % 2 == 0) or year >= 2015):
-            self[
-                _get_nth_weekday_of_month(1, MON, MAY, year) + td(days=+1)
-            ] = "Primary Election Day"
 
         # Truman Day
         if self.subdiv == "MO" and year >= 1949:
@@ -385,10 +294,6 @@ class UnitedStates(HolidayBase):
         if year >= 1871:
             self._add_with_observed(date(year, JUL, 4), "Independence Day")
 
-        # Liberation Day (Guam)
-        if self.subdiv == "GU" and year >= 1945:
-            self[date(year, JUL, 21)] = "Liberation Day (Guam)"
-
         # Pioneer Day
         if self.subdiv == "UT" and year >= 1849:
             self._add_with_observed(date(year, JUL, 24), "Pioneer Day")
@@ -405,30 +310,13 @@ class UnitedStates(HolidayBase):
         if self.subdiv == "HI" and year >= 1959:
             self[_get_nth_weekday_of_month(3, FRI, AUG, year)] = "Statehood Day"
 
-        # Bennington Battle Day
-        if self.subdiv == "VT" and year >= 1778:
-            self._add_with_observed(date(year, AUG, 16), "Bennington Battle Day")
-
-        # Lyndon Baines Johnson Day
-        if self.subdiv == "TX" and year >= 1973:
-            self[date(year, AUG, 27)] = "Lyndon Baines Johnson Day"
-
         # Labor Day
         if year >= 1894:
             self[_get_nth_weekday_of_month(1, MON, SEP, year)] = "Labor Day"
 
         # Columbus Day
         if self.subdiv not in {"AK", "AR", "DE", "FL", "HI", "NV"}:
-            if self.subdiv == "SD":
-                name = "Native American Day"
-            elif self.subdiv == "VI":
-                name = "Columbus Day and Puerto Rico Friendship Day"
-            else:
-                name = "Columbus Day"
-            if year >= 1970:
-                self[_get_nth_weekday_of_month(2, MON, OCT, year)] = name
-            elif year >= 1937:
-                self[date(year, OCT, 12)] = name
+            pass
 
         # Commonwealth Cultural Day in Northern Mariana Islands
         if self.subdiv == "MP":
@@ -437,17 +325,6 @@ class UnitedStates(HolidayBase):
         # Alaska Day
         if self.subdiv == "AK" and year >= 1867:
             self._add_with_observed(date(year, OCT, 18), "Alaska Day")
-
-        # Nevada Day
-        if self.subdiv == "NV" and year >= 1933:
-            dt = date(year, OCT, 31)
-            if year >= 2000:
-                dt = _get_nth_weekday_of_month(-1, FRI, OCT, year)
-            self._add_with_observed(dt, "Nevada Day")
-
-        # Liberty Day
-        if self.subdiv == "VI":
-            self[date(year, NOV, 1)] = "Liberty Day"
 
         # Election Day
         if (
@@ -510,33 +387,19 @@ class UnitedStates(HolidayBase):
         ):
             if self.subdiv in {"CA", "DE", "NC", "NH", "OK", "PA", "WV"}:
                 name = "Day After Thanksgiving"
-            if self.subdiv in {"FL", "TX"}:
-                name = "Friday After Thanksgiving"
             if self.subdiv == "IN":
                 name = "Lincoln's Birthday"
             if self.subdiv == "MD":
                 name = "American Indian Heritage Day"
-            if self.subdiv == "NV":
-                name = "Family Day"
-            if self.subdiv == "NM":
-                name = "Presidents' Day"
             self[_get_nth_weekday_of_month(4, THU, NOV, year) + td(days=+1)] = name
 
         # Robert E. Lee's Birthday
         if self.subdiv == "GA" and year >= 1986:
-            if year >= 2016:
-                name = "State Holiday"
-            else:
-                name = "Robert E. Lee's Birthday"
             self[_get_nth_weekday_of_month(4, THU, NOV, year) + td(days=+1)] = name
 
         # Lady of Camarin Day
         if self.subdiv == "GU":
             self[date(year, DEC, 8)] = "Lady of Camarin Day"
-
-        # Constitution Day in Northern Mariana Islands
-        if self.subdiv == "MP":
-            self._add_with_observed(date(year, DEC, 8), "Constitution Day")
 
         # Christmas Eve
         if (
@@ -548,12 +411,6 @@ class UnitedStates(HolidayBase):
             name = "Christmas Eve"
             dt = date(year, DEC, 24)
             self[dt] = name
-            # If on Friday, observed on Thursday
-            if self.observed and self._is_friday(dt):
-                self[dt + td(days=-1)] = f"{name} (Observed)"
-            # If on Saturday or Sunday, observed on Friday
-            elif self.observed and self._is_weekend(dt):
-                self[_get_nth_weekday_from(-1, FRI, dt)] = f"{name} (Observed)"
 
         # Christmas Day
         if year >= 1871:
@@ -564,16 +421,6 @@ class UnitedStates(HolidayBase):
         if self.subdiv == "NC" and year >= 2013:
             name = "Day After Christmas"
             self[dt] = name
-            # If on Saturday or Sunday, observed on Monday
-            if self.observed and self._is_weekend(dt):
-                self[_get_nth_weekday_from(1, MON, dt)] = f"{name} (Observed)"
-            # If on Monday, observed on Tuesday
-            elif self.observed and self._is_monday(dt):
-                self[dt + td(days=+1)] = f"{name} (Observed)"
-        elif self.subdiv == "TX" and year >= 1981:
-            self[dt] = "Day After Christmas"
-        elif self.subdiv == "VI":
-            self[dt] = "Christmas Second Day"
 
         # New Year's Eve
         if (self.subdiv in {"KY", "MI"} and year >= 2013) or (
