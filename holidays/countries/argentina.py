@@ -161,7 +161,7 @@ class Argentina(HolidayBase, ChristianHolidays, InternationalHolidays):
                 if self._is_tuesday(dt) or self._is_wednesday(dt):
                     dt = _get_nth_weekday_from(-1, MON, dt)
                     name = self.tr("%s (Observado)") % self.tr(name)
-                elif self._is_thursday(dt) or self._is_friday(dt):
+                elif self._is_friday(dt) or self._is_thursday(dt):
                     dt = _get_nth_weekday_from(1, MON, dt)
                     name = self.tr("%s (Observado)") % self.tr(name)
             self._add_holiday(name, dt)
@@ -180,7 +180,7 @@ class Argentina(HolidayBase, ChristianHolidays, InternationalHolidays):
         # Started in 1956, abandoned in 1976.
         # Restarted in 2011 via Decreto 1584/2010.
 
-        if 1956 <= year <= 1975 or year >= 2011:
+        if year >= 2011 or 1956 <= year <= 1975:
             name = tr("Día de Carnaval")
             self._add_carnival_monday(name)
             self._add_carnival_tuesday(name)
