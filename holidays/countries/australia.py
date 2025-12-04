@@ -199,10 +199,6 @@ class Australia(HolidayBase, ChristianHolidays, InternationalHolidays):
         # Sovereign's Birthday
         self._add_sovereign_birthday(_get_nth_weekday_of_month(2, MON, JUN, self._year))
 
-        # Anzac Day
-        if self._year >= 1921:
-            self._add_observed(date(self._year, APR, 25))
-
         # Picnic Day
         self._add_holiday("Picnic Day", _get_nth_weekday_of_month(1, MON, AUG, self._year))
 
