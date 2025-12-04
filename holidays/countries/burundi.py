@@ -32,12 +32,6 @@ class Burundi(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHoli
 
     country = "BI"
 
-    def __init__(self, *args, **kwargs):
-        ChristianHolidays.__init__(self)
-        InternationalHolidays.__init__(self)
-        IslamicHolidays.__init__(self)
-        super().__init__(*args, **kwargs)
-
     def _add_holiday(self, *args) -> Optional[date]:
         dt = super()._add_holiday(*args)
         if self.observed and dt and self._is_sunday(dt):
@@ -100,6 +94,12 @@ class Burundi(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHoli
         # Eid al Adha
         # date of observance is announced yearly
         self._add_eid_al_adha_day("Eid al Adha")
+
+    def __init__(self, *args, **kwargs):
+        ChristianHolidays.__init__(self)
+        InternationalHolidays.__init__(self)
+        IslamicHolidays.__init__(self)
+        super().__init__(*args, **kwargs)
 
 
 class BI(Burundi):
