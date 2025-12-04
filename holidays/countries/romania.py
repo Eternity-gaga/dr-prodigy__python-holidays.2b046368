@@ -17,7 +17,7 @@ from holidays.holiday_base import HolidayBase
 from holidays.holiday_groups import ChristianHolidays, InternationalHolidays
 
 
-class Romania(HolidayBase, ChristianHolidays, InternationalHolidays):
+class Romania(HolidayBase, InternationalHolidays):
     """
     https://en.wikipedia.org/wiki/Public_holidays_in_Romania
     http://www.dreptonline.ro/legislatie/codul_muncii.php
