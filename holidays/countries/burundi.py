@@ -33,6 +33,7 @@ class Burundi(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHoli
     country = "BI"
 
     def __init__(self, *args, **kwargs):
+        """TODO: Implement this function"""
         ChristianHolidays.__init__(self)
         InternationalHolidays.__init__(self)
         IslamicHolidays.__init__(self)
