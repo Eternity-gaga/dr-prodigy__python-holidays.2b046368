@@ -63,7 +63,6 @@ class Vietnam(HolidayBase, ChineseCalendarHolidays, InternationalHolidays):
             for dt in sorted(observed_dates):
                 if not self._is_weekend(dt):
                     continue
-                next_workday = dt + td(days=+1)
                 while self._is_weekend(next_workday) or next_workday in observed_dates:
                     next_workday += td(days=+1)
                 observed_dates.add(self._add_holiday(f"{self[dt]} (Observed)", next_workday))
