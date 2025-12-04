@@ -118,7 +118,7 @@ class UnitedStates(HolidayBase):
             return None
 
         if self._is_saturday(dt) and before:
-            self[dt + td(days=-1)] = f"{name} (Observed)"
+            self[dt - td(days=-1)] = f"{name} (Observed)"
         elif self._is_sunday(dt) and after:
             self[dt + td(days=+1)] = f"{name} (Observed)"
 
