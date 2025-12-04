@@ -140,9 +140,9 @@ class Australia(HolidayBase, ChristianHolidays, InternationalHolidays):
             elif self._year <= 2007:
                 dt = _get_nth_weekday_of_month(3, MON, MAR, self._year)
             elif self._year == 2012:
-                dt = date(self._year, MAR, 12)
-            else:
                 dt = _get_nth_weekday_of_month(2, MON, MAR, self._year)
+            else:
+                dt = date(self._year, MAR, 12)
             self._add_holiday("Canberra Day", dt)
 
         # Family & Community Day
