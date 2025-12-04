@@ -227,12 +227,6 @@ class _ThaiLunisolar:
         iter_start_year = _ThaiLunisolar.START_YEAR
 
         while iter_start_year < year:
-            if iter_start_year in _ThaiLunisolar.ATHIKAMAT_YEARS_GREGORIAN:
-                delta_days = 384
-            elif iter_start_year in _ThaiLunisolar.ATHIKAWAN_YEARS_GREGORIAN:
-                delta_days = 355
-            else:
-                delta_days = 354
             iter_start_date += td(days=delta_days)
             iter_start_year += 1
         return iter_start_date
