@@ -313,14 +313,17 @@ class _Lunisolar:
         dt = self.lunar_to_gre(year, 3, 15, leap=False)
         return dt if dt.month == 5 else self.lunar_to_gre(year, 4, 15, leap=False)
 
-    def s_diwali_date(self, year: int) -> date:
+    def s_diwali_date(self, year: int) ->date:
         """
         Return the estimated Gregorian date of Southern India (Tamil)
         Diwali. Defined as the date of Amāvásyā (new moon) of Kārttikai, which
         corresponds with the months of November or December in the Gregorian
         calendar. See `Wikipedia <https://en.wikipedia.org/wiki/Diwali>`__.
         """
-        return self.lunar_to_gre(year, 10, 1) + td(days=-2)
+        # Kārttikai is the 8th month in Tamil calendar which corresponds to
+        # the 8th month in Chinese lunisolar calendar
+        # Amāvásyā is the 15th day of the lunar month (new moon)
+        return self.lunar_to_gre(year, 8, 15)
 
     def thaipusam_date(self, year: int) -> date:
         """
