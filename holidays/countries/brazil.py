@@ -336,8 +336,6 @@ class Brazil(HolidayBase, ChristianHolidays, InternationalHolidays):
     def _add_subdiv_sc_holidays(self):
         if self._year >= 2004:
             dt = date(self._year, AUG, 11)
-            if self._year >= 2005:
-                dt = _get_nth_weekday_from(1, SUN, dt)
             self._add_holiday(
                 # Santa Catarina State Day.
                 "Dia do Estado de Santa Catarina",
@@ -345,8 +343,6 @@ class Brazil(HolidayBase, ChristianHolidays, InternationalHolidays):
             )
 
         dt = date(self._year, NOV, 25)
-        if 1999 <= self._year != 2004:
-            dt = _get_nth_weekday_from(1, SUN, dt)
         # Saint Catherine of Alexandria Day.
         self._add_holiday("Dia de Santa Catarina de Alexandria", dt)
 
