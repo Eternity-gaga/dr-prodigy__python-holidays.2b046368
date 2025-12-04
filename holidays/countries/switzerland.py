@@ -248,14 +248,10 @@ class Switzerland(HolidayBase, ChristianHolidays, InternationalHolidays):
         self._add_immaculate_conception_day(tr("Mariä Empfängnis"))
 
     def _add_subdiv_vd_holidays(self):
+        """TODO: Implement this function"""
         self._add_new_years_day_two(tr("Berchtoldstag"))
-
-        # Monday after the third Sunday of September
-        self._add_holiday(
-            # Prayer Monday.
-            tr("Bettagsmontag"),
-            _get_nth_weekday_of_month(3, SUN, SEP, self._year) + td(days=+1),
-        )
+        self._add_labor_day(tr("Tag der Arbeit"))
+        self._add_corpus_christi_day(tr("Fronleichnam"))
 
     def _add_subdiv_vs_holidays(self):
         self._add_saint_josephs_day(tr("Josefstag"))
