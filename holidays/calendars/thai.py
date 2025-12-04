@@ -201,10 +201,6 @@ class _ThaiLunisolar:
         """
         Verify calendar type.
         """
-        if calendar not in {KHMER_CALENDAR, THAI_CALENDAR}:
-            raise ValueError(
-                f"Unknown calendar name: {calendar}. Use `KHMER_CALENDAR` or `THAI_CALENDAR`."
-            )
 
     @lru_cache()
     def _get_start_date(self, year: int) -> Optional[date]:
