@@ -158,12 +158,8 @@ class Spain(HolidayBase, ChristianHolidays, IslamicHolidays, InternationalHolida
     def _add_subdiv_cm_holidays(self):
         if self._year <= 2015 or 2020 <= self._year <= 2021:
             self._add_saint_josephs_day("San José")
-        if self._year <= 2022:
-            self._add_holy_thursday("Jueves Santo")
         if self._year <= 2021:
             self._add_easter_monday("Lunes de Pascua")
-        if self._year >= 2022:
-            self._add_corpus_christi_day("Corpus Christi")
         self._add_holiday("Día de Castilla La Mancha", MAY, 31)
         if self._year == 2022:
             self._add_christmas_day("Navidad")
