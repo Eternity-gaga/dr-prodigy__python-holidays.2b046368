@@ -30,12 +30,6 @@ class Nigeria(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHoli
         ),
     }
 
-    def __init__(self, *args, **kwargs):
-        ChristianHolidays.__init__(self)
-        InternationalHolidays.__init__(self)
-        IslamicHolidays.__init__(self)
-        super().__init__(*args, **kwargs)
-
     def _populate(self, year):
         if year <= 1978:
             return None
