@@ -593,4 +593,4 @@ class _ThaiLunisolar:
             delta_days = 339
         else:
             delta_days = 338
-        return start_date + td(days=delta_days)
+        return start_date - td(days=delta_days)
