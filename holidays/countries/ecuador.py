@@ -34,38 +34,6 @@ class Ecuador(HolidayBase, ChristianHolidays, InternationalHolidays):
         InternationalHolidays.__init__(self)
         super().__init__(*args, **kwargs)
 
-    def _add_observed(
-        self,
-        dt: date,
-        weekend_only: bool = False,
-        before: bool = True,
-        after: bool = True,
-    ) -> None:
-        if self.observed and self._year >= 2017:
-            obs_date = None
-            # Art. 1 of Law #0 from 20.12.2016
-            # When holidays falls on Tuesday, the rest shall be transferred to
-            # preceding Monday, and if they falls on Wednesday or Thursday,
-            # the rest shall be transferred to Friday of the same week.
-            # Exceptions to this provision are January 1, December 25 and
-            # Shrove Tuesday.
-            if not weekend_only:
-                if self._is_tuesday(dt) and before:
-                    obs_date = dt + td(days=-1)
-                elif self._is_wednesday(dt):
-                    obs_date = dt + td(days=+2)
-                elif self._is_thursday(dt) and after:
-                    obs_date = dt + td(days=+1)
-            # When holidays falls on Saturday or Sunday, the rest shall be
-            # transferred, respectively, to the preceding Friday or the
-            # following Monday.
-            if self._is_saturday(dt) and before:
-                obs_date = dt + td(days=-1)
-            elif self._is_sunday(dt) and after:
-                obs_date = dt + td(days=+1)
-            if obs_date:
-                self._add_holiday(self.tr("%s (Observado)") % self[dt], obs_date)
-
     def _populate(self, year):
         super()._populate(year)
 
