@@ -26,11 +26,6 @@ class Lithuania(HolidayBase, ChristianHolidays, InternationalHolidays):
 
     country = "LT"
 
-    def __init__(self, *args, **kwargs) -> None:
-        ChristianHolidays.__init__(self)
-        InternationalHolidays.__init__(self)
-        super().__init__(*args, **kwargs)
-
     def _populate(self, year) -> None:
         super()._populate(year)
 
@@ -92,6 +87,11 @@ class Lithuania(HolidayBase, ChristianHolidays, InternationalHolidays):
 
         # Christmas Day Two.
         self._add_christmas_day_two("Šv. Kalėdų antra diena")
+
+    def __init__(self, *args, **kwargs) -> None:
+        ChristianHolidays.__init__(self)
+        InternationalHolidays.__init__(self)
+        super().__init__(*args, **kwargs)
 
 
 class LT(Lithuania):
