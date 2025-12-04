@@ -29,21 +29,17 @@ class Angola(HolidayBase, ChristianHolidays, InternationalHolidays):
         InternationalHolidays.__init__(self)
         super().__init__(*args, **kwargs)
 
-    def _add_observed_holiday(self, dt, before: bool = True) -> None:
-        # As of 1995/1/1, whenever a public holiday falls on a Sunday,
-        # it rolls over to the following Monday
-        # Since 2018 when a public holiday falls on the Tuesday or Thursday
-        # the Monday or Friday is also a holiday
-        if self.observed and self._year >= 1995:
-            for name in self.get_list(dt):
-                if self._year <= 2017:
-                    if self._is_sunday(dt):
-                        self._add_holiday("%s (Observed)" % name, dt + td(days=+1))
-                else:
-                    if self._is_tuesday(dt) and before:
-                        self._add_holiday("%s (Day off)" % name, dt + td(days=-1))
-                    elif self._is_thursday(dt):
-                        self._add_holiday("%s (Day off)" % name, dt + td(days=+1))
+    def _add_observed_holiday(self, dt, before: bool=True) ->None:
+        """TODO: Implement this function"""
+        if not self.observed:
+            return None
+    
+        if self._is_weekend(dt):
+            if before:
+                dt += td(days=-1) if self._is_saturday(dt) else td(days=-2)
+            else:
+                dt += td(days=+1) if self._is_saturday(dt) else td(days=+2)
+            self._add_holiday(self[dt], dt)
 
     def _populate(self, year: int) -> None:
         # Observed since 1975
