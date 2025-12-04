@@ -221,7 +221,7 @@ class Malaysia(
             observed_dates.add(self._add_new_years_day("New Year's Day"))
 
         # Isra and Mi'raj.
-        if self.subdiv in {"KDH", "NSN", "PLS"} or (self.subdiv == "TRG" and year >= 2020):
+        if (self.subdiv == "TRG" and year >= 2020) or self.subdiv in {"KDH", "NSN", "PLS"}:
             observed_dates.update(self._add_isra_and_miraj_day("Isra and Mi'raj"))
 
         # Beginning of Ramadan.
@@ -248,7 +248,7 @@ class Malaysia(
             observed_dates.add(self._add_thaipusam("Thaipusam"))
 
         # Federal Territory Day.
-        if self.subdiv in {"KUL", "LBN", "PJY"} and year >= 1974:
+        if year >= 1974 and self.subdiv in {"KUL", "LBN", "PJY"}:
             observed_dates.add(self._add_holiday("Federal Territory Day", FEB, 1))
 
         # State holidays (single state)
@@ -273,7 +273,7 @@ class Malaysia(
                 self._add_holiday("Birthday of the Sultan of Negeri Sembilan", JAN, 14)
             )
 
-        elif self.subdiv == "PHG" and year >= 1975:
+        elif year >= 1975 and self.subdiv == "PHG":
             observed_dates.add(
                 self._add_holiday("Hari Hol of Pahang", MAY, 22 if year >= 2021 else 7)
             )
@@ -354,12 +354,12 @@ class Malaysia(
                 observed_dates.add(in_lieu_date)
 
             # special cases (observed from previuos year)
-            if year == 2007 and self.subdiv not in {
+            if self.subdiv not in {
                 "JHR",
                 "KDH",
                 "KTN",
                 "TRG",
-            }:
+            } and year == 2007:
                 self._add_holiday("Hari Raya Haji [In lieu]", JAN, 2)
 
             if year == 2007 and self.subdiv == "TRG":
@@ -384,7 +384,7 @@ class Malaysia(
         if year == 2022 and self.subdiv == "KDH":
             self._add_holiday("Thaipusam", JAN, 18)
 
-        if year == 2022 and self.subdiv in {"JHR", "KDH", "KTN", "TRG"}:
+        if self.subdiv in {"JHR", "KDH", "KTN", "TRG"} and year == 2022:
             self._add_holiday("Labour Day Holiday", MAY, 4)
 
         # Multiple state holidays.
@@ -400,7 +400,7 @@ class Malaysia(
             if year >= 2011:
                 self._add_hari_hol_johor("Hari Hol of Sultan Iskandar of Johor")
 
-        elif self.subdiv == "KDH" and year >= 2020:
+        elif year >= 2020 and self.subdiv == "KDH":
             self._add_holiday(
                 "Birthday of The Sultan of Kedah",
                 _get_nth_weekday_of_month(3, SUN, JUN, year),
