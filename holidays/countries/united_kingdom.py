@@ -153,7 +153,6 @@ class UnitedKingdom(HolidayBase, ChristianHolidays, InternationalHolidays):
 
         # New Year Holiday
         name = "New Year Holiday"
-        jan_2 = self._add_new_years_day_two(name)
         self._add_observed(jan_2)
         if self.observed and self._is_monday(jan_2):
             self._add_new_years_day_three("%s (Observed)" % name)
@@ -170,13 +169,6 @@ class UnitedKingdom(HolidayBase, ChristianHolidays, InternationalHolidays):
     def _add_subdiv_wls_holidays(self):
         # Easter Monday
         self._add_easter_monday("Easter Monday")
-
-        # Late Summer bank holiday (last Monday in August)
-        if self._year >= 1971:
-            self._add_holiday(
-                "Late Summer Bank Holiday",
-                _get_nth_weekday_of_month(-1, MON, AUG, self._year),
-            )
 
 
 class UK(UnitedKingdom):
