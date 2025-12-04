@@ -50,11 +50,6 @@ class Zambia(HolidayBase, ChristianHolidays, InternationalHolidays):
         2022: (MAR, 18, "Funeral of Rupiah Banda"),
     }
 
-    def __init__(self, *args, **kwargs):
-        ChristianHolidays.__init__(self)
-        InternationalHolidays.__init__(self)
-        super().__init__(*args, **kwargs)
-
     def _add_observed(self, dt: date) -> None:
         # whenever a public holiday falls on a Sunday,
         # it rolls over to the following Monday
@@ -127,6 +122,11 @@ class Zambia(HolidayBase, ChristianHolidays, InternationalHolidays):
 
         # Christmas Day.
         self._add_observed(self._add_christmas_day("Christmas Day"))
+
+    def __init__(self, *args, **kwargs):
+        ChristianHolidays.__init__(self)
+        InternationalHolidays.__init__(self)
+        super().__init__(*args, **kwargs)
 
 
 class ZM(Zambia):
