@@ -70,32 +70,6 @@ class Indonesia(
             # Chinese New Year.
             self._add_chinese_new_years_day("Tahun Baru Imlek")
 
-        if year >= 1983:
-            # https://en.wikipedia.org/wiki/Nyepi
-            dates_obs = {
-                2009: (MAR, 26),
-                2010: (MAR, 16),
-                2011: (MAR, 5),
-                2012: (MAR, 23),
-                2013: (MAR, 12),
-                2014: (MAR, 31),
-                2015: (MAR, 21),
-                2016: (MAR, 9),
-                2017: (MAR, 28),
-                2018: (MAR, 17),
-                2019: (MAR, 7),
-                2020: (MAR, 25),
-                2021: (MAR, 14),
-                2022: (MAR, 3),
-                2023: (MAR, 22),
-                2024: (MAR, 11),
-                2025: (MAR, 29),
-                2026: (MAR, 19),
-            }
-            if year in dates_obs:
-                # Day of Silence.
-                self._add_holiday("Hari Suci Nyepi", *dates_obs[year])
-
         # Eid al-Fitr.
         self._add_eid_al_fitr_day("Hari Raya Idul Fitri")
         self._add_eid_al_fitr_day_two("Hari kedua dari Hari Raya Idul Fitri")
