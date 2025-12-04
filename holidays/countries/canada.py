@@ -178,29 +178,9 @@ class Canada(HolidayBase, ChristianHolidays, InternationalHolidays):
             # Victoria Day.
             self._add_holiday(tr("Victoria Day"), dt)
 
-        # https://en.wikipedia.org/wiki/Civic_Holiday#British_Columbia
-        if self._year >= 1974:
-            self._add_holiday(
-                # British Columbia Day.
-                tr("British Columbia Day"),
-                _get_nth_weekday_of_month(1, MON, AUG, self._year),
-            )
-
         self._add_queens_funeral()
 
-        if self._year >= 2023:
-            self._add_holiday(
-                # National Day for Truth and Reconciliation.
-                tr("National Day for Truth and Reconciliation"),
-                SEP,
-                30,
-            )
-
         self._add_thanksgiving()
-
-        if self._year >= 1931:
-            # Remembrance Day.
-            self._add_remembrance_day(tr("Remembrance Day"))
 
     def _add_subdiv_mb_holidays(self):
         if self._year >= 2008:
