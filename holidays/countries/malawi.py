@@ -22,8 +22,7 @@ class Malawi(HolidayBase, ChristianHolidays, InternationalHolidays):
     https://www.officeholidays.com/countries/malawi
     https://www.timeanddate.com/holidays/malawi/
     """
-
-    country = "MW"
+    country = 'MW'
 
     def __init__(self, *args, **kwargs):
         ChristianHolidays.__init__(self)
@@ -34,37 +33,47 @@ class Malawi(HolidayBase, ChristianHolidays, InternationalHolidays):
         if self.observed and self._is_weekend(dt):
             self._add_holiday(
                 "%s (Observed)" % self[dt],
-                dt + td(+2 if self._is_saturday(dt) else days),
+                dt + td(days=+2 if self._is_saturday(dt) else +1)
             )
 
     def _populate(self, year):
-        # Observed since 2000
-        if year <= 1999:
-            return None
-
         super()._populate(year)
 
-        self._add_observed(self._add_new_years_day("New Year's Day"))
+        # New Year's Day
+        self._add_new_years_day("New Year's Day")
+        self._add_observed(date(year, JAN, 1))
 
-        self._add_observed(self._add_holiday("John Chilembwe Day", JAN, 15))
+        # John Chilembwe Day
+        self._add_holiday("John Chilembwe Day", JAN, 15)
 
-        self._add_observed(self._add_holiday("Martyrs Day", MAR, 3))
+        # Martyrs' Day
+        self._add_holiday("Martyrs' Day", MAR, 3)
 
+        # Good Friday
         self._add_good_friday("Good Friday")
 
+        # Easter Monday
         self._add_easter_monday("Easter Monday")
 
-        self._add_observed(self._add_labor_day("Labour Day"))
+        # Labor Day
+        self._add_labor_day("Labor Day")
+        self._add_observed(date(year, MAY, 1))
 
-        self._add_observed(self._add_holiday("Kamuzu Day", MAY, 14))
+        # Kamuzu Day
+        self._add_holiday("Kamuzu Day", MAY, 14)
 
-        self._add_observed(self._add_holiday("Independence Day", JUL, 6))
+        # Independence Day
+        self._add_holiday("Independence Day", JUL, 6)
+        self._add_observed(date(year, JUL, 6))
 
-        self._add_observed(self._add_holiday("Mother's Day", OCT, 15))
+        # Mother's Day
+        self._add_holiday("Mother's Day", OCT, 15)
 
-        self._add_observed(self._add_christmas_day("Christmas Day"), days=+2)
+        # Christmas Day
+        self._add_christmas_day("Christmas Day")
 
-        self._add_observed(self._add_christmas_day_two("Boxing Day"), days=+2)
+        # Boxing Day
+        self._add_christmas_day_two("Boxing Day")
 
 
 class MW(Malawi):
