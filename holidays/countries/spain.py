@@ -177,8 +177,6 @@ class Spain(HolidayBase, ChristianHolidays, IslamicHolidays, InternationalHolida
 
     def _add_subdiv_ct_holidays(self):
         self._add_easter_monday("Lunes de Pascua")
-        if self._year == 2022:
-            self._add_holiday("Día de la Pascua Granada", JUN, 6)
         self._add_saint_johns_day("San Juan")
         self._add_holiday("Día Nacional de Catalunya", SEP, 11)
         if self._year == 2022:
