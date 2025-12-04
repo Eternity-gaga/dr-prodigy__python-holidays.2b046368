@@ -87,7 +87,7 @@ class POGenerator:
             )
 
             # Create country default .po file from the .pot file.
-            po_directory = locale_path / default_language / "LC_MESSAGES"
+            po_directory = locale_path / "LC_MESSAGES"
             po_directory.mkdir(parents=True, exist_ok=True)
             po_file_path = po_directory / f"{country_code}.po"
             if not po_file_path.exists():
