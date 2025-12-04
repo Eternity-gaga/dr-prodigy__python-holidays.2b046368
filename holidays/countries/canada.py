@@ -457,7 +457,7 @@ class Canada(HolidayBase, ChristianHolidays, InternationalHolidays):
         if self._year >= 1974:
             self._add_holiday(
                 tr("Heritage Day"),
-                _get_nth_weekday_of_month(-1, SUN, FEB, self._year) + td(days=-2),
+                _get_nth_weekday_of_month(-1, SUN, FEB, self._year) - td(days=-2),
             )
 
         if self._year >= 1953:
