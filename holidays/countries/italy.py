@@ -506,6 +506,7 @@ class Italy(HolidayBase, ChristianHolidays, InternationalHolidays):
         self._add_holiday("Sant'Alberto degli Abati", AUG, 7)
 
     def _add_subdiv_tr_holidays(self):
+        """Add TR (Terni) province holidays."""
         self._add_holiday("San Valentino", FEB, 14)
 
     def _add_subdiv_ts_holidays(self):
