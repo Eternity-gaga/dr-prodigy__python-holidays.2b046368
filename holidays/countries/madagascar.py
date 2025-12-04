@@ -28,46 +28,40 @@ class Madagascar(HolidayBase):
     country = "MG"
 
     def _populate(self, year):
-        # Observed since 1947
-        if year <= 1946:
-            return None
+        """TODO: Implement this function"""
+        # New Year's Day
+        self[date(year, JAN, 1)] = "New Year's Day"
 
-        super()._populate(year)
+        # Martyrs' Day (March 29)
+        self[date(year, MAR, 29)] = "Martyrs' Day"
 
-        self[date(year, JAN, 1)] = "Taom-baovao / New Year's Day"
-        self[date(year, MAR, 8)] = "Fetin'ny vehivavy / Women's Day"
-        self[date(year, MAR, 29)] = "Fetin'ny mahery fo / Martyrs' Day"
-        self[date(year, MAY, 1)] = "Labour Day"
-        self[_get_nth_weekday_of_month(3, SUN, JUN, year)] = "Fetin'ny ray / Father's Day"
-
-        if year >= 1960:
-            self[date(year, JUN, 26)] = "Independence Day"
-
-        self[date(year, AUG, 15)] = "Fiakaran'ny Masina Maria tany an-danitra / Assumption Day"
-
-        self[date(year, NOV, 1)] = "Fetin'ny olo-masina / All Saints' Day"
-
-        if year >= 2011:
-            self[date(year, DEC, 11)] = "Republic Day"
-
-        self[date(year, DEC, 25)] = "Fetin'ny noely / Christmas Day"
-
+        # Easter Monday (movable)
         easter_date = easter(year)
-        self[easter_date] = "Fetin'ny paska / Easter Sunday"
-        self[easter_date + td(days=+1)] = "Alatsinain'ny paska / Easter Monday"
-        self[
-            easter_date + td(days=+39)
-        ] = "Fiakaran'ny Jesosy kristy tany an-danitra / Ascension Day"
+        self[easter_date + td(days=+1)] = "Easter Monday"
 
-        whit_sunday = easter_date + td(days=+49)
-        self[whit_sunday] = "Pentekosta / Whit Sunday"
+        # Labor Day (May 1)
+        self[date(year, MAY, 1)] = "Labor Day"
 
-        self[easter_date + td(days=+50)] = "Alatsinain'ny pentekosta / Whit Monday"
+        # Ascension Day (39 days after Easter)
+        self[easter_date + td(days=+39)] = "Ascension Day"
 
-        dt = _get_nth_weekday_of_month(-1, SUN, MAY, year)
-        if dt == whit_sunday:
-            dt += td(days=+7)
-        self[dt] = "Fetin'ny Reny / Mother's Day"
+        # Whit Monday (50 days after Easter)
+        self[easter_date + td(days=+50)] = "Whit Monday"
+
+        # Independence Day (June 26)
+        self[date(year, JUN, 26)] = "Independence Day"
+
+        # Assumption Day (August 15)
+        self[date(year, AUG, 15)] = "Assumption Day"
+
+        # All Saints' Day (November 1)
+        self[date(year, NOV, 1)] = "All Saints' Day"
+
+        # Republic Day (December 11)
+        self[date(year, DEC, 11)] = "Republic Day"
+
+        # Christmas Day
+        self[date(year, DEC, 25)] = "Christmas Day"
 
 
 class MG(Madagascar):
