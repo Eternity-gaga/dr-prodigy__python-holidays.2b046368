@@ -27,9 +27,6 @@ class Austria(HolidayBase, ChristianHolidays, InternationalHolidays):
         InternationalHolidays.__init__(self)
         if isinstance(kwargs.get("subdiv"), int):
             kwargs["subdiv"] = str(kwargs["subdiv"])
-        # Default subdivision to "9"
-        if not kwargs.get("subdiv", kwargs.get("state")):
-            kwargs["subdiv"] = "9"
         super().__init__(*args, **kwargs)
 
     def _populate(self, year):
