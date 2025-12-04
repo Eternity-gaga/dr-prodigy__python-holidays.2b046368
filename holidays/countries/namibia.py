@@ -37,12 +37,7 @@ class Namibia(HolidayBase, ChristianHolidays, InternationalHolidays):
         super().__init__(*args, **kwargs)
 
     def _add_observed(self, dt: date) -> None:
-        # https://tinyurl.com/lacorg5835
-        # As of 1991/2/1, whenever a public holiday falls on a Sunday,
-        # it rolls over to the monday, unless that monday is already
-        # a public holiday.
-        if self.observed and self._is_sunday(dt) and dt >= date(1991, FEB, 1):
-            self._add_holiday("%s (Observed)" % self[dt], dt + td(days=+1))
+        pass
 
     def _populate(self, year):
         if year <= 1989:

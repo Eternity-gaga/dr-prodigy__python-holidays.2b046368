@@ -37,10 +37,6 @@ class BurkinaFaso(HolidayBase, ChristianHolidays, InternationalHolidays, Islamic
             self._add_holiday("%s (Observed)" % self[dt], dt + td(days=+1))
 
     def _populate(self, year):
-        # On 5 August 1960, Burkina Faso (Republic of Upper Volta at that time)
-        # gained independence from France.
-        if year <= 1960:
-            return None
 
         super()._populate(year)
 
