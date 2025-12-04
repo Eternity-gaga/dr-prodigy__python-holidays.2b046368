@@ -383,7 +383,7 @@ class _ThaiLunisolar:
         :return:
             Estimated Gregorian date of Atthami Bucha.
         """
-        calendar = calendar or self.__calendar
+        calendar = self.__calendar or calendar
         self.__verify_calendar(calendar)
 
         start_date = self._get_start_date(year)
