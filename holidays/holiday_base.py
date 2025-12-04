@@ -214,6 +214,531 @@ class HolidayBase(Dict[date, str]):
     supported_languages: Tuple[str, ...] = ()
     """All languages supported by this entity."""
 
+    def __add__(self, other: Union[int, "HolidayBase", "HolidaySum"]) -> "HolidayBase":
+        """Add another dictionary of public holidays creating a
+        :class:`HolidaySum` object.
+
+        :param other:
+            The dictionary of public holiday to be added.
+
+        :return:
+            A :class:`HolidaySum` object unless the other object cannot be
+            added, then :class:`self`.
+        """
+        if isinstance(other, int) and other == 0:
+            # Required to sum() list of holidays
+            # sum([h1, h2]) is equivalent to (0 + h1 + h2).
+            return self
+
+        if not isinstance(other, (HolidayBase, HolidaySum)):
+            raise TypeError("Holiday objects can only be added with other Holiday objects")
+
+        return HolidaySum(self, other)
+
+    def __eq__(self, other: object) -> bool:
+        if not isinstance(other, HolidayBase):
+            return False
+
+        for attribute_name in self.__attribute_names:
+            if getattr(self, attribute_name, None) != getattr(other, attribute_name, None):
+                return False
+
+        return dict.__eq__(self, other)
+
+    def get_list(self, key: DateLike) -> List[str]:
+        """Return a list of all holiday names for a date if date is a holiday,
+        else empty string.
+
+        :param key:
+            The date expressed in one of the following types:
+
+            * :class:`datetime.date`,
+            * :class:`datetime.datetime`,
+            * a :class:`str` of any format recognized by
+              :func:`dateutil.parser.parse`,
+            * or a :class:`float` or :class:`int` representing a POSIX
+              timestamp.
+        """
+        return [name for name in self.get(key, "").split(HOLIDAY_NAME_DELIMITER) if name]
+
+    def __keytransform__(self, key: DateLike) -> date:
+        """Transforms the date from one of the following types:
+
+        * :class:`datetime.date`,
+        * :class:`datetime.datetime`,
+        * a :class:`str` of any format recognized by
+          :func:`dateutil.parser.parse`,
+        * or a :class:`float` or :class:`int` representing a POSIX timestamp
+
+        to :class:`datetime.date`, which is how it's stored by the class."""
+
+        # Try to catch `date` and `str` type keys first.
+        if type(key) == date:  # Key has `date` type.
+            dt = key
+
+        elif type(key) == str:  # Key has `str` type.
+            try:
+                dt = parse(key).date()
+            except (OverflowError, ValueError):
+                raise ValueError(f"Cannot parse date from string '{key}'")
+
+        # Check all other types.
+        elif isinstance(key, datetime):  # Key type is derived from `datetime`.
+            dt = key.date()
+
+        # Must go after the `isinstance(key, datetime)` check
+        # as datetime is derived from `date`.
+        elif isinstance(key, date):  # Key type is derived from `date`.
+            dt = key
+
+        elif isinstance(key, (float, int)):  # Key type is derived from `float` or `int`.
+            dt = datetime.fromtimestamp(key, timezone.utc).date()
+
+        else:  # Key type is not supported.
+            raise TypeError(f"Cannot convert type '{type(key)}' to date.")
+
+        # Automatically expand for `expand=True` cases.
+        if self.expand and dt.year not in self.years:
+            self.years.add(dt.year)
+            self._populate(dt.year)
+
+        return dt
+
+    def _is_sunday(self, *args) -> bool:
+        return self._check_weekday(SUN, *args)
+
+    def __setattr__(self, key: str, value: Any) -> None:
+        dict.__setattr__(self, key, value)
+
+        if self and key == "observed":
+            self.clear()
+            for year in self.years:  # Re-populate holidays for each year.
+                self._populate(year)
+
+    def get(
+        self,
+        key: DateLike,
+        default: Union[str, Any] = None,
+    ) -> Union[str, Any]:
+        """Return the holiday name for a date if date is a holiday, else
+        default. If default is not given, it defaults to None, so that this
+        method never raises a KeyError. If more than one holiday is present,
+        they are separated by a comma.
+
+        :param key:
+            The date expressed in one of the following types:
+
+            * :class:`datetime.date`,
+            * :class:`datetime.datetime`,
+            * a :class:`str` of any format recognized by
+              :func:`dateutil.parser.parse`,
+            * or a :class:`float` or :class:`int` representing a POSIX
+              timestamp.
+
+        :param default:
+            The default value to return if no value is found.
+        """
+        return dict.get(
+            self,
+            self.__keytransform__(key),
+            default,
+        )
+
+    def _is_wednesday(self, *args) -> bool:
+        return self._check_weekday(WED, *args)
+
+    def __setitem__(self, key: DateLike, value: str) -> None:
+        if key in self:
+            # If there are multiple holidays on the same date
+            # order their names alphabetically.
+            holiday_names = set(self[key].split(HOLIDAY_NAME_DELIMITER))
+            holiday_names.add(value)
+            value = HOLIDAY_NAME_DELIMITER.join(sorted(holiday_names))
+
+        dict.__setitem__(self, self.__keytransform__(key), value)
+
+    def __contains__(self, key: object) -> bool:
+        """Return true if date is in self, false otherwise. Accepts a date in
+        the following types:
+
+        * :class:`datetime.date`,
+        * :class:`datetime.datetime`,
+        * a :class:`str` of any format recognized by
+          :func:`dateutil.parser.parse`,
+        * or a :class:`float` or :class:`int` representing a POSIX timestamp.
+        """
+
+        if not isinstance(key, (date, datetime, float, int, str)):
+            raise TypeError(f"Cannot convert type '{type(key)}' to date.")
+
+        return dict.__contains__(cast("Mapping[Any, Any]", self), self.__keytransform__(key))
+
+    def copy(self):
+        """Return a copy of the object."""
+        return copy.copy(self)
+
+    def __str__(self) -> str:
+        if self:
+            return super().__str__()
+
+        parts = []
+        for attribute_name in self.__attribute_names:
+            parts.append("'%s': %s" % (attribute_name, getattr(self, attribute_name, None)))
+
+        return f"{{{', '.join(parts)}}}"
+
+    def pop_named(self, name: str) -> List[date]:
+        """Remove (no longer treat at as holiday) all dates matching the
+        provided holiday name. The match will be made case insensitively and
+        partial matches will be removed.
+
+        :param name:
+            The holiday's name to try to match.
+
+        :param default:
+            The default value to return if no match is found.
+
+        :return:
+            A list of dates removed.
+
+        :raise:
+            KeyError if date is not a holiday and default is not given.
+        """
+        use_exact_name = HOLIDAY_NAME_DELIMITER in name
+        dts = self.get_named(name, split_multiple_names=not use_exact_name)
+        if len(dts) == 0:
+            raise KeyError(name)
+
+        popped = []
+        for dt in dts:
+            holiday_names = self[dt].split(HOLIDAY_NAME_DELIMITER)
+            self.pop(dt)
+            popped.append(dt)
+
+            # Keep the rest of holidays falling on the same date.
+            if not use_exact_name:
+                holiday_names.remove(name)
+                if len(holiday_names) > 0:
+                    self[dt] = HOLIDAY_NAME_DELIMITER.join(holiday_names)
+
+        return popped
+
+    def _add_subdiv_holidays(self):
+        """Populate subdivision holidays."""
+        if self.subdiv is not None:
+            subdiv = self.subdiv.replace("-", "_").replace(" ", "_").lower()
+            add_subdiv_holidays = getattr(self, f"_add_subdiv_{subdiv}_holidays", None)
+            if add_subdiv_holidays and callable(add_subdiv_holidays):
+                add_subdiv_holidays()
+
+    def _is_monday(self, *args) -> bool:
+        return self._check_weekday(MON, *args)
+
+    def _is_tuesday(self, *args) -> bool:
+        return self._check_weekday(TUE, *args)
+
+    def _is_weekend(self, *args):
+        """
+        Returns True if date's week day is a weekend day.
+        Returns False otherwise.
+        """
+        dt = args[0] if len(args) == 1 else date(self._year, *args)
+
+        return dt.weekday() in self.weekend
+
+    def __repr__(self) -> str:
+        if self:
+            return super().__repr__()
+
+        parts = []
+        if hasattr(self, "market"):
+            parts.append(f"holidays.financial_holidays({self.market!r}")
+        elif hasattr(self, "country"):
+            if parts:
+                parts.append(" + ")
+            parts.append(f"holidays.country_holidays({self.country!r}")
+            if self.subdiv:
+                parts.append(f", subdiv={self.subdiv!r}")
+        parts.append(")")
+
+        return "".join(parts)
+
+    def get_named(
+        self,
+        holiday_name: str,
+        lookup="icontains",
+        split_multiple_names=True,
+    ) -> List[date]:
+        """Return a list of all holiday dates matching the provided holiday
+        name. The match will be made case insensitively and partial matches
+        will be included by default.
+
+        :param holiday_name:
+            The holiday's name to try to match.
+        :param lookup:
+            The holiday name lookup type:
+                contains - case sensitive contains match;
+                exact - case sensitive exact match;
+                startswith - case sensitive starts with match;
+                icontains - case insensitive contains match;
+                iexact - case insensitive exact match;
+                istartswith - case insensitive starts with match;
+        :param split_multiple_names:
+            Either use the exact name for each date or split it by holiday
+            name delimiter.
+
+        :return:
+            A list of all holiday dates matching the provided holiday name.
+        """
+        holiday_date_names_mapping: Dict[date, List[str]] = {
+            key: value.split(HOLIDAY_NAME_DELIMITER) if split_multiple_names else [value]
+            for key, value in self.items()
+        }
+
+        if lookup == "icontains":
+            holiday_name_lower = holiday_name.lower()
+            return [
+                dt
+                for dt, names in holiday_date_names_mapping.items()
+                if any((holiday_name_lower in name.lower() for name in names))
+            ]
+        elif lookup == "exact":
+            return [
+                dt
+                for dt, names in holiday_date_names_mapping.items()
+                if any((holiday_name == name for name in names))
+            ]
+        elif lookup == "contains":
+            return [
+                dt
+                for dt, names in holiday_date_names_mapping.items()
+                if any((holiday_name in name for name in names))
+            ]
+        elif lookup == "startswith":
+            return [
+                dt
+                for dt, names in holiday_date_names_mapping.items()
+                if any((holiday_name == name[: len(holiday_name)] for name in names))
+            ]
+        elif lookup == "iexact":
+            holiday_name_lower = holiday_name.lower()
+            return [
+                dt
+                for dt, names in holiday_date_names_mapping.items()
+                if any((holiday_name_lower == name.lower() for name in names))
+            ]
+        elif lookup == "istartswith":
+            holiday_name_lower = holiday_name.lower()
+            return [
+                dt
+                for dt, names in holiday_date_names_mapping.items()
+                if any((holiday_name_lower == name[: len(holiday_name)].lower() for name in names))
+            ]
+
+        raise AttributeError(f"Unknown lookup type: {lookup}")
+
+    def _is_friday(self, *args) -> bool:
+        return self._check_weekday(FRI, *args)
+
+    def __radd__(self, other: Any) -> "HolidayBase":
+        return self.__add__(other)
+
+    def __bool__(self) -> bool:
+        return len(self) > 0
+
+    def _parse_holiday(self, *args) -> Tuple[str, date]:
+        """Parse holiday data."""
+        if len(args) == 2:
+            name, dt = args
+            if not isinstance(dt, date):
+                raise TypeError(
+                    "Invalid argument type: expected <class 'date'> " f"got '{type(dt)}'."
+                )
+        elif len(args) == 3:
+            name, month, day = args
+            dt = date(self._year, month, day)
+        else:
+            raise TypeError("Incorrect number of arguments.")
+
+        return name, dt
+
+    def update(  # type: ignore[override]
+        self, *args: Union[Dict[DateLike, str], List[DateLike], DateLike]
+    ) -> None:
+        # TODO: fix arguments; should not be *args (cannot properly Type hint)
+        """Update the object, overwriting existing dates.
+
+        :param:
+            Either another dictionary object where keys are dates and values
+            are holiday names, or a single date (or a list of dates) for which
+            the value will be set to "Holiday".
+
+            Dates can be expressed in one or more of the following types:
+
+            * :class:`datetime.date`,
+            * :class:`datetime.datetime`,
+            * a :class:`str` of any format recognized by
+              :func:`dateutil.parser.parse`,
+            * or a :class:`float` or :class:`int` representing a POSIX
+              timestamp.
+        """
+        for arg in args:
+            if isinstance(arg, dict):
+                for key, value in arg.items():
+                    self[key] = value
+            elif isinstance(arg, list):
+                for item in arg:
+                    self[item] = "Holiday"
+            else:
+                self[arg] = "Holiday"
+
+    def _is_saturday(self, *args) -> bool:
+        return self._check_weekday(SAT, *args)
+
+    @property
+    def __attribute_names(self):
+        return (
+            "country",
+            "expand",
+            "language",
+            "market",
+            "observed",
+            "subdiv",
+            "years",
+        )
+
+    def _is_thursday(self, *args) -> bool:
+        return self._check_weekday(THU, *args)
+
+    @staticmethod
+    def _is_leap_year(year: int) -> bool:
+        """
+        Returns True if the year is leap. Returns False otherwise.
+        """
+        return isleap(year)
+
+    def __getitem__(self, key: DateLike) -> Any:
+        if isinstance(key, slice):
+            if not key.start or not key.stop:
+                raise ValueError("Both start and stop must be given.")
+
+            start = self.__keytransform__(key.start)
+            stop = self.__keytransform__(key.stop)
+
+            if key.step is None:
+                step = 1
+            elif isinstance(key.step, timedelta):
+                step = key.step.days
+            elif isinstance(key.step, int):
+                step = key.step
+            else:
+                raise TypeError(f"Cannot convert type '{type(key.step)}' to int.")
+
+            if step == 0:
+                raise ValueError("Step value must not be zero.")
+
+            date_diff = stop - start
+            if date_diff.days < 0 <= step or date_diff.days >= 0 > step:
+                step *= -1
+
+            days_in_range = []
+            for delta_days in range(0, date_diff.days, step):
+                day = start + timedelta(days=delta_days)
+                if day in self:
+                    days_in_range.append(day)
+
+            return days_in_range
+
+        return dict.__getitem__(self, self.__keytransform__(key))
+
+    def _add_holiday(self, *args) -> Optional[date]:
+        """Add a holiday.
+
+        This method accepts either `name: str, dt: date` or
+        `name: str, month: int, day: int` arguments.
+        """
+        name, dt = self._parse_holiday(*args)
+        if dt.year != self._year:
+            return None
+
+        self[dt] = self.tr(name)
+        return dt
+
+    def pop(
+        self,
+        key: DateLike,
+        default: Union[str, Any] = None,
+    ) -> Union[str, Any]:
+        """If date is a holiday, remove it and return its date, else return
+        default.
+
+        :param key:
+            The date expressed in one of the following types:
+
+            * :class:`datetime.date`,
+            * :class:`datetime.datetime`,
+            * a :class:`str` of any format recognized by
+              :func:`dateutil.parser.parse`,
+            * or a :class:`float` or :class:`int` representing a POSIX
+              timestamp.
+
+        :param default:
+            The default value to return if no match is found.
+
+        :return:
+            The date removed.
+
+        :raise:
+            KeyError if date is not a holiday and default is not given.
+        """
+        if default is None:
+            return dict.pop(self, self.__keytransform__(key))
+
+        return dict.pop(self, self.__keytransform__(key), default)
+
+    def __ne__(self, other: object) -> bool:
+        if not isinstance(other, HolidayBase):
+            return True
+
+        for attribute_name in self.__attribute_names:
+            if getattr(self, attribute_name, None) != getattr(other, attribute_name, None):
+                return True
+
+        return dict.__ne__(self, other)
+
+    def append(self, *args: Union[Dict[DateLike, str], List[DateLike], DateLike]) -> None:
+        """Alias for :meth:`update` to mimic list type."""
+        return self.update(*args)
+
+    def _populate(self, year: int) -> Set[Optional[date]]:
+        """This is a private class that populates (generates and adds) holidays
+        for a given year. To keep things fast, it assumes that no holidays for
+        the year have already been populated. It is required to be called
+        internally by any country populate() method, while should not be called
+        directly from outside.
+        To add holidays to an object, use the update() method:
+
+        :param year:
+            The year to populate with holidays.
+
+        >>> from holidays import country_holidays
+        >>> us_holidays = country_holidays('US', years=2020)
+        # to add new holidays to the object:
+        >>> us_holidays.update(country_holidays('US', years=2021))
+        """
+
+        self._year = year
+        dates = set()
+
+        # Populate items from the special holidays list.
+        for month, day, name in _normalize_tuple(self.special_holidays.get(year, ())):
+            dates.add(self._add_holiday(name, date(year, month, day)))
+
+        # Populate subdivision holidays.
+        self._add_subdiv_holidays()
+
+        return dates
+
     def __init__(
         self,
         years: Optional[Union[int, Iterable[int]]] = None,
@@ -322,234 +847,6 @@ class HolidayBase(Dict[date, str]):
         for year in self.years:
             self._populate(year)
 
-    def __add__(self, other: Union[int, "HolidayBase", "HolidaySum"]) -> "HolidayBase":
-        """Add another dictionary of public holidays creating a
-        :class:`HolidaySum` object.
-
-        :param other:
-            The dictionary of public holiday to be added.
-
-        :return:
-            A :class:`HolidaySum` object unless the other object cannot be
-            added, then :class:`self`.
-        """
-        if isinstance(other, int) and other == 0:
-            # Required to sum() list of holidays
-            # sum([h1, h2]) is equivalent to (0 + h1 + h2).
-            return self
-
-        if not isinstance(other, (HolidayBase, HolidaySum)):
-            raise TypeError("Holiday objects can only be added with other Holiday objects")
-
-        return HolidaySum(self, other)
-
-    def __bool__(self) -> bool:
-        return len(self) > 0
-
-    def __contains__(self, key: object) -> bool:
-        """Return true if date is in self, false otherwise. Accepts a date in
-        the following types:
-
-        * :class:`datetime.date`,
-        * :class:`datetime.datetime`,
-        * a :class:`str` of any format recognized by
-          :func:`dateutil.parser.parse`,
-        * or a :class:`float` or :class:`int` representing a POSIX timestamp.
-        """
-
-        if not isinstance(key, (date, datetime, float, int, str)):
-            raise TypeError(f"Cannot convert type '{type(key)}' to date.")
-
-        return dict.__contains__(cast("Mapping[Any, Any]", self), self.__keytransform__(key))
-
-    def __eq__(self, other: object) -> bool:
-        if not isinstance(other, HolidayBase):
-            return False
-
-        for attribute_name in self.__attribute_names:
-            if getattr(self, attribute_name, None) != getattr(other, attribute_name, None):
-                return False
-
-        return dict.__eq__(self, other)
-
-    def __getitem__(self, key: DateLike) -> Any:
-        if isinstance(key, slice):
-            if not key.start or not key.stop:
-                raise ValueError("Both start and stop must be given.")
-
-            start = self.__keytransform__(key.start)
-            stop = self.__keytransform__(key.stop)
-
-            if key.step is None:
-                step = 1
-            elif isinstance(key.step, timedelta):
-                step = key.step.days
-            elif isinstance(key.step, int):
-                step = key.step
-            else:
-                raise TypeError(f"Cannot convert type '{type(key.step)}' to int.")
-
-            if step == 0:
-                raise ValueError("Step value must not be zero.")
-
-            date_diff = stop - start
-            if date_diff.days < 0 <= step or date_diff.days >= 0 > step:
-                step *= -1
-
-            days_in_range = []
-            for delta_days in range(0, date_diff.days, step):
-                day = start + timedelta(days=delta_days)
-                if day in self:
-                    days_in_range.append(day)
-
-            return days_in_range
-
-        return dict.__getitem__(self, self.__keytransform__(key))
-
-    def __keytransform__(self, key: DateLike) -> date:
-        """Transforms the date from one of the following types:
-
-        * :class:`datetime.date`,
-        * :class:`datetime.datetime`,
-        * a :class:`str` of any format recognized by
-          :func:`dateutil.parser.parse`,
-        * or a :class:`float` or :class:`int` representing a POSIX timestamp
-
-        to :class:`datetime.date`, which is how it's stored by the class."""
-
-        # Try to catch `date` and `str` type keys first.
-        if type(key) == date:  # Key has `date` type.
-            dt = key
-
-        elif type(key) == str:  # Key has `str` type.
-            try:
-                dt = parse(key).date()
-            except (OverflowError, ValueError):
-                raise ValueError(f"Cannot parse date from string '{key}'")
-
-        # Check all other types.
-        elif isinstance(key, datetime):  # Key type is derived from `datetime`.
-            dt = key.date()
-
-        # Must go after the `isinstance(key, datetime)` check
-        # as datetime is derived from `date`.
-        elif isinstance(key, date):  # Key type is derived from `date`.
-            dt = key
-
-        elif isinstance(key, (float, int)):  # Key type is derived from `float` or `int`.
-            dt = datetime.fromtimestamp(key, timezone.utc).date()
-
-        else:  # Key type is not supported.
-            raise TypeError(f"Cannot convert type '{type(key)}' to date.")
-
-        # Automatically expand for `expand=True` cases.
-        if self.expand and dt.year not in self.years:
-            self.years.add(dt.year)
-            self._populate(dt.year)
-
-        return dt
-
-    def __ne__(self, other: object) -> bool:
-        if not isinstance(other, HolidayBase):
-            return True
-
-        for attribute_name in self.__attribute_names:
-            if getattr(self, attribute_name, None) != getattr(other, attribute_name, None):
-                return True
-
-        return dict.__ne__(self, other)
-
-    def __radd__(self, other: Any) -> "HolidayBase":
-        return self.__add__(other)
-
-    def __reduce__(self) -> Union[str, Tuple[Any, ...]]:
-        return super().__reduce__()
-
-    def __repr__(self) -> str:
-        if self:
-            return super().__repr__()
-
-        parts = []
-        if hasattr(self, "market"):
-            parts.append(f"holidays.financial_holidays({self.market!r}")
-        elif hasattr(self, "country"):
-            if parts:
-                parts.append(" + ")
-            parts.append(f"holidays.country_holidays({self.country!r}")
-            if self.subdiv:
-                parts.append(f", subdiv={self.subdiv!r}")
-        parts.append(")")
-
-        return "".join(parts)
-
-    def __setattr__(self, key: str, value: Any) -> None:
-        dict.__setattr__(self, key, value)
-
-        if self and key == "observed":
-            self.clear()
-            for year in self.years:  # Re-populate holidays for each year.
-                self._populate(year)
-
-    def __setitem__(self, key: DateLike, value: str) -> None:
-        if key in self:
-            # If there are multiple holidays on the same date
-            # order their names alphabetically.
-            holiday_names = set(self[key].split(HOLIDAY_NAME_DELIMITER))
-            holiday_names.add(value)
-            value = HOLIDAY_NAME_DELIMITER.join(sorted(holiday_names))
-
-        dict.__setitem__(self, self.__keytransform__(key), value)
-
-    def __str__(self) -> str:
-        if self:
-            return super().__str__()
-
-        parts = []
-        for attribute_name in self.__attribute_names:
-            parts.append("'%s': %s" % (attribute_name, getattr(self, attribute_name, None)))
-
-        return f"{{{', '.join(parts)}}}"
-
-    @property
-    def __attribute_names(self):
-        return (
-            "country",
-            "expand",
-            "language",
-            "market",
-            "observed",
-            "subdiv",
-            "years",
-        )
-
-    @staticmethod
-    def _is_leap_year(year: int) -> bool:
-        """
-        Returns True if the year is leap. Returns False otherwise.
-        """
-        return isleap(year)
-
-    def _add_holiday(self, *args) -> Optional[date]:
-        """Add a holiday.
-
-        This method accepts either `name: str, dt: date` or
-        `name: str, month: int, day: int` arguments.
-        """
-        name, dt = self._parse_holiday(*args)
-        if dt.year != self._year:
-            return None
-
-        self[dt] = self.tr(name)
-        return dt
-
-    def _add_subdiv_holidays(self):
-        """Populate subdivision holidays."""
-        if self.subdiv is not None:
-            subdiv = self.subdiv.replace("-", "_").replace(" ", "_").lower()
-            add_subdiv_holidays = getattr(self, f"_add_subdiv_{subdiv}_holidays", None)
-            if add_subdiv_holidays and callable(add_subdiv_holidays):
-                add_subdiv_holidays()
-
     def _check_weekday(self, weekday: int, *args) -> bool:
         """
         Returns True if `weekday` equals to the date's week day.
@@ -558,305 +855,8 @@ class HolidayBase(Dict[date, str]):
         dt = args[0] if len(args) == 1 else date(self._year, *args)
         return dt.weekday() == weekday
 
-    def _is_friday(self, *args) -> bool:
-        return self._check_weekday(FRI, *args)
-
-    def _is_monday(self, *args) -> bool:
-        return self._check_weekday(MON, *args)
-
-    def _is_saturday(self, *args) -> bool:
-        return self._check_weekday(SAT, *args)
-
-    def _is_sunday(self, *args) -> bool:
-        return self._check_weekday(SUN, *args)
-
-    def _is_thursday(self, *args) -> bool:
-        return self._check_weekday(THU, *args)
-
-    def _is_tuesday(self, *args) -> bool:
-        return self._check_weekday(TUE, *args)
-
-    def _is_wednesday(self, *args) -> bool:
-        return self._check_weekday(WED, *args)
-
-    def _is_weekend(self, *args):
-        """
-        Returns True if date's week day is a weekend day.
-        Returns False otherwise.
-        """
-        dt = args[0] if len(args) == 1 else date(self._year, *args)
-
-        return dt.weekday() in self.weekend
-
-    def _parse_holiday(self, *args) -> Tuple[str, date]:
-        """Parse holiday data."""
-        if len(args) == 2:
-            name, dt = args
-            if not isinstance(dt, date):
-                raise TypeError(
-                    "Invalid argument type: expected <class 'date'> " f"got '{type(dt)}'."
-                )
-        elif len(args) == 3:
-            name, month, day = args
-            dt = date(self._year, month, day)
-        else:
-            raise TypeError("Incorrect number of arguments.")
-
-        return name, dt
-
-    def _populate(self, year: int) -> Set[Optional[date]]:
-        """This is a private class that populates (generates and adds) holidays
-        for a given year. To keep things fast, it assumes that no holidays for
-        the year have already been populated. It is required to be called
-        internally by any country populate() method, while should not be called
-        directly from outside.
-        To add holidays to an object, use the update() method:
-
-        :param year:
-            The year to populate with holidays.
-
-        >>> from holidays import country_holidays
-        >>> us_holidays = country_holidays('US', years=2020)
-        # to add new holidays to the object:
-        >>> us_holidays.update(country_holidays('US', years=2021))
-        """
-
-        self._year = year
-        dates = set()
-
-        # Populate items from the special holidays list.
-        for month, day, name in _normalize_tuple(self.special_holidays.get(year, ())):
-            dates.add(self._add_holiday(name, date(year, month, day)))
-
-        # Populate subdivision holidays.
-        self._add_subdiv_holidays()
-
-        return dates
-
-    def append(self, *args: Union[Dict[DateLike, str], List[DateLike], DateLike]) -> None:
-        """Alias for :meth:`update` to mimic list type."""
-        return self.update(*args)
-
-    def copy(self):
-        """Return a copy of the object."""
-        return copy.copy(self)
-
-    def get(
-        self,
-        key: DateLike,
-        default: Union[str, Any] = None,
-    ) -> Union[str, Any]:
-        """Return the holiday name for a date if date is a holiday, else
-        default. If default is not given, it defaults to None, so that this
-        method never raises a KeyError. If more than one holiday is present,
-        they are separated by a comma.
-
-        :param key:
-            The date expressed in one of the following types:
-
-            * :class:`datetime.date`,
-            * :class:`datetime.datetime`,
-            * a :class:`str` of any format recognized by
-              :func:`dateutil.parser.parse`,
-            * or a :class:`float` or :class:`int` representing a POSIX
-              timestamp.
-
-        :param default:
-            The default value to return if no value is found.
-        """
-        return dict.get(
-            self,
-            self.__keytransform__(key),
-            default,
-        )
-
-    def get_list(self, key: DateLike) -> List[str]:
-        """Return a list of all holiday names for a date if date is a holiday,
-        else empty string.
-
-        :param key:
-            The date expressed in one of the following types:
-
-            * :class:`datetime.date`,
-            * :class:`datetime.datetime`,
-            * a :class:`str` of any format recognized by
-              :func:`dateutil.parser.parse`,
-            * or a :class:`float` or :class:`int` representing a POSIX
-              timestamp.
-        """
-        return [name for name in self.get(key, "").split(HOLIDAY_NAME_DELIMITER) if name]
-
-    def get_named(
-        self,
-        holiday_name: str,
-        lookup="icontains",
-        split_multiple_names=True,
-    ) -> List[date]:
-        """Return a list of all holiday dates matching the provided holiday
-        name. The match will be made case insensitively and partial matches
-        will be included by default.
-
-        :param holiday_name:
-            The holiday's name to try to match.
-        :param lookup:
-            The holiday name lookup type:
-                contains - case sensitive contains match;
-                exact - case sensitive exact match;
-                startswith - case sensitive starts with match;
-                icontains - case insensitive contains match;
-                iexact - case insensitive exact match;
-                istartswith - case insensitive starts with match;
-        :param split_multiple_names:
-            Either use the exact name for each date or split it by holiday
-            name delimiter.
-
-        :return:
-            A list of all holiday dates matching the provided holiday name.
-        """
-        holiday_date_names_mapping: Dict[date, List[str]] = {
-            key: value.split(HOLIDAY_NAME_DELIMITER) if split_multiple_names else [value]
-            for key, value in self.items()
-        }
-
-        if lookup == "icontains":
-            holiday_name_lower = holiday_name.lower()
-            return [
-                dt
-                for dt, names in holiday_date_names_mapping.items()
-                if any((holiday_name_lower in name.lower() for name in names))
-            ]
-        elif lookup == "exact":
-            return [
-                dt
-                for dt, names in holiday_date_names_mapping.items()
-                if any((holiday_name == name for name in names))
-            ]
-        elif lookup == "contains":
-            return [
-                dt
-                for dt, names in holiday_date_names_mapping.items()
-                if any((holiday_name in name for name in names))
-            ]
-        elif lookup == "startswith":
-            return [
-                dt
-                for dt, names in holiday_date_names_mapping.items()
-                if any((holiday_name == name[: len(holiday_name)] for name in names))
-            ]
-        elif lookup == "iexact":
-            holiday_name_lower = holiday_name.lower()
-            return [
-                dt
-                for dt, names in holiday_date_names_mapping.items()
-                if any((holiday_name_lower == name.lower() for name in names))
-            ]
-        elif lookup == "istartswith":
-            holiday_name_lower = holiday_name.lower()
-            return [
-                dt
-                for dt, names in holiday_date_names_mapping.items()
-                if any((holiday_name_lower == name[: len(holiday_name)].lower() for name in names))
-            ]
-
-        raise AttributeError(f"Unknown lookup type: {lookup}")
-
-    def pop(
-        self,
-        key: DateLike,
-        default: Union[str, Any] = None,
-    ) -> Union[str, Any]:
-        """If date is a holiday, remove it and return its date, else return
-        default.
-
-        :param key:
-            The date expressed in one of the following types:
-
-            * :class:`datetime.date`,
-            * :class:`datetime.datetime`,
-            * a :class:`str` of any format recognized by
-              :func:`dateutil.parser.parse`,
-            * or a :class:`float` or :class:`int` representing a POSIX
-              timestamp.
-
-        :param default:
-            The default value to return if no match is found.
-
-        :return:
-            The date removed.
-
-        :raise:
-            KeyError if date is not a holiday and default is not given.
-        """
-        if default is None:
-            return dict.pop(self, self.__keytransform__(key))
-
-        return dict.pop(self, self.__keytransform__(key), default)
-
-    def pop_named(self, name: str) -> List[date]:
-        """Remove (no longer treat at as holiday) all dates matching the
-        provided holiday name. The match will be made case insensitively and
-        partial matches will be removed.
-
-        :param name:
-            The holiday's name to try to match.
-
-        :param default:
-            The default value to return if no match is found.
-
-        :return:
-            A list of dates removed.
-
-        :raise:
-            KeyError if date is not a holiday and default is not given.
-        """
-        use_exact_name = HOLIDAY_NAME_DELIMITER in name
-        dts = self.get_named(name, split_multiple_names=not use_exact_name)
-        if len(dts) == 0:
-            raise KeyError(name)
-
-        popped = []
-        for dt in dts:
-            holiday_names = self[dt].split(HOLIDAY_NAME_DELIMITER)
-            self.pop(dt)
-            popped.append(dt)
-
-            # Keep the rest of holidays falling on the same date.
-            if not use_exact_name:
-                holiday_names.remove(name)
-                if len(holiday_names) > 0:
-                    self[dt] = HOLIDAY_NAME_DELIMITER.join(holiday_names)
-
-        return popped
-
-    def update(  # type: ignore[override]
-        self, *args: Union[Dict[DateLike, str], List[DateLike], DateLike]
-    ) -> None:
-        # TODO: fix arguments; should not be *args (cannot properly Type hint)
-        """Update the object, overwriting existing dates.
-
-        :param:
-            Either another dictionary object where keys are dates and values
-            are holiday names, or a single date (or a list of dates) for which
-            the value will be set to "Holiday".
-
-            Dates can be expressed in one or more of the following types:
-
-            * :class:`datetime.date`,
-            * :class:`datetime.datetime`,
-            * a :class:`str` of any format recognized by
-              :func:`dateutil.parser.parse`,
-            * or a :class:`float` or :class:`int` representing a POSIX
-              timestamp.
-        """
-        for arg in args:
-            if isinstance(arg, dict):
-                for key, value in arg.items():
-                    self[key] = value
-            elif isinstance(arg, list):
-                for item in arg:
-                    self[item] = "Holiday"
-            else:
-                self[arg] = "Holiday"
+    def __reduce__(self) -> Union[str, Tuple[Any, ...]]:
+        return super().__reduce__()
 
 
 class HolidaySum(HolidayBase):
