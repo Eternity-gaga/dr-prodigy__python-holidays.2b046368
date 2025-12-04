@@ -22,10 +22,9 @@ class Uruguay(HolidayBase, ChristianHolidays, InternationalHolidays):
     """
     https://en.wikipedia.org/wiki/Public_holidays_in_Uruguay
     """
-
-    country = "UY"
-    default_language = "es"
-    supported_languages = ("en_US", "es", "uk")
+    country = 'UY'
+    default_language = 'es'
+    supported_languages = 'en_US', 'es', 'uk'
 
     def __init__(self, *args, **kwargs) -> None:
         ChristianHolidays.__init__(self)
@@ -35,73 +34,53 @@ class Uruguay(HolidayBase, ChristianHolidays, InternationalHolidays):
     def _populate(self, year):
         super()._populate(year)
 
-        # Mandatory paid holidays:
-
-        # New Year's Day.
+        # New Year's Day
         self._add_new_years_day(tr("Año Nuevo"))
 
-        # International Workers' Day.
+        # Epiphany
+        self._add_epiphany_day(tr("Día de los Niños"))
+
+        # Carnival (48 days before Easter)
+        self._add_carnival_monday(tr("Día de Carnaval"))
+        self._add_carnival_tuesday(tr("Día de Carnaval"))
+
+        # Easter related
+        self._add_good_friday(tr("Viernes Santo"))
+        self._add_holy_thursday(tr("Jueves Santo"))
+
+        # Landing of the 33 Patriots
+        self._add_holiday_apr_19(tr("Desembarco de los 33 Orientales"))
+
+        # Labor Day
         self._add_labor_day(tr("Día de los Trabajadores"))
 
-        # Constitution Day.
-        self._add_holiday(tr("Jura de la Constitución"), JUL, 18)
+        # Battle of Las Piedras
+        self._add_holiday_may_18(tr("Batalla de Las Piedras"))
 
-        # Independence Day.
-        self._add_holiday(tr("Día de la Independencia"), AUG, 25)
+        # Birthday of José Gervasio Artigas
+        self._add_holiday_jun_19(tr("Natalicio de Artigas"))
 
-        # Day of the Family.
-        self._add_christmas_day(tr("Día de la Familia"))
+        # Constitution Day
+        self._add_holiday_jul_18(tr("Jura de la Constitución"))
 
-        # Partially paid holidays:
+        # Independence Day
+        self._add_holiday_aug_25(tr("Día de la Independencia"))
 
-        # Children's Day.
-        self._add_holiday(tr("Día de los Niños"), JAN, 6)
+        # Day of the Race
+        self._add_columbus_day(tr("Día de la Raza"))
 
-        # Birthday of José Gervasio Artigas.
-        self._add_holiday(tr("Natalicio de José Gervasio Artigas"), JUN, 19)
-
-        # All Souls' Day.
+        # Day of the Dead
         self._add_all_souls_day(tr("Día de los Difuntos"))
 
-        # Moveable holidays:
+        # Christmas Day
+        self._add_christmas_day(tr("Día de Navidad"))
 
-        # Carnival Day.
-        name = tr("Día de Carnaval")
-        self._add_carnival_monday(name)
-        self._add_carnival_tuesday(name)
-
-        # Maundy Thursday.
-        self._add_holy_thursday(tr("Jueves Santo"))
-        # Good Friday.
-        self._add_good_friday(tr("Viernes Santo"))
-        # Easter Day.
-        self._add_easter_sunday(tr("Día de Pascuas"))
-
-        holiday_pairs = (
-            (
-                date(year, APR, 19),
-                # Landing of the 33 Patriots.
-                tr("Desembarco de los 33 Orientales"),
-            ),
-            (
-                date(year, MAY, 18),
-                # Battle of Las Piedras.
-                tr("Batalla de Las Piedras"),
-            ),
-            (
-                date(year, OCT, 12),
-                # Respect for Cultural Diversity Day.
-                tr("Día del Respeto a la Diversidad Cultural"),
-            ),
-        )
-
-        for dt, name in holiday_pairs:
-            if self._is_tuesday(dt) or self._is_wednesday(dt):
-                self._add_holiday(name, _get_nth_weekday_from(-1, MON, dt))
-            elif self._is_thursday(dt) or self._is_friday(dt):
-                self._add_holiday(name, _get_nth_weekday_from(1, MON, dt))
-            else:
-                self._add_holiday(name, dt)
+        # Tourism Week (first week of April)
+        if year >= 2006:
+            tourism_week_start = date(year, APR, 1)
+            while tourism_week_start.weekday() != MON:
+                tourism_week_start = date(year, APR, tourism_week_start.day + 1)
+            self._add_holiday(tr("Semana de Turismo"), tourism_week_start)
 
 
 class UY(Uruguay):
