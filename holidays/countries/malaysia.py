@@ -158,21 +158,10 @@ class Malaysia(
         # Birthday of [His Majesty] the Yang di-Pertuan Agong.
         if year <= 2017:
             hol_date = _get_nth_weekday_of_month(1, SAT, JUN, year)
-        elif year == 2018:
-            hol_date = date(2018, SEP, 9)
-        elif year == 2020:
-            # https://www.nst.com.my/news/nation/2020/03/571660/agongs-birthday-moved-june-6-june-8
-            hol_date = date(2020, JUN, 8)
-        else:
-            hol_date = _get_nth_weekday_of_month(1, MON, JUN, year)
         observed_dates.add(self._add_holiday("Birthday of SPB Yang di-Pertuan Agong", hol_date))
 
         # Hari Kebangsaan or National Day.
         observed_dates.add(self._add_holiday("National Day", AUG, 31))
-
-        # Malaysia Day.
-        if year >= 2010:
-            observed_dates.add(self._add_holiday("Malaysia Day", SEP, 16))
 
         # Deepavali (Diwali).
         if self.subdiv != "SWK":
@@ -228,21 +217,6 @@ class Malaysia(
         if self.subdiv in {"JHR", "KDH", "MLK"}:
             observed_dates.update(self._add_ramadan_beginning_day("Beginning of Ramadan"))
 
-        # Nuzul Al-Quran Day.
-        if self.subdiv in {
-            "KTN",
-            "KUL",
-            "LBN",
-            "PHG",
-            "PJY",
-            "PLS",
-            "PNG",
-            "PRK",
-            "SGR",
-            "TRG",
-        }:
-            observed_dates.update(self._add_nuzul_al_quran_day("Nuzul Al-Quran Day"))
-
         # Thaipusam.
         if self.subdiv in {"JHR", "KUL", "NSN", "PJY", "PNG", "PRK", "SGR"}:
             observed_dates.add(self._add_thaipusam("Thaipusam"))
@@ -280,53 +254,6 @@ class Malaysia(
 
             hol_date = (JUL, 30) if year >= 2019 else (OCT, 24)
             observed_dates.add(self._add_holiday("Birthday of the Sultan of Pahang", *hol_date))
-
-        elif self.subdiv == "PNG":
-            if year >= 2009:
-                observed_dates.add(self._add_holiday("George Town Heritage Day", JUL, 7))
-
-            observed_dates.add(
-                self._add_holiday(
-                    "Birthday of the Governor of Penang",
-                    _get_nth_weekday_of_month(2, SAT, JUL, year),
-                )
-            )
-
-        elif self.subdiv == "PLS" and year >= 2000:
-            hol_date = (JUL, 17) if year >= 2018 else (MAY, 17)
-            observed_dates.add(self._add_holiday("Birthday of The Raja of Perlis", *hol_date))
-
-        elif self.subdiv == "SGR":
-            observed_dates.add(self._add_holiday("Birthday of The Sultan of Selangor", DEC, 11))
-
-        elif self.subdiv == "SWK":
-            # Dayak Festival Day (the first day of June) and the following day.
-            observed_dates.add(self._add_holiday("Gawai Dayak", JUN, 1))
-            observed_dates.add(self._add_holiday("Gawai Dayak (Second day)", JUN, 2))
-
-            # Birthday of Tuan Yang Terutama Yang di-Pertua Negeri Sarawak
-            # (the second Saturday of October).
-            observed_dates.add(
-                self._add_holiday(
-                    "Birthday of the Governor of Sarawak",
-                    _get_nth_weekday_of_month(2, SAT, OCT, year),
-                )
-            )
-
-            # Sarawak Independence Day
-            if year >= 2017:
-                observed_dates.add(self._add_holiday("Sarawak Day", JUL, 22))
-
-        elif self.subdiv == "TRG" and year >= 2000:
-            observed_dates.add(
-                self._add_holiday(
-                    "Anniversary of the Installation of the Sultan of Terengganu",
-                    MAR,
-                    4,
-                )
-            )
-
-            observed_dates.add(self._add_holiday("Birthday of the Sultan of Terengganu", APR, 26))
 
         # Check for holidays that fall on a Sunday and
         # implement Section 3 of Malaysian Holidays Act:
@@ -377,13 +304,6 @@ class Malaysia(
         # Awal Muharram.
         self._add_islamic_new_year_day("Awal Muharram (Hijri New Year)")
 
-        # Special holidays (states)
-        if year == 2021 and self.subdiv in {"KUL", "LBN", "PJY"}:
-            self._add_holiday("Malaysia Cup Holiday", DEC, 3)
-
-        if year == 2022 and self.subdiv == "KDH":
-            self._add_holiday("Thaipusam", JAN, 18)
-
         if year == 2022 and self.subdiv in {"JHR", "KDH", "KTN", "TRG"}:
             self._add_holiday("Labour Day Holiday", MAY, 4)
 
@@ -399,36 +319,6 @@ class Malaysia(
 
             if year >= 2011:
                 self._add_hari_hol_johor("Hari Hol of Sultan Iskandar of Johor")
-
-        elif self.subdiv == "KDH" and year >= 2020:
-            self._add_holiday(
-                "Birthday of The Sultan of Kedah",
-                _get_nth_weekday_of_month(3, SUN, JUN, year),
-            )
-
-        elif self.subdiv == "KTN" and year >= 2010:
-            name = "Birthday of the Sultan of Kelantan"
-            self._add_holiday(name, NOV, 11)
-            self._add_holiday(name, NOV, 12)
-
-        elif self.subdiv == "PRK":
-            # This Holiday used to be on 27th until 2017
-            # https://www.officeholidays.com/holidays/malaysia/birthday-of-the-sultan-of-perak  # noqa: E501
-            self._add_holiday(
-                "Birthday of the Sultan of Perak",
-                _get_nth_weekday_of_month(1, FRI, NOV, year)
-                if year >= 2018
-                else date(year, NOV, 27),
-            )
-
-        elif self.subdiv == "SBH":
-            self._add_holiday(
-                "Birthday of the Governor of Sabah",
-                _get_nth_weekday_of_month(1, SAT, OCT, year),
-            )
-
-            if year >= 2019:
-                self._add_christmas_eve("Christmas Eve")
 
 
 class MY(Malaysia):
