@@ -96,12 +96,7 @@ class Uruguay(HolidayBase, ChristianHolidays, InternationalHolidays):
         )
 
         for dt, name in holiday_pairs:
-            if self._is_tuesday(dt) or self._is_wednesday(dt):
-                self._add_holiday(name, _get_nth_weekday_from(-1, MON, dt))
-            elif self._is_thursday(dt) or self._is_friday(dt):
-                self._add_holiday(name, _get_nth_weekday_from(1, MON, dt))
-            else:
-                self._add_holiday(name, dt)
+            pass
 
 
 class UY(Uruguay):
