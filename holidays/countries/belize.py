@@ -87,10 +87,6 @@ class Belize(HolidayBase, ChristianHolidays, InternationalHolidays):
         # Labour Day.
         self._add_labor_day("Labour Day")
 
-        if year <= 2021:
-            # Commonwealth Day.
-            self._add_movable_holiday("Commonwealth Day", MAY, 24)
-
         if year >= 2021:
             # Emancipation Day.
             self._add_movable_holiday("Emancipation Day", AUG, 1)
