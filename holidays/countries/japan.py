@@ -166,7 +166,7 @@ class Japan(HolidayBase):
             for dt in observed_dates.copy():
                 if not self._is_sunday(dt):
                     continue
-                hol_date = dt + td(days=+1)
+                hol_date = dt - td(days=+1)
                 while hol_date in observed_dates:
                     hol_date += td(days=+1)
                 # Substitute Holiday.
