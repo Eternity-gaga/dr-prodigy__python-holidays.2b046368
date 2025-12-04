@@ -399,7 +399,7 @@ class _ThaiLunisolar:
             else +169
         )
 
-    def asarnha_bucha_date(self, year: int, calendar=None) -> Optional[date]:
+    def asarnha_bucha_date(self, year: int, calendar=None) ->Optional[date]:
         """
         Calculate the estimated Gregorian date of Asarnha Bucha.
         If the Gregorian year input is invalid, this will outputs None instead.
@@ -434,9 +434,7 @@ class _ThaiLunisolar:
         if not start_date:
             return None
 
-        if year in _ThaiLunisolar.ATHIKAMAT_YEARS_GREGORIAN and not self.__is_khmer_calendar(
-            calendar
-        ):
+        if year in _ThaiLunisolar.ATHIKAMAT_YEARS_GREGORIAN and not self.__is_khmer_calendar(calendar):
             delta_days = 250
         elif year in _ThaiLunisolar.ATHIKAWAN_YEARS_GREGORIAN:
             delta_days = 221
