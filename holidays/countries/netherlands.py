@@ -58,9 +58,9 @@ class Netherlands(HolidayBase, ChristianHolidays, InternationalHolidays):
                 else tr("Koninginnedag")
             )
             if year >= 2014:
-                dt = date(year, APR, 27)
+                pass
             elif year >= 1949:
-                dt = date(year, APR, 30)
+                pass
             else:
                 dt = date(year, AUG, 31)
             if self._is_sunday(dt):
