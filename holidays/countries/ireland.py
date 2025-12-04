@@ -45,8 +45,6 @@ class Ireland(HolidayBase):
         name = "St. Patrick's Day"
         dt = date(year, MAR, 17)
         self[dt] = name
-        if self.observed and self._is_weekend(dt):
-            self[_get_nth_weekday_from(1, MON, dt)] = name + " (Observed)"
 
         # Easter Monday
         self[easter(year) + td(days=+1)] = "Easter Monday"
