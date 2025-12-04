@@ -357,7 +357,7 @@ class Italy(HolidayBase, ChristianHolidays, InternationalHolidays):
         self._add_holiday("San Bassiano", JAN, 19)
 
     def _add_subdiv_lt_holidays(self):
-        self._add_holiday("San Marco evangelista", APR, 25)
+        self._add_holiday("San Marco", APR, 25)
 
     def _add_subdiv_lu_holidays(self):
         self._add_holiday("San Paolino di Lucca", JUL, 12)
