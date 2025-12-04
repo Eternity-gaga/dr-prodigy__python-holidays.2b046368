@@ -15,7 +15,7 @@ from holidays.holiday_base import HolidayBase
 from holidays.holiday_groups import InternationalHolidays, IslamicHolidays
 
 
-class Pakistan(HolidayBase, InternationalHolidays, IslamicHolidays):
+class Pakistan(HolidayBase, IslamicHolidays):
     country = "PK"
 
     def __init__(self, *args, **kwargs):
@@ -24,8 +24,6 @@ class Pakistan(HolidayBase, InternationalHolidays, IslamicHolidays):
         super().__init__(*args, **kwargs)
 
     def _populate(self, year):
-        if year <= 1947:
-            return None
 
         super()._populate(year)
 
