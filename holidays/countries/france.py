@@ -64,10 +64,37 @@ class France(HolidayBase, ChristianHolidays, InternationalHolidays):
         "Wallis-et-Futuna",
     )
 
+    # Mayotte.
+    def _add_subdiv_yt_holidays(self):
+        # Abolition of slavery.
+        self._add_holiday(tr("Abolition de l'esclavage"), APR, 27)
+
+    # Guyane.
+    def _add_subdiv_gy_holidays(self):
+        # Abolition of slavery.
+        self._add_holiday(tr("Abolition de l'esclavage"), JUN, 10)
+
     def __init__(self, *args, **kwargs):
         ChristianHolidays.__init__(self)
         InternationalHolidays.__init__(self)
         super().__init__(*args, **kwargs)
+
+    # Guadeloupe.
+    def _add_subdiv_gp_holidays(self):
+        # Good Friday.
+        self._add_good_friday(tr("Vendredi saint"))
+
+        # Mi-Careme.
+        self._add_holiday(
+            tr("Mi-Carême"),
+            self._easter_sunday + td(days=-24),
+        )
+
+        # Abolition of slavery.
+        self._add_holiday(tr("Abolition de l'esclavage"), MAY, 27)
+
+        # Feast of Victor Schoelcher.
+        self._add_holiday(tr("Fête de Victor Schoelcher"), JUL, 21)
 
     def _populate(self, year):
         super()._populate(year)
@@ -141,46 +168,19 @@ class France(HolidayBase, ChristianHolidays, InternationalHolidays):
         elif self.subdiv == "Wallis-et-Futuna":
             self._add_subdiv_wf_holidays()
 
-    # Saint Barthelemy.
-    def _add_subdiv_bl_holidays(self):
-        # Abolition of slavery.
-        self._add_holiday(tr("Abolition de l'esclavage"), OCT, 9)
-
-    # Alsace, Champagne-Ardenne, Lorraine(Moselle).
-    def _add_subdiv_ges_holidays(self):
-        # Good Friday.
-        self._add_good_friday(tr("Vendredi saint"))
-
-        # Saint Stephen's Day.
-        self._add_christmas_day_two(tr("Saint Étienne"))
-
-    # Guadeloupe.
-    def _add_subdiv_gp_holidays(self):
-        # Good Friday.
-        self._add_good_friday(tr("Vendredi saint"))
-
-        # Mi-Careme.
-        self._add_holiday(
-            tr("Mi-Carême"),
-            self._easter_sunday + td(days=-24),
-        )
-
-        # Abolition of slavery.
-        self._add_holiday(tr("Abolition de l'esclavage"), MAY, 27)
-
-        # Feast of Victor Schoelcher.
-        self._add_holiday(tr("Fête de Victor Schoelcher"), JUL, 21)
-
-    # Guyane.
-    def _add_subdiv_gy_holidays(self):
-        # Abolition of slavery.
-        self._add_holiday(tr("Abolition de l'esclavage"), JUN, 10)
-
     # Saint Martin.
     def _add_subdiv_mf_holidays(self):
         if self._year >= 2018:
             # Abolition of slavery.
             self._add_holiday(tr("Abolition de l'esclavage"), MAY, 28)
+
+    #  Wallis and Futuna.
+    def _add_subdiv_wf_holidays(self):
+        # Feast of Saint Peter Chanel.
+        self._add_holiday(tr("Saint Pierre Chanel"), APR, 28)
+
+        # Festival of the territory.
+        self._add_holiday(tr("Fête du Territoire"), JUL, 29)
 
     # Martinique.
     def _add_subdiv_mq_holidays(self):
@@ -192,11 +192,6 @@ class France(HolidayBase, ChristianHolidays, InternationalHolidays):
 
         # Feast of Victor Schoelcher.
         self._add_holiday(tr("Fête de Victor Schoelcher"), JUL, 21)
-
-    # New Caledonia.
-    def _add_subdiv_nc_holidays(self):
-        # Citizenship Day.
-        self._add_holiday(tr("Fête de la Citoyenneté"), SEP, 24)
 
     # French Polynesia.
     def _add_subdiv_pf_holidays(self):
@@ -215,18 +210,23 @@ class France(HolidayBase, ChristianHolidays, InternationalHolidays):
             # Abolition of slavery.
             self._add_holiday(tr("Abolition de l'esclavage"), DEC, 20)
 
-    #  Wallis and Futuna.
-    def _add_subdiv_wf_holidays(self):
-        # Feast of Saint Peter Chanel.
-        self._add_holiday(tr("Saint Pierre Chanel"), APR, 28)
-
-        # Festival of the territory.
-        self._add_holiday(tr("Fête du Territoire"), JUL, 29)
-
-    # Mayotte.
-    def _add_subdiv_yt_holidays(self):
+    # Saint Barthelemy.
+    def _add_subdiv_bl_holidays(self):
         # Abolition of slavery.
-        self._add_holiday(tr("Abolition de l'esclavage"), APR, 27)
+        self._add_holiday(tr("Abolition de l'esclavage"), OCT, 9)
+
+    # New Caledonia.
+    def _add_subdiv_nc_holidays(self):
+        # Citizenship Day.
+        self._add_holiday(tr("Fête de la Citoyenneté"), SEP, 24)
+
+    # Alsace, Champagne-Ardenne, Lorraine(Moselle).
+    def _add_subdiv_ges_holidays(self):
+        # Good Friday.
+        self._add_good_friday(tr("Vendredi saint"))
+
+        # Saint Stephen's Day.
+        self._add_christmas_day_two(tr("Saint Étienne"))
 
 
 class FR(France):
