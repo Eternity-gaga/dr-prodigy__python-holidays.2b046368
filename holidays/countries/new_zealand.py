@@ -63,10 +63,10 @@ class NewZealand(HolidayBase, ChristianHolidays, InternationalHolidays):
         "WTL",  # Correct code is WTC
     )
 
-    def _get_nearest_monday(self, *args) -> date:
-        dt = date(self._year, *args)
-        return _get_nth_weekday_from(
-            1 if self._is_friday(dt) or self._is_weekend(dt) else -1, MON, dt
+    def _add_subdiv_mbh_holidays(self):
+        self._add_holiday(
+            "Marlborough Anniversary Day",
+            _get_nth_weekday_of_month(4, MON, OCT, self._year) + td(days=+7),
         )
 
     def _add_observed(self, dt: date, days: int = +1) -> None:
@@ -76,10 +76,62 @@ class NewZealand(HolidayBase, ChristianHolidays, InternationalHolidays):
                 dt + td(days=+2 if self._is_saturday(dt) else days),
             )
 
-    def __init__(self, *args, **kwargs):
-        ChristianHolidays.__init__(self)
-        InternationalHolidays.__init__(self)
-        super().__init__(*args, **kwargs)
+    def _add_subdiv_stl_holidays(self):
+        dt = (
+            self._easter_sunday + td(days=+2)
+            if self._year >= 2012
+            else self._get_nearest_monday(JAN, 17)
+        )
+        self._add_holiday("Southland Anniversary Day", dt)
+
+    def _add_subdiv_can_holidays(self):
+        self._add_holiday(
+            "Canterbury Anniversary Day",
+            _get_nth_weekday_of_month(1, TUE, NOV, self._year) + td(days=+10),
+        )
+
+    def _add_subdiv_tki_holidays(self):
+        self._add_holiday(
+            "Taranaki Anniversary Day",
+            _get_nth_weekday_of_month(2, MON, MAR, self._year),
+        )
+
+    def _add_subdiv_wgn_holidays(self):
+        self._add_holiday(
+            "Wellington Anniversary Day",
+            self._get_nearest_monday(JAN, 22),
+        )
+
+    def _add_subdiv_ota_holidays(self):
+        # there is no easily determined single day of local observance?!?!
+        dt = self._get_nearest_monday(MAR, 23)
+        if dt == self._easter_sunday + td(days=+1):  # Avoid Easter Monday
+            dt += td(days=+1)
+        self._add_holiday("Otago Anniversary Day", dt)
+
+    def _get_nearest_monday(self, *args) -> date:
+        dt = date(self._year, *args)
+        return _get_nth_weekday_from(
+            1 if self._is_friday(dt) or self._is_weekend(dt) else -1, MON, dt
+        )
+
+    def _add_subdiv_stc_holidays(self):
+        self._add_holiday(
+            "South Canterbury Anniversary Day",
+            _get_nth_weekday_of_month(4, MON, SEP, self._year),
+        )
+
+    def _add_subdiv_hkb_holidays(self):
+        self._add_holiday(
+            "Hawke's Bay Anniversary Day",
+            _get_nth_weekday_of_month(4, MON, OCT, self._year) + td(days=-3),
+        )
+
+    def _add_subdiv_auk_holidays(self):
+        self._add_holiday(
+            "Auckland Anniversary Day",
+            self._get_nearest_monday(JAN, 29),
+        )
 
     def _populate(self, year):
         # Bank Holidays Act 1873
@@ -216,41 +268,24 @@ class NewZealand(HolidayBase, ChristianHolidays, InternationalHolidays):
         elif self.subdiv in {"West Coast", "WTL", "Westland"}:
             self._add_subdiv_wtc_holidays()
 
-    def _add_subdiv_auk_holidays(self):
-        self._add_holiday(
-            "Auckland Anniversary Day",
-            self._get_nearest_monday(JAN, 29),
+    def _add_subdiv_wtc_holidays(self):
+        dt = (
+            date(self._year, DEC, 5)
+            if self._year == 2005  # special case?!?!
+            else self._get_nearest_monday(DEC, 1)
         )
-
-    def _add_subdiv_can_holidays(self):
-        self._add_holiday(
-            "Canterbury Anniversary Day",
-            _get_nth_weekday_of_month(1, TUE, NOV, self._year) + td(days=+10),
-        )
-
-    def _add_subdiv_cit_holidays(self):
-        self._add_holiday(
-            "Chatham Islands Anniversary Day",
-            self._get_nearest_monday(NOV, 30),
-        )
-
-    def _add_subdiv_hkb_holidays(self):
-        self._add_holiday(
-            "Hawke's Bay Anniversary Day",
-            _get_nth_weekday_of_month(4, MON, OCT, self._year) + td(days=-3),
-        )
-
-    def _add_subdiv_mbh_holidays(self):
-        self._add_holiday(
-            "Marlborough Anniversary Day",
-            _get_nth_weekday_of_month(4, MON, OCT, self._year) + td(days=+7),
-        )
+        self._add_holiday("West Coast Anniversary Day", dt)
 
     def _add_subdiv_nsn_holidays(self):
         self._add_holiday(
             "Nelson Anniversary Day",
             self._get_nearest_monday(FEB, 1),
         )
+
+    def __init__(self, *args, **kwargs):
+        ChristianHolidays.__init__(self)
+        InternationalHolidays.__init__(self)
+        super().__init__(*args, **kwargs)
 
     def _add_subdiv_ntl_holidays(self):
         if 1964 <= self._year <= 1973:
@@ -261,46 +296,11 @@ class NewZealand(HolidayBase, ChristianHolidays, InternationalHolidays):
             dt = (JAN, 29)
         self._add_holiday(name, self._get_nearest_monday(*dt))
 
-    def _add_subdiv_ota_holidays(self):
-        # there is no easily determined single day of local observance?!?!
-        dt = self._get_nearest_monday(MAR, 23)
-        if dt == self._easter_sunday + td(days=+1):  # Avoid Easter Monday
-            dt += td(days=+1)
-        self._add_holiday("Otago Anniversary Day", dt)
-
-    def _add_subdiv_stc_holidays(self):
+    def _add_subdiv_cit_holidays(self):
         self._add_holiday(
-            "South Canterbury Anniversary Day",
-            _get_nth_weekday_of_month(4, MON, SEP, self._year),
+            "Chatham Islands Anniversary Day",
+            self._get_nearest_monday(NOV, 30),
         )
-
-    def _add_subdiv_stl_holidays(self):
-        dt = (
-            self._easter_sunday + td(days=+2)
-            if self._year >= 2012
-            else self._get_nearest_monday(JAN, 17)
-        )
-        self._add_holiday("Southland Anniversary Day", dt)
-
-    def _add_subdiv_tki_holidays(self):
-        self._add_holiday(
-            "Taranaki Anniversary Day",
-            _get_nth_weekday_of_month(2, MON, MAR, self._year),
-        )
-
-    def _add_subdiv_wgn_holidays(self):
-        self._add_holiday(
-            "Wellington Anniversary Day",
-            self._get_nearest_monday(JAN, 22),
-        )
-
-    def _add_subdiv_wtc_holidays(self):
-        dt = (
-            date(self._year, DEC, 5)
-            if self._year == 2005  # special case?!?!
-            else self._get_nearest_monday(DEC, 1)
-        )
-        self._add_holiday("West Coast Anniversary Day", dt)
 
 
 class NZ(NewZealand):
