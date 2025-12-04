@@ -39,79 +39,67 @@ class Morocco(HolidayBase, InternationalHolidays, IslamicHolidays):
         super().__init__(*args, **kwargs)
 
     def _populate(self, year):
+        """TODO: Implement this function"""
         super()._populate(year)
 
-        # New Year's Day
+        # Fixed date holidays
         self._add_new_years_day("Nouvel an - Premier janvier")
 
-        # Independence Manifesto Day post 1944
-        if year >= 1945:
+        if year >= 1944:
             self._add_holiday(
-                "Commémoration de la présentation du manifeste de l'indépendance",
-                JAN,
-                11,
+                "Manifeste de l'Indépendance",
+                JAN, 11,
             )
 
-        # Amazigh New Year
-        # In May 2023, Morocco recognised Berber New Year as official holiday
-        # http://www.diplomatie.ma/en/statement-royal-office-12
-        if year >= 2024:
-            self._add_holiday("Nouvel An berbère", JAN, 13)
-
-        # Labor day
         self._add_labor_day("Fête du Travail")
 
-        # Throne day
-        if year >= 2001:
+        if year >= 1961:
+            # Current king's ascension to the throne is July 30
+            # But observed on July 31 if July 30 is a Sunday
             dt = (JUL, 30)
-        elif year >= 1963:
-            dt = (MAR, 3)
-        else:
-            dt = (NOV, 18)
-        self._add_holiday("Fête du Trône", *dt)
+            if self._is_sunday(*dt):
+                dt = (JUL, 31)
+            self._add_holiday("Fête du Trône", *dt)
 
-        # Oued Ed-Dahab Day
-        self._add_holiday("Journée de Oued Ed-Dahab", AUG, 14)
+        if year >= 1979:
+            self._add_holiday(
+                "Journée nationale de Oued Ed-Dahab",
+                AUG, 14,
+            )
 
-        # Revolution Day
-        self._add_holiday("Commémoration de la révolution du Roi et du peuple", AUG, 20)
+        if year >= 1953:
+            self._add_holiday(
+                "Fête de la Révolution du Roi et du Peuple",
+                AUG, 20,
+            )
 
-        # Youth day
-        if year >= 2001:
-            self._add_holiday("Fête de la jeunesse", AUG, 21)
-        else:
-            self._add_holiday("Fête du Trône", JUL, 9)
+        if year >= 1956:
+            self._add_holiday(
+                "Fête de la Jeunesse",
+                AUG, 21,
+            )
 
-        # Green March
-        if year >= 1976:
-            self._add_holiday("Marche verte", NOV, 6)
+        if year >= 1975:
+            self._add_holiday(
+                "Anniversaire de la Marche verte",
+                NOV, 6,
+            )
 
-        # Independance day
-        if year >= 1957:
-            self._add_holiday("Fête de l'indépendance", NOV, 18)
+        if year >= 1956:
+            self._add_holiday(
+                "Fête de l'Indépendance",
+                NOV, 18,
+            )
 
-        # Eid al-Fitr - Feast Festive
-        # date of observance is announced yearly, This is an estimate since
-        # having the Holiday on Weekend does change the number of days,
-        # deceided to leave it since marking a Weekend as a holiday
-        # wouldn't do much harm.
-        name = "Eid al-Fitr"
-        self._add_eid_al_fitr_day(name)
-        self._add_eid_al_fitr_day_two(name)
-
-        # Eid al-Adha - Sacrifice Festive
-        # date of observance is announced yearly
-        name = "Eid al-Adha"
-        self._add_eid_al_adha_day(name)
-        self._add_eid_al_adha_day_two(name)
-
-        # Islamic New Year - (hijari_year, 1, 1)
-        self._add_islamic_new_year_day("1er Moharram")
-
-        # Prophet Muhammad's Birthday - (hijari_year, 3, 12)
-        name = "Aid al Mawlid Annabawi"
-        self._add_mawlid_day(name)
-        self._add_mawlid_day_two(name)
+        # Islamic holidays (estimated)
+        # Eid al-Fitr (1 day)
+        self._add_eid_al_fitr_day("Eid al-Fitr* (*estimated)")
+        # Eid al-Adha (1 day)
+        self._add_eid_al_adha_day("Eid al-Adha* (*estimated)")
+        # Islamic New Year (1 day)
+        self._add_islamic_new_year_day("1er Moharram* (*estimated)")
+        # Prophet's Birthday (1 day)
+        self._add_mawlid_day("Aid al Mawlid Annabawi* (*estimated)")
 
 
 class MA(Morocco):
