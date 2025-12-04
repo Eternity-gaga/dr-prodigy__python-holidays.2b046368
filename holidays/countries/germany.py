@@ -18,7 +18,7 @@ from holidays.holiday_base import HolidayBase
 from holidays.holiday_groups import ChristianHolidays, InternationalHolidays
 
 
-class Germany(HolidayBase, ChristianHolidays, InternationalHolidays):
+class Germany(ChristianHolidays, InternationalHolidays):
     """Official holidays for Germany in its current form.
 
     This class doesn't return any holidays before 1990-10-03.
