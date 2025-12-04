@@ -79,13 +79,6 @@ class Canada(HolidayBase, ChristianHolidays, InternationalHolidays):
             # Dominion Day.
             self._add_observed(self._add_holiday(tr("Dominion Day"), JUL, 1))
 
-        if self._year >= 1894:
-            self._add_holiday(
-                # Labour Day.
-                tr("Labour Day"),
-                _get_nth_weekday_of_month(1, MON, SEP, self._year),
-            )
-
         self._add_observed(
             # Christmas Day.
             self._add_christmas_day(tr("Christmas Day")),
