@@ -22,27 +22,52 @@ class Luxembourg(HolidayBase):
     """
     https://en.wikipedia.org/wiki/Public_holidays_in_Luxembourg
     """
-
-    country = "LU"
+    country = 'LU'
 
     def _populate(self, year):
         super()._populate(year)
 
-        # Public holidays
-        self[date(year, JAN, 1)] = "Neijoerschdag"
+        # New Year's Day
+        self[date(year, JAN, 1)] = "New Year's Day"
+
+        # Easter Monday
         easter_date = easter(year)
-        self[easter_date + td(days=+1)] = "Ouschterméindeg"
-        self[date(year, MAY, 1)] = "Dag vun der Aarbecht"
-        if year >= 2019:
-            # Europe Day: not in legislation yet, but introduced starting 2019
-            self[date(year, MAY, 9)] = "Europadag"
-        self[easter_date + td(days=+39)] = "Christi Himmelfaart"
-        self[easter_date + td(days=+50)] = "Péngschtméindeg"
-        self[date(year, JUN, 23)] = "Nationalfeierdag"
-        self[date(year, AUG, 15)] = "Léiffrawëschdag"
-        self[date(year, NOV, 1)] = "Allerhellgen"
-        self[date(year, DEC, 25)] = "Chrëschtdag"
-        self[date(year, DEC, 26)] = "Stiefesdag"
+        self[easter_date + td(days=1)] = "Easter Monday"
+
+        # Labour Day
+        self[date(year, MAY, 1)] = "Labour Day"
+
+        # Europe Day
+        self[date(year, MAY, 9)] = "Europe Day"
+
+        # Ascension Day
+        self[easter_date + td(days=39)] = "Ascension Day"
+
+        # Whit Monday
+        self[easter_date + td(days=50)] = "Whit Monday"
+
+        # National Day
+        self[date(year, JUN, 23)] = "National Day"
+
+        # Assumption Day
+        self[date(year, AUG, 15)] = "Assumption Day"
+
+        # All Saints' Day
+        self[date(year, NOV, 1)] = "All Saints' Day"
+
+        # Christmas Day
+        self[date(year, DEC, 25)] = "Christmas Day"
+
+        # St. Stephen's Day
+        self[date(year, DEC, 26)] = "St. Stephen's Day"
+
+
+class LU(Luxembourg):
+    pass
+
+
+class LUX(Luxembourg):
+    pass
 
 
 class LU(Luxembourg):
