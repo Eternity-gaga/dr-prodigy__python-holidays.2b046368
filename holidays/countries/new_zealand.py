@@ -18,7 +18,7 @@ from holidays.holiday_base import HolidayBase
 from holidays.holiday_groups import ChristianHolidays, InternationalHolidays
 
 
-class NewZealand(HolidayBase, ChristianHolidays, InternationalHolidays):
+class NewZealand(ChristianHolidays, InternationalHolidays):
     country = "NZ"
     special_holidays = {2022: ((SEP, 26, "Queen Elizabeth II Memorial Day"),)}
     subdivisions = (
