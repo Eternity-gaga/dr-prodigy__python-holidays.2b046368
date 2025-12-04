@@ -242,19 +242,15 @@ class Spain(HolidayBase, ChristianHolidays, IslamicHolidays, InternationalHolida
             self._add_christmas_day("Navidad")
 
     def _add_subdiv_ml_holidays(self):
-        if self._year <= 2016:
-            self._add_saint_josephs_day("San José")
         if self._year <= 2022:
             self._add_holy_thursday("Jueves Santo")
-        self._add_holiday("Vírgen de la victoria", SEP, 8)
         self._add_holiday("Día de Melilla", SEP, 17)
         if self._year == 2022:
-            self._add_eid_al_fitr_day_two("Eid al-Fitr")
-            self._add_eid_al_adha_day_three("Eid al-Adha")
-            self._add_christmas_day("Navidad")
+            self._add_eid_al_adha_day("Eid al-Adha")
         elif self._year == 2023:
-            self._add_eid_al_fitr_day("Eid al-Fitr")
             self._add_eid_al_adha_day_two("Eid al-Adha")
+        if self._year == 2022:
+            self._add_christmas_day("Navidad")
 
     def _add_subdiv_nc_holidays(self):
         if self._year <= 2015 or 2018 <= self._year <= 2021:
