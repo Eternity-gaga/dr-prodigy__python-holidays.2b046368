@@ -39,27 +39,65 @@ class Canada(HolidayBase, ChristianHolidays, InternationalHolidays):
     )
     supported_languages = ("ar", "en", "en_US", "fr", "th")
 
-    def __init__(self, *args, **kwargs):
-        # Default subdivision to ON; prov for backwards compatibility
-        if not kwargs.get("subdiv", kwargs.get("prov")):
-            kwargs["subdiv"] = "ON"
-        ChristianHolidays.__init__(self)
-        InternationalHolidays.__init__(self)
-        super().__init__(*args, **kwargs)
+    def _add_subdiv_yt_holidays(self):
+        # start date?
+        # https://www.britannica.com/topic/Heritage-Day-Canadian-holiday
+        # Heritage Day was created in 1973
+        # by the Heritage Canada Foundation
+        # therefore, start date is not earlier than 1974
+        # http://heritageyukon.ca/programs/heritage-day
+        # https://en.wikipedia.org/wiki/Family_Day_(Canada)#Yukon_Heritage_Day
+        # Friday before the last Sunday in February
+        if self._year >= 1974:
+            self._add_holiday(
+                tr("Heritage Day"),
+                _get_nth_weekday_of_month(-1, SUN, FEB, self._year) + td(days=-2),
+            )
+
+        if self._year >= 1953:
+            dt = _get_nth_weekday_from(-1, MON, date(self._year, MAY, 24))
+            # Victoria Day.
+            self._add_holiday(tr("Victoria Day"), dt)
+
+        if self._year >= 1912:
+            self._add_holiday(
+                # Discovery Day.
+                tr("Discovery Day"),
+                _get_nth_weekday_of_month(3, MON, AUG, self._year),
+            )
+
+        self._add_queens_funeral()
+
+        self._add_thanksgiving()
+
+        if self._year >= 1931:
+            # Remembrance Day.
+            self._add_remembrance_day(tr("Remembrance Day"))
 
     def _get_nearest_monday(self, dt: date) -> date:
         return _get_nth_weekday_from(
             1 if self._is_friday(dt) or self._is_weekend(dt) else -1, MON, dt
         )
 
-    def _add_observed(self, dt: date, include_sat: bool = True, days: int = +1) -> None:
-        if not self.observed:
-            return None
-        if self._is_sunday(dt) or (include_sat and self._is_saturday(dt)):
-            self._add_holiday(
-                self.tr("%s (Observed)") % self[dt],
-                dt + td(days=+2 if self._is_saturday(dt) else days),
+    def _add_subdiv_nu_holidays(self):
+        if self._year >= 1953:
+            dt = _get_nth_weekday_from(-1, MON, date(self._year, MAY, 24))
+            # Victoria Day.
+            self._add_holiday(tr("Victoria Day"), dt)
+
+        if self._year >= 2000:
+            dt = (APR, 1) if self._year == 2000 else (JUL, 9)
+            self._add_observed(
+                # Nunavut Day.
+                self._add_holiday(tr("Nunavut Day"), *dt),
+                include_sat=False,
             )
+
+        self._add_thanksgiving()
+
+        if self._year >= 1931:
+            # Remembrance Day.
+            self._add_remembrance_day(tr("Remembrance Day"))
 
     def _populate(self, year):
         if year <= 1866:
@@ -98,55 +136,8 @@ class Canada(HolidayBase, ChristianHolidays, InternationalHolidays):
             days=+2,
         )
 
-    def _add_family_day(self):
-        self._add_holiday(
-            # Family Day.
-            tr("Family Day"),
-            _get_nth_weekday_of_month(3, MON, FEB, self._year),
-        )
-
-    def _add_thanksgiving(self):
-        if self._year >= 1931:
-            dt = (
-                # in 1935, Canadian Thanksgiving was moved due to the General
-                # Election falling on the second Monday of October
-                # http://tiny.cc/can_thkgvg
-                date(1935, OCT, 25)
-                if self._year == 1935
-                else _get_nth_weekday_of_month(2, MON, OCT, self._year)
-            )
-            # Thanksgiving.
-            self._add_holiday(tr("Thanksgiving"), dt)
-
-    def _add_queens_funeral(self):
-        if self._year == 2022:
-            self._add_holiday(
-                # Funeral of Queen Elizabeth II.
-                tr("Funeral of Her Majesty the Queen Elizabeth II"),
-                SEP,
-                19,
-            )
-
-    def _add_subdiv_holidays(self):
-        if self._year >= 1983:
-            self._add_observed(
-                self._add_holiday(
-                    (
-                        # Memorial Day.
-                        tr("Memorial Day")
-                        if self.subdiv == "NL"
-                        # Canada Day.
-                        else tr("Canada Day")
-                    ),
-                    JUL,
-                    1,
-                )
-            )
-
-        super()._add_subdiv_holidays()
-
-    def _add_subdiv_ab_holidays(self):
-        if self._year >= 1990:
+    def _add_subdiv_on_holidays(self):
+        if self._year >= 2008:
             self._add_family_day()
 
         if self._year >= 1953:
@@ -154,19 +145,14 @@ class Canada(HolidayBase, ChristianHolidays, InternationalHolidays):
             # Victoria Day.
             self._add_holiday(tr("Victoria Day"), dt)
 
-        # https://en.wikipedia.org/wiki/Civic_Holiday#Alberta
-        if self._year >= 1974:
+        if self._year >= 1900:
             self._add_holiday(
-                # Heritage Day.
-                tr("Heritage Day"),
+                # Civic Holiday.
+                tr("Civic Holiday"),
                 _get_nth_weekday_of_month(1, MON, AUG, self._year),
             )
 
         self._add_thanksgiving()
-
-        if self._year >= 1931:
-            # Remembrance Day.
-            self._add_remembrance_day(tr("Remembrance Day"))
 
     def _add_subdiv_bc_holidays(self):
         if self._year >= 2013:
@@ -202,65 +188,27 @@ class Canada(HolidayBase, ChristianHolidays, InternationalHolidays):
             # Remembrance Day.
             self._add_remembrance_day(tr("Remembrance Day"))
 
-    def _add_subdiv_mb_holidays(self):
-        if self._year >= 2008:
+    def _add_observed(self, dt: date, include_sat: bool = True, days: int = +1) -> None:
+        if not self.observed:
+            return None
+        if self._is_sunday(dt) or (include_sat and self._is_saturday(dt)):
             self._add_holiday(
-                # Louis Riel Day.
-                tr("Louis Riel Day"),
-                _get_nth_weekday_of_month(3, MON, FEB, self._year),
+                self.tr("%s (Observed)") % self[dt],
+                dt + td(days=+2 if self._is_saturday(dt) else days),
             )
 
-        if self._year >= 1953:
-            dt = _get_nth_weekday_from(-1, MON, date(self._year, MAY, 24))
-            # Victoria Day.
-            self._add_holiday(tr("Victoria Day"), dt)
-
-        if self._year >= 1900:
-            name = (
-                # Terry Fox Day.
-                tr("Terry Fox Day")
-                if self._year >= 2015
-                # Civic Holiday.
-                else tr("Civic Holiday")
-            )
-            self._add_holiday(name, _get_nth_weekday_of_month(1, MON, AUG, self._year))
-
-        if self._year >= 2021:
-            self._add_holiday(
-                # National Day for Truth and Reconciliation.
-                tr("National Day for Truth and Reconciliation"),
-                SEP,
-                30,
-            )
-
-        self._add_thanksgiving()
-
+    def _add_thanksgiving(self):
         if self._year >= 1931:
-            # Remembrance Day.
-            self._add_remembrance_day(tr("Remembrance Day"))
-
-    def _add_subdiv_nb_holidays(self):
-        if self._year >= 2018:
-            self._add_family_day()
-
-        if self._year >= 1953:
-            dt = _get_nth_weekday_from(-1, MON, date(self._year, MAY, 24))
-            # Victoria Day.
-            self._add_holiday(tr("Victoria Day"), dt)
-
-        # https://en.wikipedia.org/wiki/Civic_Holiday#New_Brunswick
-        if self._year >= 1900:
-            self._add_holiday(
-                # New Brunswick Day.
-                tr("New Brunswick Day"),
-                _get_nth_weekday_of_month(1, MON, AUG, self._year),
+            dt = (
+                # in 1935, Canadian Thanksgiving was moved due to the General
+                # Election falling on the second Monday of October
+                # http://tiny.cc/can_thkgvg
+                date(1935, OCT, 25)
+                if self._year == 1935
+                else _get_nth_weekday_of_month(2, MON, OCT, self._year)
             )
-
-        self._add_queens_funeral()
-
-        if self._year >= 1931:
-            # Remembrance Day.
-            self._add_remembrance_day(tr("Remembrance Day"))
+            # Thanksgiving.
+            self._add_holiday(tr("Thanksgiving"), dt)
 
     def _add_subdiv_nl_holidays(self):
         if self._year >= 1900:
@@ -299,31 +247,53 @@ class Canada(HolidayBase, ChristianHolidays, InternationalHolidays):
                 include_sat=False,
             )
 
-    def _add_subdiv_ns_holidays(self):
-        # http://novascotia.ca/lae/employmentrights/NovaScotiaHeritageDay.asp
-        if self._year >= 2015:
+    def _add_subdiv_holidays(self):
+        if self._year >= 1983:
+            self._add_observed(
+                self._add_holiday(
+                    (
+                        # Memorial Day.
+                        tr("Memorial Day")
+                        if self.subdiv == "NL"
+                        # Canada Day.
+                        else tr("Canada Day")
+                    ),
+                    JUL,
+                    1,
+                )
+            )
+
+        super()._add_subdiv_holidays()
+
+    def _add_subdiv_nb_holidays(self):
+        if self._year >= 2018:
+            self._add_family_day()
+
+        if self._year >= 1953:
+            dt = _get_nth_weekday_from(-1, MON, date(self._year, MAY, 24))
+            # Victoria Day.
+            self._add_holiday(tr("Victoria Day"), dt)
+
+        # https://en.wikipedia.org/wiki/Civic_Holiday#New_Brunswick
+        if self._year >= 1900:
             self._add_holiday(
-                # Heritage Day.
-                tr("Heritage Day"),
-                _get_nth_weekday_of_month(3, MON, FEB, self._year),
+                # New Brunswick Day.
+                tr("New Brunswick Day"),
+                _get_nth_weekday_of_month(1, MON, AUG, self._year),
             )
 
         self._add_queens_funeral()
 
-        if self._year >= 2021:
-            self._add_holiday(
-                # National Day for Truth and Reconciliation.
-                tr("National Day for Truth and Reconciliation"),
-                SEP,
-                30,
-            )
-
         if self._year >= 1931:
             # Remembrance Day.
-            self._add_observed(
-                self._add_remembrance_day(tr("Remembrance Day")),
-                include_sat=False,
-            )
+            self._add_remembrance_day(tr("Remembrance Day"))
+
+    def _add_family_day(self):
+        self._add_holiday(
+            # Family Day.
+            tr("Family Day"),
+            _get_nth_weekday_of_month(3, MON, FEB, self._year),
+        )
 
     def _add_subdiv_nt_holidays(self):
         if self._year >= 1953:
@@ -351,18 +321,35 @@ class Canada(HolidayBase, ChristianHolidays, InternationalHolidays):
                 include_sat=False,
             )
 
-    def _add_subdiv_nu_holidays(self):
+    def _add_subdiv_mb_holidays(self):
+        if self._year >= 2008:
+            self._add_holiday(
+                # Louis Riel Day.
+                tr("Louis Riel Day"),
+                _get_nth_weekday_of_month(3, MON, FEB, self._year),
+            )
+
         if self._year >= 1953:
             dt = _get_nth_weekday_from(-1, MON, date(self._year, MAY, 24))
             # Victoria Day.
             self._add_holiday(tr("Victoria Day"), dt)
 
-        if self._year >= 2000:
-            dt = (APR, 1) if self._year == 2000 else (JUL, 9)
-            self._add_observed(
-                # Nunavut Day.
-                self._add_holiday(tr("Nunavut Day"), *dt),
-                include_sat=False,
+        if self._year >= 1900:
+            name = (
+                # Terry Fox Day.
+                tr("Terry Fox Day")
+                if self._year >= 2015
+                # Civic Holiday.
+                else tr("Civic Holiday")
+            )
+            self._add_holiday(name, _get_nth_weekday_of_month(1, MON, AUG, self._year))
+
+        if self._year >= 2021:
+            self._add_holiday(
+                # National Day for Truth and Reconciliation.
+                tr("National Day for Truth and Reconciliation"),
+                SEP,
+                30,
             )
 
         self._add_thanksgiving()
@@ -371,53 +358,40 @@ class Canada(HolidayBase, ChristianHolidays, InternationalHolidays):
             # Remembrance Day.
             self._add_remembrance_day(tr("Remembrance Day"))
 
-    def _add_subdiv_on_holidays(self):
-        if self._year >= 2008:
-            self._add_family_day()
-
-        if self._year >= 1953:
-            dt = _get_nth_weekday_from(-1, MON, date(self._year, MAY, 24))
-            # Victoria Day.
-            self._add_holiday(tr("Victoria Day"), dt)
-
-        if self._year >= 1900:
+    def _add_queens_funeral(self):
+        if self._year == 2022:
             self._add_holiday(
-                # Civic Holiday.
-                tr("Civic Holiday"),
-                _get_nth_weekday_of_month(1, MON, AUG, self._year),
+                # Funeral of Queen Elizabeth II.
+                tr("Funeral of Her Majesty the Queen Elizabeth II"),
+                SEP,
+                19,
             )
 
-        self._add_thanksgiving()
-
-    def _add_subdiv_pe_holidays(self):
-        if self._year >= 2009:
-            dt = _get_nth_weekday_of_month(3 if self._year >= 2010 else 2, MON, FEB, self._year)
-            # Islander Day.
-            self._add_holiday(tr("Islander Day"), dt)
+    def _add_subdiv_ns_holidays(self):
+        # http://novascotia.ca/lae/employmentrights/NovaScotiaHeritageDay.asp
+        if self._year >= 2015:
+            self._add_holiday(
+                # Heritage Day.
+                tr("Heritage Day"),
+                _get_nth_weekday_of_month(3, MON, FEB, self._year),
+            )
 
         self._add_queens_funeral()
 
+        if self._year >= 2021:
+            self._add_holiday(
+                # National Day for Truth and Reconciliation.
+                tr("National Day for Truth and Reconciliation"),
+                SEP,
+                30,
+            )
+
         if self._year >= 1931:
+            # Remembrance Day.
             self._add_observed(
-                # Remembrance Day.
                 self._add_remembrance_day(tr("Remembrance Day")),
                 include_sat=False,
             )
-
-    def _add_subdiv_qc_holidays(self):
-        if self._year >= 2003:
-            dt = _get_nth_weekday_from(-1, MON, date(self._year, MAY, 24))
-            # National Patriots' Day.
-            self._add_holiday(tr("National Patriots' Day"), dt)
-
-        if self._year >= 1925:
-            self._add_observed(
-                # St. Jean Baptiste Day.
-                self._add_saint_johns_day(tr("St. Jean Baptiste Day")),
-                include_sat=False,
-            )
-
-        self._add_thanksgiving()
 
     def _add_subdiv_sk_holidays(self):
         if self._year >= 2007:
@@ -445,40 +419,66 @@ class Canada(HolidayBase, ChristianHolidays, InternationalHolidays):
                 include_sat=False,
             )
 
-    def _add_subdiv_yt_holidays(self):
-        # start date?
-        # https://www.britannica.com/topic/Heritage-Day-Canadian-holiday
-        # Heritage Day was created in 1973
-        # by the Heritage Canada Foundation
-        # therefore, start date is not earlier than 1974
-        # http://heritageyukon.ca/programs/heritage-day
-        # https://en.wikipedia.org/wiki/Family_Day_(Canada)#Yukon_Heritage_Day
-        # Friday before the last Sunday in February
-        if self._year >= 1974:
-            self._add_holiday(
-                tr("Heritage Day"),
-                _get_nth_weekday_of_month(-1, SUN, FEB, self._year) + td(days=-2),
+    def _add_subdiv_pe_holidays(self):
+        if self._year >= 2009:
+            dt = _get_nth_weekday_of_month(3 if self._year >= 2010 else 2, MON, FEB, self._year)
+            # Islander Day.
+            self._add_holiday(tr("Islander Day"), dt)
+
+        self._add_queens_funeral()
+
+        if self._year >= 1931:
+            self._add_observed(
+                # Remembrance Day.
+                self._add_remembrance_day(tr("Remembrance Day")),
+                include_sat=False,
             )
+
+    def _add_subdiv_ab_holidays(self):
+        if self._year >= 1990:
+            self._add_family_day()
 
         if self._year >= 1953:
             dt = _get_nth_weekday_from(-1, MON, date(self._year, MAY, 24))
             # Victoria Day.
             self._add_holiday(tr("Victoria Day"), dt)
 
-        if self._year >= 1912:
+        # https://en.wikipedia.org/wiki/Civic_Holiday#Alberta
+        if self._year >= 1974:
             self._add_holiday(
-                # Discovery Day.
-                tr("Discovery Day"),
-                _get_nth_weekday_of_month(3, MON, AUG, self._year),
+                # Heritage Day.
+                tr("Heritage Day"),
+                _get_nth_weekday_of_month(1, MON, AUG, self._year),
             )
-
-        self._add_queens_funeral()
 
         self._add_thanksgiving()
 
         if self._year >= 1931:
             # Remembrance Day.
             self._add_remembrance_day(tr("Remembrance Day"))
+
+    def __init__(self, *args, **kwargs):
+        # Default subdivision to ON; prov for backwards compatibility
+        if not kwargs.get("subdiv", kwargs.get("prov")):
+            kwargs["subdiv"] = "ON"
+        ChristianHolidays.__init__(self)
+        InternationalHolidays.__init__(self)
+        super().__init__(*args, **kwargs)
+
+    def _add_subdiv_qc_holidays(self):
+        if self._year >= 2003:
+            dt = _get_nth_weekday_from(-1, MON, date(self._year, MAY, 24))
+            # National Patriots' Day.
+            self._add_holiday(tr("National Patriots' Day"), dt)
+
+        if self._year >= 1925:
+            self._add_observed(
+                # St. Jean Baptiste Day.
+                self._add_saint_johns_day(tr("St. Jean Baptiste Day")),
+                include_sat=False,
+            )
+
+        self._add_thanksgiving()
 
 
 class CA(Canada):
