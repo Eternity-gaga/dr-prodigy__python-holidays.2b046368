@@ -39,56 +39,52 @@ class Egypt(HolidayBase, ChristianHolidays, IslamicHolidays, InternationalHolida
         super().__init__(*args, **kwargs)
 
     def _populate(self, year):
+        """TODO: Implement this function"""
         super()._populate(year)
 
+        # Fixed date holidays
         # New Year's Day
-        self._add_new_years_day("New Year's Day - Bank Holiday")
+        self._add_new_years_day("New Year's Day")
 
-        # Coptic Christmas
+        # Revolution Day January 25
+        self._add_holiday("Revolution Day January 25", JAN, 25)
+
+        # Coptic Christmas (Julian calendar December 29)
         self._add_christmas_day("Coptic Christmas")
 
-        # 25th of Jan
-        if year >= 2012:
-            self._add_holiday("Revolution Day - January 25", JAN, 25)
-        elif year >= 2009:
-            self._add_holiday("Police Day", JAN, 25)
+        # Sinai Liberation Day
+        self._add_holiday("Sinai Liberation Day", APR, 25)
 
-        # Coptic Easter - Orthodox Easter
-        self._add_easter_sunday("Coptic Easter Sunday")
-        self._add_easter_monday("Sham El Nessim")  # Spring Festival
+        # Labor Day
+        self._add_labor_day("Labor Day")
 
-        # Sinai Libration Day
-        if year > 1982:
-            self._add_holiday("Sinai Liberation Day", APR, 25)
+        # Revolution Day June 30
+        self._add_holiday("Revolution Day June 30", JUN, 30)
 
-        # Labour Day
-        self._add_labor_day("Labour Day")
+        # Revolution Day July 23
+        self._add_holiday("Revolution Day July 23", JUL, 23)
 
         # Armed Forces Day
         self._add_holiday("Armed Forces Day", OCT, 6)
 
-        # 30 June Revolution Day
-        if year >= 2014:
-            self._add_holiday("30 June Revolution Day", JUN, 30)
-
-        # Revolution Day
-        if year > 1952:
-            self._add_holiday("Revolution Day", JUL, 23)
-
-        # Eid al-Fitr - Feast Festive
+        # Islamic Holidays (estimated)
+        # Eid al-Fitr
         self._add_eid_al_fitr_day("Eid al-Fitr")
         self._add_eid_al_fitr_day_two("Eid al-Fitr Holiday")
         self._add_eid_al_fitr_day_three("Eid al-Fitr Holiday")
 
+        # Arafat Day
         self._add_arafah_day("Arafat Day")
 
-        # Arafat Day & Eid al-Adha - Scarfice Festive
+        # Eid al-Adha
         self._add_eid_al_adha_day("Eid al-Adha")
         self._add_eid_al_adha_day_two("Eid al-Adha Holiday")
         self._add_eid_al_adha_day_three("Eid al-Adha Holiday")
 
+        # Islamic New Year
         self._add_islamic_new_year_day("Islamic New Year")
 
+        # Prophet Muhammad's Birthday
         self._add_mawlid_day("Prophet Muhammad's Birthday")
 
 
