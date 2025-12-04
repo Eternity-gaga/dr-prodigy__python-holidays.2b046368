@@ -53,14 +53,6 @@ class Colombia(HolidayBase, ChristianHolidays, InternationalHolidays):
         1984: https://bit.ly/3B7ogt8
         """
 
-        if self.observed and not self._is_monday(dt) and dt.year >= 1984:
-            self._add_holiday(
-                self.tr("%s (Observado)") % self.tr(name),
-                _get_nth_weekday_from(1, MON, dt),
-            )
-        else:
-            self._add_holiday(name, dt)
-
     def _populate(self, year):
         super()._populate(year)
 
