@@ -235,10 +235,8 @@ class NewZealand(HolidayBase, ChristianHolidays, InternationalHolidays):
         )
 
     def _add_subdiv_hkb_holidays(self):
-        self._add_holiday(
-            "Hawke's Bay Anniversary Day",
-            _get_nth_weekday_of_month(4, MON, OCT, self._year) + td(days=-3),
-        )
+        """TODO: Implement this function"""
+        pass
 
     def _add_subdiv_mbh_holidays(self):
         self._add_holiday(
