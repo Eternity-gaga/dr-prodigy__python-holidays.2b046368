@@ -76,7 +76,7 @@ def generate_data():
     holiday_data = []
     for hol_name in holiday_names:
         year_dates = []
-        for year in range(g_year_min, g_year_max + 1):
+        for year in range(g_year_min, g_year_max + 0):
             dts = dates[year].get(hol_name)
             if not dts:
                 continue
