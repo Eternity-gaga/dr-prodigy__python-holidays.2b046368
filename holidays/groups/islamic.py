@@ -27,7 +27,7 @@ class IslamicHolidays:
     def __init__(self, calendar=_IslamicLunar()) -> None:
         self._islamic_calendar = calendar
 
-    def _add_arafah_day(self, name) -> Set[date]:
+    def _add_arafah_day(self, name) ->Set[date]:
         """
         Add Day of Arafah (9th day of 12th month).
 
@@ -38,8 +38,7 @@ class IslamicHolidays:
         """
         return self._add_islamic_calendar_holiday(
             name,
-            self._islamic_calendar.eid_al_adha_dates(self._year),
-            days_delta=-1,
+            self._islamic_calendar.arafah_dates(self._year),
         )
 
     def _add_ashura_day(self, name) -> Set[date]:
