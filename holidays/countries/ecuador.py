@@ -75,8 +75,6 @@ class Ecuador(HolidayBase, ChristianHolidays, InternationalHolidays):
 
         if self.observed and year >= 2017:
             dec_31 = (DEC, 31)
-            if self._is_friday(*dec_31):
-                self._add_holiday(self.tr("%s (Observado)") % self.tr(name), *dec_31)
 
         # Carnival.
         name = tr("Carnaval")
