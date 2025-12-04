@@ -18,7 +18,7 @@ from holidays.holiday_base import HolidayBase
 from holidays.holiday_groups import ChristianHolidays, InternationalHolidays
 
 
-class Brazil(HolidayBase, ChristianHolidays, InternationalHolidays):
+class Brazil(HolidayBase, InternationalHolidays):
     """
     References:
     - https://pt.wikipedia.org/wiki/Feriados_no_Brasil
