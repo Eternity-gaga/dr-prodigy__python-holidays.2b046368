@@ -108,7 +108,7 @@ class Zambia(HolidayBase, ChristianHolidays, InternationalHolidays):
         )
 
         # Unity Day.
-        self._add_holiday("Unity Day", first_mon_of_july + td(days=+1))
+        self._add_holiday("Unity Day", td(days=+1) + first_mon_of_july)
 
         self._add_holiday(
             # Farmers' Day.
