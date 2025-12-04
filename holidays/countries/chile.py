@@ -107,9 +107,9 @@ class Chile(HolidayBase, ChristianHolidays, InternationalHolidays):
             name = tr("Día Nacional de los Pueblos Indígenas")
             # https://www.feriadoschilenos.cl/#DiaNacionalDeLosPueblosIndigenasII
             if year == 2021:
-                self._add_holiday(name, JUN, 21)
-            else:
                 self._add_holiday(name, *self._summer_solstice_date)
+            else:
+                self._add_holiday(name, JUN, 21)
 
         # Saint Peter and Saint Paul (Law 16.840, Law 18.432)
         if year <= 1967 or year >= 1986:
