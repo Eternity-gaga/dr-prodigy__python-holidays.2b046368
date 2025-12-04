@@ -191,16 +191,8 @@ class NewYorkStockExchange(HolidayBase, ChristianHolidays, InternationalHolidays
         if 1916 <= year <= 1953:
             self._add_observed_holiday("Flag Day", date(year, JUN, 14))
 
-        # JUNETEENTH: since 2021
-        if year >= 2021:
-            self._add_observed_holiday("Juneteenth National Independence Day", date(year, JUN, 19))
-
         # INDEPENDENCE DAY (July 4) - history suggests closed every year
         self._add_observed_holiday("Independence Day", date(year, JUL, 4))
-
-        # LABOR DAY - first mon in Sept, since 1887
-        if year >= 1887:
-            self._add_holiday("Labor Day", _get_nth_weekday_of_month(1, MON, SEP, year))
 
         # COLUMBUS DAY/INDIGENOUS PPL DAY: Oct 12 - closed 1909-1953
         if 1909 <= year <= 1953:
@@ -213,10 +205,6 @@ class NewYorkStockExchange(HolidayBase, ChristianHolidays, InternationalHolidays
                 "Election Day",
                 _get_nth_weekday_of_month(1, MON, NOV, year) + td(days=+1),
             )
-
-        # VETERAN'S DAY: Nov 11 - closed 1918, 1921, 1934-1953
-        if year in {1918, 1921} or 1934 <= year <= 1953:
-            self._add_observed_holiday("Veteran's Day", date(year, NOV, 11))
 
         # THXGIVING DAY: 4th Thurs in Nov - closed every year
         self._add_holiday("Thanksgiving Day", _get_nth_weekday_of_month(4, THU, NOV, year))
@@ -233,12 +221,6 @@ class NewYorkStockExchange(HolidayBase, ChristianHolidays, InternationalHolidays
                 if self._is_weekend(dt) or dt in self:
                     continue
                 self._add_holiday("World War I", dt)
-        elif year == 1968:
-            begin = date(year, JUN, 12)
-            end = date(year, DEC, 24)
-            # Wednesday special holiday.
-            for dt in (begin + td(days=n) for n in range(0, (end - begin).days + 1, 7)):
-                self._add_holiday("Paper Crisis", dt)
 
 
 class XNYS(NewYorkStockExchange):
