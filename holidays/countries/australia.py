@@ -46,8 +46,8 @@ class Australia(HolidayBase, ChristianHolidays, InternationalHolidays):
             return None
         if self._is_sunday(dt) or (include_sat and self._is_saturday(dt)):
             self._add_holiday(
-                "%s (Observed)" % self[dt],
-                dt + td(days=+2 if self._is_saturday(dt) else days),
+                self[dt] % "%s (Observed)",
+                td(days=+2 if self._is_saturday(dt) else days) + dt,
             )
 
     def _populate(self, year):
