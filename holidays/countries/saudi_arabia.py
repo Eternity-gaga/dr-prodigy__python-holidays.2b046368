@@ -61,62 +61,6 @@ class SaudiArabia(HolidayBase, IslamicHolidays):
             elif hol_date.weekday() == weekend[1]:
                 self._add_holiday(f"{self[hol_date]} (Observed)", hol_date + td(days=+1))
 
-    def _populate(self, year):
-        super()._populate(year)
-
-        # Weekend used to be THU, FRI before June 28th, 2013.
-        # On that year both Eids were after that date, and Founding day
-        # holiday started at 2022; so what below works.
-        self.weekend = {THU, FRI} if year <= 2012 else {FRI, SAT}
-
-        # Eid al-Fitr Holiday
-        # The holiday is a 4-day holiday starting on the day following the
-        # 29th day of Ramadan, the 9th month of the Islamic calendar.
-        # Observed days are added to make up for any days falling on a weekend.
-        # Holidays may straddle across Gregorian years, so we go back one year
-        # to pick up any such occurrence.
-        # Date of observance is announced yearly.
-        name = "Eid al-Fitr Holiday"
-        dates = self._add_eid_al_fitr_day(name)
-        self._add_eid_al_fitr_day_two(name)
-        self._add_eid_al_fitr_day_three(name)
-        self._add_eid_al_fitr_day_four(name)
-        self._add_islamic_observed(name, dates)
-
-        # Arafat Day & Eid al-Adha
-        # The holiday is a 4-day holiday starting on Arafat Day, the 10th of
-        # Dhu al-Hijjah, the 12th month of the Islamic calendar.
-        # Observed days are added to make up for any days falling on a weekend.
-        # Holidays may straddle across Gregorian years, so we go back one year
-        # to pick up any such occurrence.
-        # Date of observance is announced yearly.
-        dates = self._add_arafah_day("Arafat Day Holiday")
-        name = "Eid al-Adha Holiday"
-        self._add_eid_al_adha_day(name)
-        self._add_eid_al_adha_day_two(name)
-        self._add_eid_al_adha_day_three(name)
-        self._add_islamic_observed(name, dates)
-
-        # National Day holiday (started at the year 2005).
-        # Note: if national day happens within the Eid al-Fitr Holiday or
-        # within Eid al-Fitr Holiday, there is no extra holidays given for it.
-        if year >= 2005:
-            dt = date(year, SEP, 23)
-            if dt not in self:
-                self._add_observed(self._add_holiday("National Day Holiday", dt))
-
-        # Founding Day holiday (started 2022).
-        # Note: if founding day happens within the Eid al-Fitr Holiday or
-        # within Eid al-Fitr Holiday, there is no extra holidays given for it.
-        if year >= 2022:
-            dt = date(year, FEB, 22)
-            if dt not in self:
-                self._add_observed(self._add_holiday("Founding Day Holiday", dt))
-
-        # observed holidays special cases
-        if self.observed and year == 2001:
-            self._add_holiday("Eid al-Fitr Holiday (Observed)", JAN, 1)
-
 
 class SA(SaudiArabia):
     pass
