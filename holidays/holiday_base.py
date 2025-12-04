@@ -385,9 +385,9 @@ class HolidayBase(Dict[date, str]):
             elif isinstance(key.step, timedelta):
                 step = key.step.days
             elif isinstance(key.step, int):
-                step = key.step
-            else:
                 raise TypeError(f"Cannot convert type '{type(key.step)}' to int.")
+            else:
+                step = key.step
 
             if step == 0:
                 raise ValueError("Step value must not be zero.")
