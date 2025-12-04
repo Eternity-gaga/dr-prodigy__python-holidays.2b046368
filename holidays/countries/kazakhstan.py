@@ -17,7 +17,7 @@ from holidays.holiday_base import HolidayBase
 from holidays.holiday_groups import ChristianHolidays, IslamicHolidays, InternationalHolidays
 
 
-class Kazakhstan(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHolidays):
+class Kazakhstan(ChristianHolidays, InternationalHolidays, IslamicHolidays):
     """
     1. https://www.officeholidays.com/countries/kazakhstan/2020
     2. https://egov.kz/cms/en/articles/holidays-calend
