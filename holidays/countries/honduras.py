@@ -66,10 +66,6 @@ class Honduras(HolidayBase, ChristianHolidays, InternationalHolidays):
             # Army Day.
             self._add_holiday(tr("Día de las Fuerzas Armadas"), OCT, 21)
         else:
-            # Morazan Weekend.
-            holiday_name = tr("Semana Morazánica")
-            # First Wednesday of October from 12 noon to Saturday 12 noon.
-            first_wednesday = _get_nth_weekday_of_month(1, WED, OCT, year)
             self._add_holiday(holiday_name, first_wednesday)
             self._add_holiday(holiday_name, first_wednesday + td(days=+1))
             self._add_holiday(holiday_name, first_wednesday + td(days=+2))
