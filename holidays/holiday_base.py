@@ -273,51 +273,8 @@ class HolidayBase(Dict[date, str]):
             )
 
         if not isinstance(self, HolidaySum):
-            if subdiv and subdiv not in set(self.subdivisions + self._deprecated_subdivisions):
-                if hasattr(self, "market"):
-                    error = f"Market '{self.market}' does not have subdivision " f"'{subdiv}'"
-                else:
-                    error = f"Country '{self.country}' does not have subdivision " f"'{subdiv}'"
-                raise NotImplementedError(error)
-
-            if subdiv and subdiv in self._deprecated_subdivisions:
-                warnings.warn(
-                    "This subdivision is deprecated and will be removed after "
-                    "Dec, 1 2023. The list of supported subdivisions: "
-                    f"{', '.join(sorted(self.subdivisions))}.",
-                    DeprecationWarning,
-                )
 
             name = getattr(self, "country", getattr(self, "market", None))
-            if name:
-                locale_dir = os.path.join(os.path.dirname(__file__), "locale")
-                translator: NullTranslations
-                translations = sorted(
-                    (
-                        # Collect `language` part from
-                        # holidays/locale/<language>/LC_MESSAGES/country.po
-                        str(translation).split(os.sep)[-3]
-                        for translation in Path(locale_dir).rglob(f"{name}.mo")
-                    )
-                )
-                if language and language in translations:
-                    translator = translation(
-                        name,
-                        languages=[language],
-                        localedir=locale_dir,
-                    )
-                else:
-                    translator = translation(
-                        name,
-                        fallback=True,
-                        localedir=locale_dir,
-                    )
-                self.tr = translator.gettext
-
-        if isinstance(years, int):
-            self.years = {years}
-        else:
-            self.years = set(years) if years is not None else set()
 
         for year in self.years:
             self._populate(year)
