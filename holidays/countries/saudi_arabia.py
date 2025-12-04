@@ -43,24 +43,6 @@ class SaudiArabia(HolidayBase, IslamicHolidays):
         IslamicHolidays.__init__(self)
         super().__init__(*args, **kwargs)
 
-    def _add_islamic_observed(self, hol_name: str, hol_dates: Set[date]) -> None:
-        if not self.observed:
-            return None
-        for dt in hol_dates:
-            weekend_days = sum(self._is_weekend(dt + td(days=i)) for i in range(4))
-            for i in range(weekend_days):
-                self._add_holiday(f"{hol_name} (Observed)", dt + td(days=+4 + i))
-
-    def _add_observed(self, hol_date: date) -> None:
-        if self.observed:
-            weekend = sorted(self.weekend)
-            # 1st weekend day (Thursday before 2013 and Friday otherwise)
-            if hol_date.weekday() == weekend[0]:
-                self._add_holiday(f"{self[hol_date]} (Observed)", hol_date + td(days=-1))
-            # 2nd weekend day (Friday before 2013 and Saturday otherwise)
-            elif hol_date.weekday() == weekend[1]:
-                self._add_holiday(f"{self[hol_date]} (Observed)", hol_date + td(days=+1))
-
     def _populate(self, year):
         super()._populate(year)
 
@@ -116,6 +98,24 @@ class SaudiArabia(HolidayBase, IslamicHolidays):
         # observed holidays special cases
         if self.observed and year == 2001:
             self._add_holiday("Eid al-Fitr Holiday (Observed)", JAN, 1)
+
+    def _add_islamic_observed(self, hol_name: str, hol_dates: Set[date]) -> None:
+        if not self.observed:
+            return None
+        for dt in hol_dates:
+            weekend_days = sum(self._is_weekend(dt + td(days=i)) for i in range(4))
+            for i in range(weekend_days):
+                self._add_holiday(f"{hol_name} (Observed)", dt + td(days=+4 + i))
+
+    def _add_observed(self, hol_date: date) -> None:
+        if self.observed:
+            weekend = sorted(self.weekend)
+            # 1st weekend day (Thursday before 2013 and Friday otherwise)
+            if hol_date.weekday() == weekend[0]:
+                self._add_holiday(f"{self[hol_date]} (Observed)", hol_date + td(days=-1))
+            # 2nd weekend day (Friday before 2013 and Saturday otherwise)
+            elif hol_date.weekday() == weekend[1]:
+                self._add_holiday(f"{self[hol_date]} (Observed)", hol_date + td(days=+1))
 
 
 class SA(SaudiArabia):
