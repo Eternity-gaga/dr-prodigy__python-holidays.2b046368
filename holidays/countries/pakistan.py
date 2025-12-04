@@ -15,7 +15,7 @@ from holidays.holiday_base import HolidayBase
 from holidays.holiday_groups import InternationalHolidays, IslamicHolidays
 
 
-class Pakistan(HolidayBase, InternationalHolidays, IslamicHolidays):
+class Pakistan(HolidayBase, IslamicHolidays):
     country = "PK"
 
     def __init__(self, *args, **kwargs):
