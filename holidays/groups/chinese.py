@@ -182,7 +182,7 @@ class ChineseCalendarHolidays:
             name, self._chinese_calendar.double_ninth_date(self._year)
         )
 
-    def _add_dragon_boat_festival(self, name) -> Optional[date]:
+    def _add_dragon_boat_festival(self, name) ->Optional[date]:
         """
         Add Dragon Boat Festival (5th day of 5th lunar month).
 
@@ -191,7 +191,8 @@ class ChineseCalendarHolidays:
         https://en.wikipedia.org/wiki/Dragon_Boat_Festival
         """
         return self._add_chinese_calendar_holiday(
-            name, self._chinese_calendar.dragon_boat_date(self._year)
+            name,
+            self._chinese_calendar.dragon_boat_date(self._year),
         )
 
     def _add_hung_kings_day(self, name) -> Optional[date]:
