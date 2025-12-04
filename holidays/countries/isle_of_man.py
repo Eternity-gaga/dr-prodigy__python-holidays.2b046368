@@ -37,13 +37,6 @@ class IsleOfMan(UnitedKingdom):
         # Easter Monday
         self._add_easter_monday("Easter Monday")
 
-        # Late Summer bank holiday (last Monday in August)
-        if year >= 1971:
-            self._add_holiday(
-                "Late Summer Bank Holiday",
-                _get_nth_weekday_of_month(-1, MON, AUG, year),
-            )
-
         # Isle of Man exclusive holidays
         # TT bank holiday (first Friday in June)
         self._add_holiday("TT Bank Holiday", _get_nth_weekday_of_month(1, FRI, JUN, year))
