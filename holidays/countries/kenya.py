@@ -37,11 +37,6 @@ class Kenya(HolidayBase, ChristianHolidays, InternationalHolidays):
         ),
     }
 
-    def __init__(self, *args, **kwargs):
-        ChristianHolidays.__init__(self)
-        InternationalHolidays.__init__(self)
-        super().__init__(*args, **kwargs)
-
     def _populate(self, year):
         def _add_observed(dt: date, days: int = +1) -> None:
             if self.observed and self._is_sunday(dt):
@@ -95,6 +90,11 @@ class Kenya(HolidayBase, ChristianHolidays, InternationalHolidays):
 
         # Boxing Day
         _add_observed(self._add_christmas_day_two("Boxing Day"))
+
+    def __init__(self, *args, **kwargs):
+        ChristianHolidays.__init__(self)
+        InternationalHolidays.__init__(self)
+        super().__init__(*args, **kwargs)
 
 
 class KE(Kenya):
