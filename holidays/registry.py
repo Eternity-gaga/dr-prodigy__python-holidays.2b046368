@@ -237,15 +237,6 @@ class EntityLoader:
                         break
 
     @staticmethod
-    def get_country_codes(include_aliases: bool = True) -> Iterable[str]:
-        """Get supported country codes.
-
-        :param include_aliases:
-            Whether to include entity aliases (e.g. UK for GB).
-        """
-        return EntityLoader._get_entity_codes(COUNTRIES, 2, include_aliases)
-
-    @staticmethod
     def get_financial_codes(include_aliases: bool = True) -> Iterable[str]:
         """Get supported financial codes.
 
