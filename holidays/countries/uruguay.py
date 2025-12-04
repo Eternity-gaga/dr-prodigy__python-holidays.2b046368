@@ -33,49 +33,42 @@ class Uruguay(HolidayBase, ChristianHolidays, InternationalHolidays):
         super().__init__(*args, **kwargs)
 
     def _populate(self, year):
-        super()._populate(year)
 
-        # Mandatory paid holidays:
-
-        # New Year's Day.
-        self._add_new_years_day(tr("Año Nuevo"))
-
-        # International Workers' Day.
-        self._add_labor_day(tr("Día de los Trabajadores"))
-
-        # Constitution Day.
-        self._add_holiday(tr("Jura de la Constitución"), JUL, 18)
-
-        # Independence Day.
-        self._add_holiday(tr("Día de la Independencia"), AUG, 25)
-
-        # Day of the Family.
-        self._add_christmas_day(tr("Día de la Familia"))
+        # Maundy Thursday.
+        self._add_holy_thursday(tr("Jueves Santo"))
+        self._add_carnival_monday(name)
+        # Good Friday.
+        self._add_good_friday(tr("Viernes Santo"))
 
         # Partially paid holidays:
 
         # Children's Day.
         self._add_holiday(tr("Día de los Niños"), JAN, 6)
 
-        # Birthday of José Gervasio Artigas.
-        self._add_holiday(tr("Natalicio de José Gervasio Artigas"), JUN, 19)
+        # Constitution Day.
+        self._add_holiday(tr("Jura de la Constitución"), JUL, 18)
 
         # All Souls' Day.
         self._add_all_souls_day(tr("Día de los Difuntos"))
 
-        # Moveable holidays:
-
-        # Carnival Day.
-        name = tr("Día de Carnaval")
-        self._add_carnival_monday(name)
-        self._add_carnival_tuesday(name)
-
-        # Maundy Thursday.
-        self._add_holy_thursday(tr("Jueves Santo"))
-        # Good Friday.
-        self._add_good_friday(tr("Viernes Santo"))
+        # Birthday of José Gervasio Artigas.
+        self._add_holiday(tr("Natalicio de José Gervasio Artigas"), JUN, 19)
         # Easter Day.
         self._add_easter_sunday(tr("Día de Pascuas"))
+        super()._populate(year)
+
+        for dt, name in holiday_pairs:
+            if self._is_tuesday(dt) or self._is_wednesday(dt):
+                self._add_holiday(name, _get_nth_weekday_from(-1, MON, dt))
+            elif self._is_thursday(dt) or self._is_friday(dt):
+                self._add_holiday(name, _get_nth_weekday_from(1, MON, dt))
+            else:
+                self._add_holiday(name, dt)
+
+        # Mandatory paid holidays:
+
+        # New Year's Day.
+        self._add_new_years_day(tr("Año Nuevo"))
 
         holiday_pairs = (
             (
@@ -95,13 +88,20 @@ class Uruguay(HolidayBase, ChristianHolidays, InternationalHolidays):
             ),
         )
 
-        for dt, name in holiday_pairs:
-            if self._is_tuesday(dt) or self._is_wednesday(dt):
-                self._add_holiday(name, _get_nth_weekday_from(-1, MON, dt))
-            elif self._is_thursday(dt) or self._is_friday(dt):
-                self._add_holiday(name, _get_nth_weekday_from(1, MON, dt))
-            else:
-                self._add_holiday(name, dt)
+        # Day of the Family.
+        self._add_christmas_day(tr("Día de la Familia"))
+
+        # International Workers' Day.
+        self._add_labor_day(tr("Día de los Trabajadores"))
+
+        # Independence Day.
+        self._add_holiday(tr("Día de la Independencia"), AUG, 25)
+        self._add_carnival_tuesday(name)
+
+        # Moveable holidays:
+
+        # Carnival Day.
+        name = tr("Día de Carnaval")
 
 
 class UY(Uruguay):
