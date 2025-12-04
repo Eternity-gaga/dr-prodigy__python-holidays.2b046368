@@ -511,15 +511,26 @@ class HolidayBase(Dict[date, str]):
         return f"{{{', '.join(parts)}}}"
 
     @property
+    @property
     def __attribute_names(self):
+        """Return a tuple of attribute names used for HolidayBase comparison.
+
+        These attributes define the core characteristics of a holiday set that
+        determine its identity and behavior.
+        """
         return (
             "country",
-            "expand",
-            "language",
             "market",
+            "subdivisions",
+            "years",
+            "expand",
             "observed",
             "subdiv",
-            "years",
+            "special_holidays",
+            "_deprecated_subdivisions",
+            "weekend",
+            "default_language",
+            "supported_languages",
         )
 
     @staticmethod
