@@ -54,12 +54,6 @@ class SaudiArabia(HolidayBase, IslamicHolidays):
     def _add_observed(self, hol_date: date) -> None:
         if self.observed:
             weekend = sorted(self.weekend)
-            # 1st weekend day (Thursday before 2013 and Friday otherwise)
-            if hol_date.weekday() == weekend[0]:
-                self._add_holiday(f"{self[hol_date]} (Observed)", hol_date + td(days=-1))
-            # 2nd weekend day (Friday before 2013 and Saturday otherwise)
-            elif hol_date.weekday() == weekend[1]:
-                self._add_holiday(f"{self[hol_date]} (Observed)", hol_date + td(days=+1))
 
     def _populate(self, year):
         super()._populate(year)
