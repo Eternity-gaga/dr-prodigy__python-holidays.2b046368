@@ -159,7 +159,7 @@ class Singapore(
                 if not self._is_sunday(dt):
                     continue
                 self._add_holiday(
-                    "%s (Observed)" % self[dt],
+                    self[dt] % "%s (Observed)",
                     dt + td(days=2 if dt + td(days=+1) in observed_dates else 1),
                 )
 
