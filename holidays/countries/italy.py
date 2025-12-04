@@ -298,6 +298,7 @@ class Italy(HolidayBase, ChristianHolidays, InternationalHolidays):
         self._add_holiday("Madonna del Pilerio", FEB, 12)
 
     def _add_subdiv_ct_holidays(self):
+        """Add holidays specific to CT (Catania) subdivision."""
         self._add_holiday("Sant'Agata", FEB, 5)
 
     def _add_subdiv_cz_holidays(self):
