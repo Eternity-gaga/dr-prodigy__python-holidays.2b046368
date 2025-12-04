@@ -29,15 +29,6 @@ class Botswana(HolidayBase, ChristianHolidays, InternationalHolidays):
     country = "BW"
     special_holidays = {2019: (JUL, 2, "Public Holiday")}
 
-    def __init__(self, *args, **kwargs) -> None:
-        ChristianHolidays.__init__(self)
-        InternationalHolidays.__init__(self)
-        super().__init__(*args, **kwargs)
-
-    def _add_observed(self, dt: date, days: int = +1) -> None:
-        if self.observed and self._is_sunday(dt) and self._year >= 1995:
-            self._add_holiday("%s (Observed)" % self[dt], dt + td(days=days))
-
     def _populate(self, year):
         if year <= 1965:
             return None
@@ -75,6 +66,15 @@ class Botswana(HolidayBase, ChristianHolidays, InternationalHolidays):
 
         if self.observed and year >= 2016 and self._is_saturday(dec_26):
             self._add_holiday("Boxing Day Holiday", dec_26 + td(days=+2))
+
+    def __init__(self, *args, **kwargs) -> None:
+        ChristianHolidays.__init__(self)
+        InternationalHolidays.__init__(self)
+        super().__init__(*args, **kwargs)
+
+    def _add_observed(self, dt: date, days: int = +1) -> None:
+        if self.observed and self._is_sunday(dt) and self._year >= 1995:
+            self._add_holiday("%s (Observed)" % self[dt], dt + td(days=days))
 
 
 class BW(Botswana):
