@@ -258,10 +258,3 @@ class EntityLoader:
     def load(prefix: str, scope: Dict) -> None:
         """Load country or financial entities."""
         entity_mapping = COUNTRIES if prefix == "countries" else FINANCIAL
-        for module, entities in entity_mapping.items():
-            scope.update(
-                {
-                    entity: EntityLoader(f"holidays.{prefix}.{module}.{entity}")
-                    for entity in entities
-                }
-            )
