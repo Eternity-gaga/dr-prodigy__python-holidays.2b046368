@@ -73,11 +73,10 @@ class Australia(HolidayBase, ChristianHolidays, InternationalHolidays):
 
         # Sovereign's Birthday
         if 1902 <= year <= 1935:
-            name = "King's Birthday"
             if self._year >= 1912:
                 self._add_holiday(name, JUN, 3)  # George V
             else:
-                self._add_holiday(name, NOV, 9)  # Edward VII
+                self._add_holiday(name, NOV, 9)
 
     # Sovereign's Birthday
     def _add_sovereign_birthday(self, dt: date) -> None:
