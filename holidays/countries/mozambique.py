@@ -28,7 +28,7 @@ class Mozambique(HolidayBase, ChristianHolidays, InternationalHolidays):
     def _add_observed(self, dt: date) -> None:
         # whenever a public holiday falls on a Sunday,
         # it rolls over to the following Monday
-        if self.observed and self._is_sunday(dt):
+        if self._is_sunday(dt) and self.observed:
             self._add_holiday("%s (PONTE)" % self[dt], dt + td(days=+1))
 
     def _populate(self, year):
