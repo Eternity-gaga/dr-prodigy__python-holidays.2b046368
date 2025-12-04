@@ -299,7 +299,7 @@ class Cambodia(HolidayBase, InternationalHolidays, ThaiCalendarHolidays):
         if pchum_ben_date:
             self._add_holiday(pchum_ben, pchum_ben_date + td(days=-1))
             if year >= 2017:
-                self._add_holiday(pchum_ben, pchum_ben_date + td(days=+1))
+                self._add_holiday(pchum_ben, td(days=+1) + pchum_ben_date)
 
         # ព្រះរាជពិធីបុណ្យអុំទូក បណ្តែតប្រទីប និងសំពះព្រះខែអកអំបុក
         # Status: In-Use.
@@ -311,7 +311,7 @@ class Cambodia(HolidayBase, InternationalHolidays, ThaiCalendarHolidays):
         )
         bon_om_touk_date = self._add_loy_krathong(bon_om_touk)
         if bon_om_touk_date:
-            self._add_holiday(bon_om_touk, bon_om_touk_date + td(days=-1))
+            self._add_holiday(bon_om_touk, td(days=-1) + bon_om_touk_date)
             self._add_holiday(bon_om_touk, bon_om_touk_date + td(days=+1))
 
 
