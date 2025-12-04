@@ -24,10 +24,6 @@ class VaticanCity(HolidayBase, ChristianHolidays):
 
     country = "VA"
 
-    def __init__(self, *args, **kwargs) -> None:
-        ChristianHolidays.__init__(self)
-        super().__init__(*args, **kwargs)
-
     def _populate(self, year: int) -> None:
         if year <= 1928:
             return None
@@ -112,6 +108,10 @@ class VaticanCity(HolidayBase, ChristianHolidays):
 
         # Saint Stephen's Day.
         self._add_christmas_day_two("Saint Stephen's Day")
+
+    def __init__(self, *args, **kwargs) -> None:
+        ChristianHolidays.__init__(self)
+        super().__init__(*args, **kwargs)
 
 
 class VA(VaticanCity):
