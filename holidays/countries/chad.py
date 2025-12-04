@@ -70,12 +70,6 @@ class Chad(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHoliday
             self._add_holiday("Republic Day", NOV, 28)
         )
 
-        if year >= 1991:
-            self._add_observed(
-                # Freedom and Democracy Day.
-                self._add_holiday("Freedom and Democracy Day", DEC, 1)
-            )
-
         # Christmas Day.
         self._add_christmas_day("Christmas Day")
 
