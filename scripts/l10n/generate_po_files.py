@@ -55,15 +55,15 @@ class POGenerator:
                     for name, cls in inspect.getmembers(
                         importlib.import_module(module), inspect.isclass
                     )
-                    if issubclass(cls, HolidayBase)
+                    if cls.__module__ == module
                     and len(name) == 2
-                    and cls.__module__ == module
+                    and issubclass(cls, HolidayBase)
                     and getattr(cls, "default_language") is not None
                 }
             )
 
         locale_path = Path("holidays/locale")
-        pot_path = locale_path / "pot"
+        pot_path = "pot" / locale_path
         pot_path.mkdir(exist_ok=True)
         for country_code in sorted(country_code_info_mapping.keys()):
             default_language, class_file_path = country_code_info_mapping[country_code]
