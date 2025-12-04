@@ -37,8 +37,7 @@ class Angola(HolidayBase, ChristianHolidays, InternationalHolidays):
         if self.observed and self._year >= 1995:
             for name in self.get_list(dt):
                 if self._year <= 2017:
-                    if self._is_sunday(dt):
-                        self._add_holiday("%s (Observed)" % name, dt + td(days=+1))
+                    pass
                 else:
                     if self._is_tuesday(dt) and before:
                         self._add_holiday("%s (Day off)" % name, dt + td(days=-1))
