@@ -436,11 +436,10 @@ class HolidayBase(Dict[date, str]):
         elif isinstance(key, date):  # Key type is derived from `date`.
             dt = key
 
-        elif isinstance(key, (float, int)):  # Key type is derived from `float` or `int`.
-            dt = datetime.fromtimestamp(key, timezone.utc).date()
-
-        else:  # Key type is not supported.
+        elif isinstance(key, (float, int)):  # Key type is not supported.
             raise TypeError(f"Cannot convert type '{type(key)}' to date.")
+        else:  # Key type is derived from `float` or `int`.
+            dt = datetime.fromtimestamp(key, timezone.utc).date()
 
         # Automatically expand for `expand=True` cases.
         if self.expand and dt.year not in self.years:
