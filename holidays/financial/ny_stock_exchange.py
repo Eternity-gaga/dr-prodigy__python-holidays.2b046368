@@ -126,11 +126,6 @@ class NewYorkStockExchange(HolidayBase, ChristianHolidays, InternationalHolidays
         2018: (DEC, 5, "Day of Mourning for President George H.W. Bush"),
     }
 
-    def __init__(self, *args, **kwargs):
-        ChristianHolidays.__init__(self)
-        InternationalHolidays.__init__(self)
-        super().__init__(*args, **kwargs)
-
     def _add_observed_holiday(self, name: str, dt: date) -> None:
         if self._is_saturday(dt):
             dt += td(days=-1)
@@ -140,6 +135,11 @@ class NewYorkStockExchange(HolidayBase, ChristianHolidays, InternationalHolidays
             name = f"{name} (Observed)"
 
         self._add_holiday(name, dt)
+
+    def __init__(self, *args, **kwargs):
+        ChristianHolidays.__init__(self)
+        InternationalHolidays.__init__(self)
+        super().__init__(*args, **kwargs)
 
     def _populate(self, year):
         super()._populate(year)
