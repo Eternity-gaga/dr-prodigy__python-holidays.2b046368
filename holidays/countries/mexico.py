@@ -43,15 +43,6 @@ class Mexico(HolidayBase, ChristianHolidays, InternationalHolidays):
         self._add_new_years_day(tr("Año Nuevo"))
 
         if year >= 1917:
-            # Constitution Day.
-            self._add_holiday(
-                tr("Día de la Constitución"),
-                _get_nth_weekday_of_month(1, MON, FEB, year)
-                if year >= 2006
-                else date(year, FEB, 5),
-            )
-
-        if year >= 1917:
             # Benito Juárez's birthday.
             self._add_holiday(
                 tr("Natalicio de Benito Juárez"),
