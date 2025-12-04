@@ -93,7 +93,6 @@ class Australia(HolidayBase, ChristianHolidays, InternationalHolidays):
                 if self.subdiv == "NSW" and self._year <= 1945
                 else "Australia Day"
             )
-            jan_26 = self._add_holiday(name, JAN, 26)
             if self._year >= 1946:
                 self._add_observed(jan_26)
         elif self._year >= 1888 and self.subdiv != "SA":
