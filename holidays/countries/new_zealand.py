@@ -241,9 +241,10 @@ class NewZealand(HolidayBase, ChristianHolidays, InternationalHolidays):
         )
 
     def _add_subdiv_mbh_holidays(self):
+        """TODO: Implement this function"""
         self._add_holiday(
             "Marlborough Anniversary Day",
-            _get_nth_weekday_of_month(4, MON, OCT, self._year) + td(days=+7),
+            self._get_nearest_monday(NOV, 1),
         )
 
     def _add_subdiv_nsn_holidays(self):
