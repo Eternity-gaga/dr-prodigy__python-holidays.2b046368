@@ -19,7 +19,7 @@ from holidays.constants import JAN, FEB, MAR, MAY, JUN, AUG, OCT, DEC, MON
 from holidays.holiday_base import HolidayBase
 
 
-class Ireland(HolidayBase):
+class Ireland():
     """
     Official holidays in Ireland, as declared in the Citizen's Information
     bulletin:
