@@ -222,19 +222,30 @@ class EntityLoader:
         return self.entity
 
     @staticmethod
-    def _get_entity_codes(
-        container: RegistryDict,
-        entity_length: Union[int, Iterable[int]],
-        include_aliases: bool = True,
-    ) -> Iterable[str]:
-        entity_length = {entity_length} if isinstance(entity_length, int) else set(entity_length)
-        for entities in container.values():
-            for entity in entities:
-                if len(entity) in entity_length:
-                    yield entity
-                    # Assuming that the alpha-2 code goes first.
-                    if not include_aliases:
-                        break
+    def _get_entity_codes(container: RegistryDict, entity_length: Union[int,
+        Iterable[int]], include_aliases: bool=True) ->Iterable[str]:
+        """Return entity codes filtered by length and alias inclusion.
+
+        :param container:
+            The registry dictionary containing entity codes.
+        :param entity_length:
+            The required length(s) of the codes to return.
+        :param include_aliases:
+            Whether to include entity aliases (e.g. UK for GB).
+        :return:
+            An iterable of filtered entity codes.
+        """
+        lengths = {entity_length} if isinstance(entity_length, int) else set(entity_length)
+        codes = []
+    
+        for entity_codes in container.values():
+            codes_to_check = entity_codes if include_aliases else entity_codes[:1]
+            codes.extend(
+                code for code in codes_to_check
+                if len(code) in lengths
+            )
+    
+        return codes
 
     @staticmethod
     def get_country_codes(include_aliases: bool = True) -> Iterable[str]:
