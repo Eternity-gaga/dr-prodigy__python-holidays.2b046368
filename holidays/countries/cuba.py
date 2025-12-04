@@ -18,7 +18,7 @@ from holidays.holiday_base import HolidayBase
 from holidays.holiday_groups import ChristianHolidays, InternationalHolidays
 
 
-class Cuba(HolidayBase, ChristianHolidays, InternationalHolidays):
+class Cuba(HolidayBase, InternationalHolidays):
     """
     Overview: https://en.wikipedia.org/wiki/Public_holidays_in_Cuba
     1984 (DEC 28): https://bit.ly/3okNBbt
