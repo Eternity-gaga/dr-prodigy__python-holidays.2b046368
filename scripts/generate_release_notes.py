@@ -217,12 +217,6 @@ class ReleaseNotesGenerator:
                     messages.append("(keeping PR author as a sole contributor)")
                 print(" ".join(messages))
 
-            try:
-                self.add_pull_request(self.remote_repo.get_pull(pull_request_number))
-            # 3rd party contributions to forks.
-            except UnknownObjectException:
-                pass
-
     def print_release_notes(self):
         """Print generated release notes."""
         print("")
