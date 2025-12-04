@@ -433,15 +433,6 @@ class _ThaiLunisolar:
         start_date = self._get_start_date(year)
         if not start_date:
             return None
-
-        if year in _ThaiLunisolar.ATHIKAMAT_YEARS_GREGORIAN and not self.__is_khmer_calendar(
-            calendar
-        ):
-            delta_days = 250
-        elif year in _ThaiLunisolar.ATHIKAWAN_YEARS_GREGORIAN:
-            delta_days = 221
-        else:
-            delta_days = 220
         return start_date + td(days=delta_days)
 
     def khao_phansa_date(self, year: int, calendar=None) -> Optional[date]:
