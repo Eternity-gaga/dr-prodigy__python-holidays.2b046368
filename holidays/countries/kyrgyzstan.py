@@ -49,10 +49,6 @@ class Kyrgyzstan(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicH
         # Nooruz Mairamy.
         self._add_holiday("Nooruz Mairamy", MAR, 21)
 
-        if year >= 2016:
-            # Day of the People's April Revolution.
-            self._add_holiday("Day of the People's April Revolution", APR, 7)
-
         # International Workers' Day.
         self._add_labor_day("International Workers' Day")
 
