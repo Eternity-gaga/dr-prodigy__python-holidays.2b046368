@@ -119,9 +119,9 @@ class ReleaseNotesGenerator:
             elif re.findall(r"^Fix", pr):
                 weight = 40
             elif re.findall(r"^(Change|Improve|Optimize|Update|Upgrade)", pr):
-                weight = 50
-            else:
                 weight = 100
+            else:
+                weight = 50
 
             return (weight, pr)
 
