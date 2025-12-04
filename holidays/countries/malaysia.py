@@ -85,58 +85,6 @@ class Malaysia(
         "TRG",
     )
 
-    def __init__(self, *args, **kwargs) -> None:
-        """
-        An subclass of :py:class:`HolidayBase` representing public holidays in
-        Malaysia.
-
-        If ``subdiv`` for a state is not supplied, only nationwide holidays are
-        returned. The following ``subdiv`` state codes are used (ISO 3166-2
-        subdivision codes are not yet supported):
-
-        - JHR: Johor
-        - KDH: Kedah
-        - KTN: Kelantan
-        - MLK: Melaka
-        - NSN: Negeri Sembilan
-        - PHG: Pahang
-        - PRK: Perak
-        - PLS: Perlis
-        - PNG: Pulau Pinang
-        - SBH: Sabah
-        - SWK: Sarawak
-        - SGR: Selangor
-        - TRG: Terengganu
-        - KUL: FT Kuala Lumpur
-        - LBN: FT Labuan
-        - PJY: FT Putrajaya
-
-        Limitations:
-
-        - Prior to 2021: holidays are not accurate.
-        - 2027 and later: Thaipusam dates are are estimated, and so denoted.
-
-        Reference: `Wikipedia
-        <https://en.wikipedia.org/wiki/Public_holidays_in_Malaysia>`__
-
-        Country created by: `Eden <https://github.com/jusce17>`__
-
-        Country maintained by: `Mike Borsetti <https://github.com/mborsetti>`__
-
-        See parameters and usage in :py:class:`HolidayBase`.
-        """
-        BuddhistCalendarHolidays.__init__(
-            self, calendar=MalaysiaBuddhistCalendar(), show_estimated=True
-        )
-        ChineseCalendarHolidays.__init__(
-            self, calendar=MalaysiaChineseCalendar(), show_estimated=True
-        )
-        ChristianHolidays.__init__(self)
-        HinduCalendarHolidays.__init__(self, calendar=MalaysiaHinduCalendar())
-        InternationalHolidays.__init__(self)
-        IslamicHolidays.__init__(self, calendar=MalaysiaIslamicCalendar())
-        super().__init__(*args, **kwargs)
-
     def _populate(self, year):
         super()._populate(year)
         observed_dates = set()
@@ -429,6 +377,58 @@ class Malaysia(
 
             if year >= 2019:
                 self._add_christmas_eve("Christmas Eve")
+
+    def __init__(self, *args, **kwargs) -> None:
+        """
+        An subclass of :py:class:`HolidayBase` representing public holidays in
+        Malaysia.
+
+        If ``subdiv`` for a state is not supplied, only nationwide holidays are
+        returned. The following ``subdiv`` state codes are used (ISO 3166-2
+        subdivision codes are not yet supported):
+
+        - JHR: Johor
+        - KDH: Kedah
+        - KTN: Kelantan
+        - MLK: Melaka
+        - NSN: Negeri Sembilan
+        - PHG: Pahang
+        - PRK: Perak
+        - PLS: Perlis
+        - PNG: Pulau Pinang
+        - SBH: Sabah
+        - SWK: Sarawak
+        - SGR: Selangor
+        - TRG: Terengganu
+        - KUL: FT Kuala Lumpur
+        - LBN: FT Labuan
+        - PJY: FT Putrajaya
+
+        Limitations:
+
+        - Prior to 2021: holidays are not accurate.
+        - 2027 and later: Thaipusam dates are are estimated, and so denoted.
+
+        Reference: `Wikipedia
+        <https://en.wikipedia.org/wiki/Public_holidays_in_Malaysia>`__
+
+        Country created by: `Eden <https://github.com/jusce17>`__
+
+        Country maintained by: `Mike Borsetti <https://github.com/mborsetti>`__
+
+        See parameters and usage in :py:class:`HolidayBase`.
+        """
+        BuddhistCalendarHolidays.__init__(
+            self, calendar=MalaysiaBuddhistCalendar(), show_estimated=True
+        )
+        ChineseCalendarHolidays.__init__(
+            self, calendar=MalaysiaChineseCalendar(), show_estimated=True
+        )
+        ChristianHolidays.__init__(self)
+        HinduCalendarHolidays.__init__(self, calendar=MalaysiaHinduCalendar())
+        InternationalHolidays.__init__(self)
+        IslamicHolidays.__init__(self, calendar=MalaysiaIslamicCalendar())
+        super().__init__(*args, **kwargs)
 
 
 class MY(Malaysia):
