@@ -32,7 +32,7 @@ SpecialHoliday = Union[Tuple[int, int, str], Tuple[Tuple[int, int, str], ...]]
 gettext = gettext
 
 
-class HolidayBase(Dict[date, str]):
+class HolidayBase():
     """
     A dict-like object containing the holidays for a specific country (and
     province or state if so initiated); inherits the dict class (so behaves
