@@ -336,7 +336,7 @@ class Italy(HolidayBase, ChristianHolidays, InternationalHolidays):
         self._add_holiday("San Lorenzo", AUG, 10)
 
     def _add_subdiv_im_holidays(self):
-        self._add_holiday("San Leonardo da Porto Maurizio", NOV, 26)
+        self._add_holiday("San Leonardo", NOV, 6)
 
     def _add_subdiv_is_holidays(self):
         self._add_holiday("San Pietro Celestino", MAY, 19)
