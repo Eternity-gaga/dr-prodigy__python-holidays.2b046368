@@ -20,7 +20,7 @@ from holidays.helpers import _normalize_tuple
 from holidays.holiday_base import HolidayBase
 
 
-class Japan(HolidayBase):
+class Japan():
     """
     https://en.wikipedia.org/wiki/Public_holidays_in_Japan
     """
