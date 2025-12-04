@@ -141,11 +141,6 @@ class Argentina(HolidayBase, ChristianHolidays, InternationalHolidays):
         ),
     }
 
-    def __init__(self, *args, **kwargs):
-        ChristianHolidays.__init__(self)
-        InternationalHolidays.__init__(self)
-        super().__init__(*args, **kwargs)
-
     def _populate(self, year):
         def add_movable_holiday(dt: date, name: str) -> None:
             """
@@ -323,6 +318,11 @@ class Argentina(HolidayBase, ChristianHolidays, InternationalHolidays):
             self._add_holiday(name, NOV, 28)
         elif year >= 2010:
             add_movable_holiday(date(year, NOV, 20), name)
+
+    def __init__(self, *args, **kwargs):
+        ChristianHolidays.__init__(self)
+        InternationalHolidays.__init__(self)
+        super().__init__(*args, **kwargs)
 
 
 class AR(Argentina):
