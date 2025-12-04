@@ -180,32 +180,23 @@ class IslamicHolidays:
             self._islamic_calendar.hari_hol_johor_dates(self._year),
         )
 
-    def _add_islamic_calendar_holiday(
-        self,
-        name: str,
-        dates: Iterable[Tuple[date, bool]],
-        days_delta: int = 0,
-    ) -> Set[date]:
+    def _add_islamic_calendar_holiday(self, name: str, dates: Iterable[Tuple[
+        date, bool]], days_delta: int=0) ->Set[date]:
         """
         Add lunar calendar holiday.
 
         Appends customizable estimation label at the end of holiday name if
         holiday date is an estimation.
         """
-        added_dates = set()
-        estimated_label = getattr(self, "estimated_label", "%s* (*estimated)")
+        holiday_dates = set()
         for dt, is_estimated in dates:
-            if days_delta != 0:
-                dt += td(days=days_delta)
-
-            dt = self._add_holiday(
-                self.tr(estimated_label) % self.tr(name) if is_estimated else name,
-                dt,
-            )
-            if dt:
-                added_dates.add(dt)
-
-        return added_dates
+            adjusted_date = dt + td(days=days_delta)
+            holiday_name = name
+            if is_estimated:
+                holiday_name = f"{name} (estimated)"
+            self._add_holiday(holiday_name, adjusted_date)
+            holiday_dates.add(adjusted_date)
+        return holiday_dates
 
     def _add_islamic_new_year_day(self, name) -> Set[date]:
         """
