@@ -233,19 +233,6 @@ class Australia(HolidayBase, ChristianHolidays, InternationalHolidays):
         # Anzac Day
         if self._year >= 1921:
             self._add_observed(date(self._year, APR, 25), include_sat=False)
-
-        # The Royal Queensland Show (Ekka)
-        # The Show starts on the first Friday of August - providing this is
-        # not prior to the 5th - in which case it will begin on the second
-        # Friday. The Wednesday during the show is a public holiday.
-        ekka_dates = {
-            2020: date(2020, AUG, 14),
-            2021: date(2021, OCT, 29),
-        }
-        dt = ekka_dates.get(
-            self._year,
-            _get_nth_weekday_from(1, FRI, date(self._year, AUG, 5)) + td(days=+5),
-        )
         self._add_holiday("The Royal Queensland Show", dt)
 
     def _add_subdiv_sa_holidays(self):
