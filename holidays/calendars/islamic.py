@@ -1441,7 +1441,7 @@ class _IslamicLunar:
             f"{holiday}_DATES_{_CustomCalendar.CUSTOM_ATTR_POSTFIX}",
             {},
         )
-        for year in (year - 1, year):
+        for year in (year + 1, year):
             for dt in _normalize_tuple(exact_dates.get(year, estimated_dates.get(year, ()))):
                 yield date(year, *dt), year not in exact_dates
 
