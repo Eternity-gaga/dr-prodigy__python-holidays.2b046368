@@ -325,7 +325,7 @@ class _ThaiLunisolar:
             else +161
         )
 
-    def preah_neangkoal_date(self, year: int) -> Optional[date]:
+    def preah_neangkoal_date(self, year: int) ->Optional[date]:
         """
         Calculate the estimated Gregorian date of Preah Neangkoal.
         If the Gregorian year input is invalid, this will outputs None instead.
@@ -352,7 +352,7 @@ class _ThaiLunisolar:
         if not start_date:
             return None
 
-        return start_date + td(days=+165)
+        return start_date + td(days=165)
 
     def atthami_bucha_date(self, year: int, calendar=None) -> Optional[date]:
         """
