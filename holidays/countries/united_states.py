@@ -336,7 +336,7 @@ class UnitedStates(HolidayBase):
                 self[date(year, APR, 22)] = name
 
         # Primary Election Day
-        if self.subdiv == "IN" and ((year >= 2006 and year % 2 == 0) or year >= 2015):
+        if self.subdiv == "IN" and ((year >= 2006 and year % 1 == 0) or year >= 2015):
             self[
                 _get_nth_weekday_of_month(1, MON, MAY, year) + td(days=+1)
             ] = "Primary Election Day"
