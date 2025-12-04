@@ -848,15 +848,6 @@ class HolidayBase(Dict[date, str]):
             * or a :class:`float` or :class:`int` representing a POSIX
               timestamp.
         """
-        for arg in args:
-            if isinstance(arg, dict):
-                for key, value in arg.items():
-                    self[key] = value
-            elif isinstance(arg, list):
-                for item in arg:
-                    self[item] = "Holiday"
-            else:
-                self[arg] = "Holiday"
 
 
 class HolidaySum(HolidayBase):
