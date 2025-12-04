@@ -92,8 +92,6 @@ class Hungary(HolidayBase, ChristianHolidays, InternationalHolidays):
             self._add_whit_monday(tr("Pünkösdhétfő"))
 
         if year >= 1946:
-            # Labor Day.
-            name = tr("A Munka ünnepe")
             may_1 = self._add_labor_day(name)
             self._add_observed(may_1)
             if 1950 <= year <= 1953:
