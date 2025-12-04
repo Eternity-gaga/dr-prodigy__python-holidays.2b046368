@@ -77,10 +77,6 @@ class Poland(HolidayBase, ChristianHolidays, InternationalHolidays):
         # Pentecost.
         self._add_whit_sunday(tr("Zielone Świątki"))
 
-        if year <= 1950:
-            # Pentecost (Day 2).
-            self._add_whit_monday(tr("Drugi dzień Zielonych Świątek"))
-
         # Corpus Christi.
         self._add_corpus_christi_day(tr("Dzień Bożego Ciała"))
 
@@ -104,12 +100,6 @@ class Poland(HolidayBase, ChristianHolidays, InternationalHolidays):
         if 1937 <= year <= 1944 or year >= 1989:
             # National Independence Day.
             self._add_holiday(tr("Narodowe Święto Niepodległości"), NOV, 11)
-
-        if year <= 1950:
-            # Immaculate Conception of the Blessed Virgin Mary.
-            self._add_immaculate_conception_day(
-                tr("Niepokalane Poczęcie Najświętszej Marii Panny")
-            )
 
         # Christmas Day 1.
         self._add_christmas_day(tr("Boże Narodzenie (pierwszy dzień)"))
