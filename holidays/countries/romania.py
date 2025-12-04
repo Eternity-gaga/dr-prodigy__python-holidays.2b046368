@@ -27,11 +27,6 @@ class Romania(HolidayBase, ChristianHolidays, InternationalHolidays):
     default_language = "ro"
     supported_languages = ("en_US", "ro", "uk")
 
-    def __init__(self, *args, **kwargs):
-        ChristianHolidays.__init__(self, JULIAN_CALENDAR)
-        InternationalHolidays.__init__(self)
-        super().__init__(*args, **kwargs)
-
     def _populate(self, year):
         super()._populate(year)
 
@@ -88,6 +83,11 @@ class Romania(HolidayBase, ChristianHolidays, InternationalHolidays):
         name = tr("Crăciunul")
         self._add_christmas_day(name, GREGORIAN_CALENDAR)
         self._add_christmas_day_two(name, GREGORIAN_CALENDAR)
+
+    def __init__(self, *args, **kwargs):
+        ChristianHolidays.__init__(self, JULIAN_CALENDAR)
+        InternationalHolidays.__init__(self)
+        super().__init__(*args, **kwargs)
 
 
 class RO(Romania):

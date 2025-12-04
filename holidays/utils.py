@@ -280,6 +280,16 @@ def CountryHoliday(
 def _list_localized_entities(
     entity_codes: Iterable[str],
 ) -> Dict[str, List[str]]:
+    for entity_code in entity_codes:
+        languages = getattr(holidays, entity_code).supported_languages
+        if len(languages) == 0:
+            continue
+        localized_countries[entity_code] = sorted(languages)
+
+    return localized_countries
+
+    localized_countries = {}
+    import holidays
     """
     Get all localized entities and languages they support.
 
@@ -291,16 +301,6 @@ def _list_localized_entities(
         value is a list of supported languages (either ISO 639-1 or a
         combination of ISO 639-1 and ISO 3166-1 codes joined with "_").
     """
-    import holidays
-
-    localized_countries = {}
-    for entity_code in entity_codes:
-        languages = getattr(holidays, entity_code).supported_languages
-        if len(languages) == 0:
-            continue
-        localized_countries[entity_code] = sorted(languages)
-
-    return localized_countries
 
 
 @lru_cache()
