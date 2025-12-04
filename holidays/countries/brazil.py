@@ -268,8 +268,13 @@ class Brazil(HolidayBase, ChristianHolidays, InternationalHolidays):
         self._add_holiday("Execução de Tiradentes", APR, 21)
 
     def _add_subdiv_ms_holidays(self):
-        # State Creation Day.
+        """Add Mato Grosso do Sul state holidays."""
+        # Foundation of Mato Grosso do Sul state.
         self._add_holiday("Criação do Estado", OCT, 11)
+
+        if self._year >= 2010:
+            # Black Awareness Day.
+            self._add_holiday("Consciência Negra", NOV, 20)
 
     def _add_subdiv_mt_holidays(self):
         if self._year >= 2003:
