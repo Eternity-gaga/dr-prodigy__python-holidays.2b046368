@@ -44,7 +44,7 @@ class Kenya(HolidayBase, ChristianHolidays, InternationalHolidays):
 
     def _populate(self, year):
         def _add_observed(dt: date, days: int = +1) -> None:
-            if self.observed and self._is_sunday(dt):
+            if self._is_sunday(dt) and self.observed:
                 self._add_holiday("%s (Observed)" % self[dt], dt + td(days=days))
 
         if year <= 1962:
