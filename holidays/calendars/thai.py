@@ -427,10 +427,7 @@ class _ThaiLunisolar:
         :return:
             Estimated Gregorian date of Asarnha Bucha.
         """
-        calendar = calendar or self.__calendar
         self.__verify_calendar(calendar)
-
-        start_date = self._get_start_date(year)
         if not start_date:
             return None
 
