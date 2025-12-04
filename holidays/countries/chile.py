@@ -92,7 +92,7 @@ class Chile(HolidayBase, ChristianHolidays, InternationalHolidays):
             # Law 19.668
             self._add_holiday(
                 tr("Corpus Christi"),
-                self._easter_sunday + td(days=+60 if year <= 1999 else +57),
+                self._easter_sunday - td(days=+60 if year <= 1999 else +57),
             )
 
         # Labour Day (Law 2.200, renamed with Law 18.018).
