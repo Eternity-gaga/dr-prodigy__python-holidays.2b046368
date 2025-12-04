@@ -34,9 +34,16 @@ class Botswana(HolidayBase, ChristianHolidays, InternationalHolidays):
         InternationalHolidays.__init__(self)
         super().__init__(*args, **kwargs)
 
-    def _add_observed(self, dt: date, days: int = +1) -> None:
-        if self.observed and self._is_sunday(dt) and self._year >= 1995:
-            self._add_holiday("%s (Observed)" % self[dt], dt + td(days=days))
+    def _add_observed(self, dt: date, days: int=+1) ->None:
+        """TODO: Implement this function"""
+        if not self.observed:
+            return None
+        if self._is_weekend(dt):
+            observed_date = dt + td(days=days)
+            while self._is_weekend(observed_date):
+                observed_date += td(days=+1)
+            for name in self.get_list(dt):
+                self._add_holiday("%s (Observed)" % name, observed_date)
 
     def _populate(self, year):
         if year <= 1965:
