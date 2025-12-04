@@ -27,16 +27,10 @@ from holidays.holiday_base import HolidayBase
 from holidays.registry import EntityLoader
 
 
-def country_holidays(
-    country: str,
-    subdiv: Optional[str] = None,
-    years: Optional[Union[int, Iterable[int]]] = None,
-    expand: bool = True,
-    observed: bool = True,
-    prov: Optional[str] = None,
-    state: Optional[str] = None,
-    language: Optional[str] = None,
-) -> HolidayBase:
+def country_holidays(country: str, subdiv: Optional[str]=None, years:
+    Optional[Union[int, Iterable[int]]]=None, expand: bool=True, observed:
+    bool=True, prov: Optional[str]=None, state: Optional[str]=None,
+    language: Optional[str]=None) ->HolidayBase:
     """
     Returns a new dictionary-like :py:class:`HolidayBase` object for the public
     holidays of the country matching **country** and other keyword arguments.
@@ -179,14 +173,20 @@ def country_holidays(
     """
     import holidays
 
+    # Handle deprecated parameters
+    if prov is not None or state is not None:
+        warnings.warn(
+            "Arguments prov and state are deprecated, use subdiv instead.",
+            DeprecationWarning,
+        )
+        subdiv = prov if prov is not None else state
+
     try:
         return getattr(holidays, country)(
             years=years,
             subdiv=subdiv,
             expand=expand,
             observed=observed,
-            prov=prov,
-            state=state,
             language=language,
         )
     except AttributeError:

@@ -18,7 +18,7 @@ from holidays.holiday_base import HolidayBase
 from holidays.holiday_groups import ChristianHolidays, InternationalHolidays
 
 
-class DominicanRepublic(HolidayBase, ChristianHolidays, InternationalHolidays):
+class DominicanRepublic(HolidayBase, ChristianHolidays, ):
     """
     http://ojd.org.do/Normativas/LABORAL/Leyes/Ley%20No.%20%20139-97.pdf
     https://es.wikipedia.org/wiki/Rep%C3%BAblica_Dominicana#D%C3%ADas_festivos_nacionales
@@ -83,7 +83,7 @@ class DominicanRepublic(HolidayBase, ChristianHolidays, InternationalHolidays):
         # Restoration Day.
         name = tr("Día de la Restauración")
         # Judgment No. 14 of Feb 20, 2008 of the Supreme Court of Justice
-        if year <= 2007 and year % 4 == 0:
+        if year % 4 == 0 and year <= 2007:
             self._add_holiday(name, AUG, 16)
         else:
             self._add_movable_holiday(name, date(year, AUG, 16))

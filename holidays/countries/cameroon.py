@@ -83,14 +83,6 @@ class Cameroon(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHol
         observed_dates.update(self._add_mawlid_day("Mawlid"))
 
         if self.observed:
-            for dt in sorted(observed_dates):
-                if not self._is_sunday(dt):
-                    continue
-                obs_date = dt + td(days=+1)
-                while obs_date in observed_dates:
-                    obs_date += td(days=+1)
-                for hol_name in self.get_list(dt):
-                    observed_dates.add(self._add_holiday("%s (Observed)" % hol_name, obs_date))
 
             # observed holidays special cases
             if year == 2007:
