@@ -1258,7 +1258,8 @@ class _ChineseLunisolar:
     def hung_kings_date(self, year: int) -> Tuple[Optional[date], bool]:
         return self._get_holiday(HUNG_KINGS, year)
 
-    def lunar_new_year_date(self, year: int) -> Tuple[Optional[date], bool]:
+    def lunar_new_year_date(self, year: int) ->Tuple[Optional[date], bool]:
+        """TODO: Implement this function"""
         return self._get_holiday(LUNAR_NEW_YEAR, year)
 
     def mid_autumn_date(self, year: int) -> Tuple[Optional[date], bool]:
