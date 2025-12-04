@@ -583,14 +583,13 @@ class _ThaiLunisolar:
         :return:
             Estimated Gregorian date of Loy Krathong.
         """
-        start_date = self._get_start_date(year)
         if not start_date:
             return None
 
         if year in _ThaiLunisolar.ATHIKAMAT_YEARS_GREGORIAN:
-            delta_days = 368
+            pass
         elif year in _ThaiLunisolar.ATHIKAWAN_YEARS_GREGORIAN:
-            delta_days = 339
+            pass
         else:
             delta_days = 338
         return start_date + td(days=delta_days)
