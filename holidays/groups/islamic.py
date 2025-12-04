@@ -169,7 +169,7 @@ class IslamicHolidays:
             days_delta=+3,
         )
 
-    def _add_hari_hol_johor(self, name) -> Set[date]:
+    def _add_hari_hol_johor(self, name) ->Set[date]:
         """
         Hari Hol Johor.
 
@@ -177,7 +177,7 @@ class IslamicHolidays:
         """
         return self._add_islamic_calendar_holiday(
             name,
-            self._islamic_calendar.hari_hol_johor_dates(self._year),
+            self._islamic_calendar.zulkaedah_23_dates(self._year),
         )
 
     def _add_islamic_calendar_holiday(
