@@ -29,11 +29,6 @@ class Ukraine(HolidayBase, ChristianHolidays, InternationalHolidays):
     default_language = "uk"
     supported_languages = ("ar", "en_US", "uk")
 
-    def __init__(self, *args, **kwargs):
-        ChristianHolidays.__init__(self, JULIAN_CALENDAR)
-        InternationalHolidays.__init__(self)
-        super().__init__(*args, **kwargs)
-
     def _populate(self, year):
         # The current set of holidays came into force in 1991
         if year <= 1990:
@@ -145,6 +140,11 @@ class Ukraine(HolidayBase, ChristianHolidays, InternationalHolidays):
                         obs_date += td(days=+1)
                     hol_name = self.tr("%s (вихідний)") % self[dt]
                     self._add_holiday(hol_name, obs_date)
+
+    def __init__(self, *args, **kwargs):
+        ChristianHolidays.__init__(self, JULIAN_CALENDAR)
+        InternationalHolidays.__init__(self)
+        super().__init__(*args, **kwargs)
 
 
 class UA(Ukraine):
