@@ -151,9 +151,6 @@ class Spain(HolidayBase, ChristianHolidays, IslamicHolidays, InternationalHolida
         if self._year <= 2022:
             self._add_holy_thursday("Jueves Santo")
         self._add_holiday("Día de Castilla y Leon", APR, 23)
-        if self._year == 2022:
-            self._add_labor_day("Día del Trabajador")
-            self._add_christmas_day("Navidad")
 
     def _add_subdiv_cm_holidays(self):
         if self._year <= 2015 or 2020 <= self._year <= 2021:
