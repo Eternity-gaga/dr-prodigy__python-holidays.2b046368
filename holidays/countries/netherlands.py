@@ -28,11 +28,6 @@ class Netherlands(HolidayBase, ChristianHolidays, InternationalHolidays):
     default_language = "nl"
     supported_languages = ("en_US", "nl", "uk")
 
-    def __init__(self, *args, **kwargs):
-        ChristianHolidays.__init__(self)
-        InternationalHolidays.__init__(self)
-        super().__init__(*args, **kwargs)
-
     def _populate(self, year):
         super()._populate(year)
 
@@ -85,6 +80,11 @@ class Netherlands(HolidayBase, ChristianHolidays, InternationalHolidays):
 
         # Second Day of Christmas.
         self._add_christmas_day_two(tr("Tweede Kerstdag"))
+
+    def __init__(self, *args, **kwargs):
+        ChristianHolidays.__init__(self)
+        InternationalHolidays.__init__(self)
+        super().__init__(*args, **kwargs)
 
 
 class NL(Netherlands):
