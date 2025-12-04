@@ -167,30 +167,6 @@ class ReleaseNotesGenerator:
 
         This operation also populates a set of previous release commits.
         """
-        for pull_request in self.remote_repo.get_pulls(state="closed"):
-            # Stop getting pull requests after previous release tag.
-            if pull_request.title == self.latest_tag_name:
-                # Get previous release commits SHAs.
-                for commit in pull_request.get_commits():
-                    self.previous_commits.add(commit.sha)
-                break
-
-            # Skip closed unmerged PRs.
-            if not pull_request.merged:
-                continue
-
-            if pull_request.number in self.args.exclude:
-                if self.args.verbose:
-                    print(f"Excludeing PR #{pull_request.number} as requested")
-                continue
-
-            if self.args.verbose:
-                messages = [f"Fetching PR #{pull_request.number}"]
-                if pull_request.number in self.args.author_only:
-                    messages.append("(keeping PR author as a sole contributor)")
-                print(" ".join(messages))
-
-            self.add_pull_request(pull_request)
 
     def get_old_pull_requests(self):
         """Get PRs created before the latest release."""
