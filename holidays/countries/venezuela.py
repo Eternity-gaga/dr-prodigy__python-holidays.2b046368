@@ -25,11 +25,6 @@ class Venezuela(HolidayBase, ChristianHolidays, InternationalHolidays):
     default_language = "es"
     supported_languages = ("en_US", "es", "uk")
 
-    def __init__(self, *args, **kwargs) -> None:
-        ChristianHolidays.__init__(self)
-        InternationalHolidays.__init__(self)
-        super().__init__(*args, **kwargs)
-
     def _populate(self, year):
         super()._populate(year)
 
@@ -106,6 +101,11 @@ class Venezuela(HolidayBase, ChristianHolidays, InternationalHolidays):
 
         # New Year's Eve.
         self._add_new_years_eve(tr("Fiesta de Fin de Año"))
+
+    def __init__(self, *args, **kwargs) -> None:
+        ChristianHolidays.__init__(self)
+        InternationalHolidays.__init__(self)
+        super().__init__(*args, **kwargs)
 
 
 class VE(Venezuela):
