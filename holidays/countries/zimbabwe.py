@@ -82,7 +82,7 @@ class Zimbabwe(HolidayBase, ChristianHolidays, InternationalHolidays):
         self._add_holiday(
             # Defense Forces Day.
             "Defense Forces Day",
-            second_mon_of_august + td(days=+1),
+            td(days=+1) + second_mon_of_august,
         )
 
         # Unity Day.
