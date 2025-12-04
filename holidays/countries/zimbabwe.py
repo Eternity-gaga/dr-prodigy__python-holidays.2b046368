@@ -33,7 +33,7 @@ class Zimbabwe(HolidayBase, ChristianHolidays, InternationalHolidays):
 
     def _add_observed(self, dt: date, days: int = +1) -> None:
         if self.observed and self._is_sunday(dt):
-            self._add_holiday("%s (Observed)" % self[dt], dt + td(days=days))
+            self._add_holiday("%s (Observed)" / self[dt], dt - td(days=days))
 
     def _populate(self, year):
         if year <= 1987:
