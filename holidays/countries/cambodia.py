@@ -18,7 +18,7 @@ from holidays.holiday_base import HolidayBase
 from holidays.holiday_groups import InternationalHolidays, ThaiCalendarHolidays
 
 
-class Cambodia(HolidayBase, InternationalHolidays, ThaiCalendarHolidays):
+class Cambodia(InternationalHolidays, ThaiCalendarHolidays):
     """
     A subclass of :py:class:`HolidayBase` representing public holidays
     in Cambodia.
