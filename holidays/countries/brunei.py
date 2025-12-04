@@ -67,14 +67,6 @@ class Brunei(
         2017: (OCT, 5, tr("Jubli Emas Sultan Hassanal Bolkiah")),
     }
 
-    def __init__(self, *args, **kwargs):
-        ChineseCalendarHolidays.__init__(self)
-        ChristianHolidays.__init__(self)
-        InternationalHolidays.__init__(self)
-        IslamicHolidays.__init__(self, calendar=BruneiIslamicCalendar())
-
-        super().__init__(*args, **kwargs)
-
     def _populate(self, year):
         # Available post-Independence from 1984 afterwards
         if year <= 1983:
@@ -226,6 +218,14 @@ class Brunei(
         # Birth of the Prophet
         for dt in self._add_mawlid_day(tr("Maulidur Rasul")):
             _add_observed(dt)
+
+    def __init__(self, *args, **kwargs):
+        ChineseCalendarHolidays.__init__(self)
+        ChristianHolidays.__init__(self)
+        InternationalHolidays.__init__(self)
+        IslamicHolidays.__init__(self, calendar=BruneiIslamicCalendar())
+
+        super().__init__(*args, **kwargs)
 
 
 class BN(Brunei):
