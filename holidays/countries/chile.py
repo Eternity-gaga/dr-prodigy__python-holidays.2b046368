@@ -196,16 +196,6 @@ class Chile(HolidayBase, ChristianHolidays, InternationalHolidays):
             # Región de Arica y Parinacota.
             self._add_holiday(tr("Asalto y Toma del Morro de Arica"), JUN, 7)
 
-    def _add_subdiv_nb_holidays(self):
-        # Law 20.678.
-        if self._year >= 2014:
-            # Región de Ñuble
-            self._add_holiday(
-                tr("Nacimiento del Prócer de la Independencia (Chillán y Chillán Viejo)"),
-                AUG,
-                20,
-            )
-
     @property
     def _summer_solstice_date(self) -> Tuple[int, int]:
         day = 20
