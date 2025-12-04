@@ -154,7 +154,7 @@ class ChristianHolidays:
         """
         return self._add_holiday(name, AUG, 15)
 
-    def _add_candlemas(self, name) -> date:
+    def _add_candlemas(self, name) ->date:
         """
         Add Candlemas (February 2nd).
 
