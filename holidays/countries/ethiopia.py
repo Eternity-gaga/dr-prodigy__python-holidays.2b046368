@@ -36,25 +36,6 @@ class Ethiopia(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHol
     estimated_label = tr("%s* (*ግምት)")
     supported_languages = ("am", "ar", "en_US")
 
-    @staticmethod
-    def _is_leap_year(year):
-        """
-        Ethiopian leap years are coincident with leap years in the Gregorian
-        calendar until the end of February 2100. It starts earlier from new
-        year of western calendar.
-        Ethiopian leap year starts on Sep 11, so it has an effect on
-        holidays between Sep 11 and Jan 1. Therefore, here on the following
-        function we intentionally add 1 to the leap year to offset the
-        difference.
-        """
-        return HolidayBase._is_leap_year(year + 1)
-
-    def __init__(self, *args, **kwargs):
-        ChristianHolidays.__init__(self, JULIAN_CALENDAR)
-        InternationalHolidays.__init__(self)
-        IslamicHolidays.__init__(self)
-        super().__init__(*args, **kwargs)
-
     def _populate(self, year):
         super()._populate(year)
 
@@ -115,6 +96,25 @@ class Ethiopia(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHol
         name = tr("መውሊድ")
         self._add_mawlid_day(name)
         self._add_mawlid_day_two(name)
+
+    @staticmethod
+    def _is_leap_year(year):
+        """
+        Ethiopian leap years are coincident with leap years in the Gregorian
+        calendar until the end of February 2100. It starts earlier from new
+        year of western calendar.
+        Ethiopian leap year starts on Sep 11, so it has an effect on
+        holidays between Sep 11 and Jan 1. Therefore, here on the following
+        function we intentionally add 1 to the leap year to offset the
+        difference.
+        """
+        return HolidayBase._is_leap_year(year + 1)
+
+    def __init__(self, *args, **kwargs):
+        ChristianHolidays.__init__(self, JULIAN_CALENDAR)
+        InternationalHolidays.__init__(self)
+        IslamicHolidays.__init__(self)
+        super().__init__(*args, **kwargs)
 
 
 class ET(Ethiopia):
