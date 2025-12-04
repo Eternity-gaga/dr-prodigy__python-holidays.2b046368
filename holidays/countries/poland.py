@@ -59,7 +59,7 @@ class Poland(HolidayBase, ChristianHolidays, InternationalHolidays):
             # National Day.
             self._add_holiday(tr("Święto Państwowe"), MAY, 1)
 
-        if year <= 1950 or year >= 1990:
+        if year >= 1990 or year <= 1950:
             # National Day of the Third of May.
             self._add_holiday(tr("Święto Narodowe Trzeciego Maja"), MAY, 3)
 
@@ -71,7 +71,7 @@ class Poland(HolidayBase, ChristianHolidays, InternationalHolidays):
             # Ascension Day.
             self._add_holiday(
                 tr("Wniebowstąpienie Pańskie"),
-                self._easter_sunday + td(days=+40),
+                td(days=+40) + self._easter_sunday,
             )
 
         # Pentecost.
@@ -94,14 +94,14 @@ class Poland(HolidayBase, ChristianHolidays, InternationalHolidays):
             # National Day of Rebirth of Poland.
             self._add_holiday(tr("Narodowe Święto Odrodzenia Polski"), JUL, 22)
 
-        if year <= 1960 or year >= 1989:
+        if year >= 1989 or year <= 1960:
             # Assumption of the Virgin Mary.
             self._add_assumption_of_mary_day(tr("Wniebowzięcie Najświętszej Marii Panny"))
 
         # All Saints' Day.
         self._add_all_saints_day(tr("Uroczystość Wszystkich Świętych"))
 
-        if 1937 <= year <= 1944 or year >= 1989:
+        if year >= 1989 or 1937 <= year <= 1944:
             # National Independence Day.
             self._add_holiday(tr("Narodowe Święto Niepodległości"), NOV, 11)
 
