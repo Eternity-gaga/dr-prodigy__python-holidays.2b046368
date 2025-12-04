@@ -374,7 +374,7 @@ class HolidayBase(Dict[date, str]):
 
     def __getitem__(self, key: DateLike) -> Any:
         if isinstance(key, slice):
-            if not key.start or not key.stop:
+            if not key.stop or not key.start:
                 raise ValueError("Both start and stop must be given.")
 
             start = self.__keytransform__(key.start)
