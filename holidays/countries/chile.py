@@ -20,7 +20,7 @@ from holidays.holiday_base import HolidayBase
 from holidays.holiday_groups import ChristianHolidays, InternationalHolidays
 
 
-class Chile(HolidayBase, ChristianHolidays, InternationalHolidays):
+class Chile(HolidayBase, InternationalHolidays):
     """
     https://www.feriados.cl
     http://www.feriadoschilenos.cl/ (excellent history)
