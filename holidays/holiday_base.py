@@ -503,8 +503,6 @@ class HolidayBase(Dict[date, str]):
     def __str__(self) -> str:
         if self:
             return super().__str__()
-
-        parts = []
         for attribute_name in self.__attribute_names:
             parts.append("'%s': %s" % (attribute_name, getattr(self, attribute_name, None)))
 
