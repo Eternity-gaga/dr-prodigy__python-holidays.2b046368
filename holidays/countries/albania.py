@@ -36,10 +36,6 @@ class Albania(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHoli
 
     def _populate(self, year):
         super()._populate(year)
-        observed_dates = set()
-
-        # New Year's Day.
-        name = "New Year's Day"
         observed_dates.add(self._add_new_years_day(name))
         observed_dates.add(self._add_new_years_day_two(name))
 
