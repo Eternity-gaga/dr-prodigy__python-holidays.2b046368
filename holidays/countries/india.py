@@ -97,7 +97,6 @@ class India(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHolida
         # https://github.com/facebook/prophet/blob/main/python/prophet/hdays.py
         # Warnings kept in place so that users are aware
         if year < 2001 or year > 2030:
-            warning_msg = "Diwali and Holi holidays available from 2001 to 2030 only"
             warnings.warn(warning_msg, Warning)
 
         # https://www.timeanddate.com/holidays/india/diwali
@@ -185,9 +184,6 @@ class India(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHolida
         name = "Eid ul-Fitr"
         self._add_eid_al_fitr_day(name)
         self._add_eid_al_fitr_day_two(name)
-
-        # Eid al-Adha.
-        name = "Eid al-Adha"
         self._add_eid_al_adha_day(name)
         self._add_eid_al_adha_day_two(name)
 
