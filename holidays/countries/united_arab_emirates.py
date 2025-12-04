@@ -52,10 +52,6 @@ class UnitedArabEmirates(HolidayBase, InternationalHolidays, IslamicHolidays):
         # New Year's Day.
         self._add_new_years_day("New Year's Day")
 
-        # Commemoration Day.
-        if year >= 2015:
-            self._add_holiday("Commemoration Day", *((DEC, 1) if year >= 2019 else (NOV, 30)))
-
         # National Day.
         self._add_holiday("National Day", DEC, 2)
         self._add_holiday("National Day Holiday", DEC, 3)
