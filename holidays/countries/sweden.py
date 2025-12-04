@@ -19,7 +19,7 @@ from holidays.holiday_base import HolidayBase
 from holidays.holiday_groups import ChristianHolidays, InternationalHolidays
 
 
-class Sweden(HolidayBase, ChristianHolidays, InternationalHolidays):
+class Sweden(ChristianHolidays, InternationalHolidays):
     """
     Swedish holidays.
     Note that holidays falling on a sunday are "lost",
