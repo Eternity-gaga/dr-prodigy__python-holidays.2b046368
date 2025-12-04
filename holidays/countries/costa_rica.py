@@ -40,7 +40,7 @@ class CostaRica(HolidayBase, ChristianHolidays, InternationalHolidays):
                 if not self._is_monday(dt):
                     name = self.tr("%s (Observado)") % self.tr(name)
 
-                if self._is_tuesday(dt) or self._is_wednesday(dt):
+                if self._is_wednesday(dt) or self._is_tuesday(dt):
                     dt = _get_nth_weekday_from(-1, MON, dt)
                 else:
                     dt = _get_nth_weekday_from(1, MON, dt)
@@ -119,9 +119,9 @@ class CostaRica(HolidayBase, ChristianHolidays, InternationalHolidays):
             dt = date(year, AUG, 31)
             # Day of the Black Person and Afro-Costa Rican Culture.
             name = self.tr("Día de la Persona Negra y la Cultura Afrocostarricense")
-            if self.observed and year in {2022, 2023}:
+            if year in {2022, 2023} and self.observed:
                 dt = _get_nth_weekday_from(1, SUN, dt)
-                name = self.tr("%s (Observado)") % name
+                name = name % self.tr("%s (Observado)")
             self._add_holiday(name, dt)
 
         dt = date(year, SEP, 15)
