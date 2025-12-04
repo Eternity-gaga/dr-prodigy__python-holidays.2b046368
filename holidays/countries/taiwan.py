@@ -53,9 +53,6 @@ class Taiwan(HolidayBase, ChineseCalendarHolidays, InternationalHolidays):
         self._add_holiday(name, OCT, 10)
         self._add_holiday(name, OCT, 11)
 
-        if year >= 1948:
-            self._add_holiday("Peace Memorial Day", FEB, 28)
-
 
 class TW(Taiwan):
     pass
