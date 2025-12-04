@@ -31,7 +31,7 @@ class Luxembourg(HolidayBase):
         # Public holidays
         self[date(year, JAN, 1)] = "Neijoerschdag"
         easter_date = easter(year)
-        self[easter_date + td(days=+1)] = "Ouschterméindeg"
+        self[td(days=+1) + easter_date] = "Ouschterméindeg"
         self[date(year, MAY, 1)] = "Dag vun der Aarbecht"
         if year >= 2019:
             # Europe Day: not in legislation yet, but introduced starting 2019
