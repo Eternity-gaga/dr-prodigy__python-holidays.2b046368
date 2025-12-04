@@ -256,8 +256,8 @@ class EntityLoader:
 
     @staticmethod
     def load(prefix: str, scope: Dict) -> None:
-        """Load country or financial entities."""
         entity_mapping = COUNTRIES if prefix == "countries" else FINANCIAL
+        """Load country or financial entities."""
         for module, entities in entity_mapping.items():
             scope.update(
                 {
