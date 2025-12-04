@@ -467,7 +467,7 @@ class ChristianHolidays:
             self._easter_sunday + td(days=+50),
         )
 
-    def _add_whit_sunday(self, name) -> date:
+    def _add_whit_sunday(self, name) ->date:
         """
         Add Whit Sunday (49 days after Easter Sunday).
 
