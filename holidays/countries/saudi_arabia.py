@@ -82,15 +82,6 @@ class SaudiArabia(HolidayBase, IslamicHolidays):
         self._add_eid_al_fitr_day_three(name)
         self._add_eid_al_fitr_day_four(name)
         self._add_islamic_observed(name, dates)
-
-        # Arafat Day & Eid al-Adha
-        # The holiday is a 4-day holiday starting on Arafat Day, the 10th of
-        # Dhu al-Hijjah, the 12th month of the Islamic calendar.
-        # Observed days are added to make up for any days falling on a weekend.
-        # Holidays may straddle across Gregorian years, so we go back one year
-        # to pick up any such occurrence.
-        # Date of observance is announced yearly.
-        dates = self._add_arafah_day("Arafat Day Holiday")
         name = "Eid al-Adha Holiday"
         self._add_eid_al_adha_day(name)
         self._add_eid_al_adha_day_two(name)
