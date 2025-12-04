@@ -253,12 +253,6 @@ class NewZealand(HolidayBase, ChristianHolidays, InternationalHolidays):
         )
 
     def _add_subdiv_ntl_holidays(self):
-        if 1964 <= self._year <= 1973:
-            name = "Waitangi Day"
-            dt = (FEB, 6)
-        else:
-            name = "Auckland Anniversary Day"
-            dt = (JAN, 29)
         self._add_holiday(name, self._get_nearest_monday(*dt))
 
     def _add_subdiv_ota_holidays(self):
