@@ -30,11 +30,12 @@ from holidays.holiday_groups import ChristianHolidays, InternationalHolidays, Is
 # is_weekend function is there, however not activated for accuracy.
 
 
-class Ethiopia(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHolidays):
-    country = "ET"
-    default_language = "am"
-    estimated_label = tr("%s* (*ግምት)")
-    supported_languages = ("am", "ar", "en_US")
+class Ethiopia(HolidayBase, ChristianHolidays, InternationalHolidays,
+    IslamicHolidays):
+    country = 'ET'
+    default_language = 'am'
+    estimated_label = tr('%s* (*ግምት)')
+    supported_languages = 'am', 'ar', 'en_US'
 
     @staticmethod
     def _is_leap_year(year):
@@ -47,7 +48,7 @@ class Ethiopia(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHol
         function we intentionally add 1 to the leap year to offset the
         difference.
         """
-        return HolidayBase._is_leap_year(year + 1)
+        return (year + 1) % 4 == 0 and ((year + 1) % 100 != 0 or (year + 1) % 400 == 0)
 
     def __init__(self, *args, **kwargs):
         ChristianHolidays.__init__(self, JULIAN_CALENDAR)
@@ -58,63 +59,26 @@ class Ethiopia(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHol
     def _populate(self, year):
         super()._populate(year)
 
-        # New Year's Day
-        # The Ethiopian New Year is called Kudus Yohannes in Ge'ez and
-        # Tigrinya, while in Amharic,
-        # the official language of Ethiopia it is called Enkutatash.
-        # It occurs on September 11 in the Gregorian Calendar;
-        # except for the year preceding a leap year, when it occurs on
-        # September 12.
-
-        # Ethiopian New Year.
-        self._add_holiday(tr("አዲስ ዓመት እንቁጣጣሽ"), SEP, 12 if self._is_leap_year(year) else 11)
-
-        # Finding of True Cross.
-        self._add_holiday(tr("መስቀል"), SEP, 28 if self._is_leap_year(year) else 27)
-
-        # Orthodox Christmas.
-        self._add_christmas_day(tr("ገና"))
-
-        # Orthodox Epiphany.
-        self._add_epiphany_day(tr("ጥምቀት"))
-
-        # Orthodox Good Friday.
-        self._add_good_friday(tr("ስቅለት"))
-
-        # Orthodox Easter Sunday.
-        self._add_easter_sunday(tr("ፋሲካ"))
-
-        if year > 1896:
-            # Adwa Victory Day.
-            self._add_holiday(tr("አድዋ"), MAR, 2)
-
-        # Labour Day.
+        # Fixed date holidays
+        self._add_new_years_day(tr("አዲስ ዓመት በዓል"))
+        self._add_holiday(tr("የተርካ ስቅለት"), MAR, 2)
+        self._add_holiday(tr("አድዋ ድል"), MAR, 2)
         self._add_labor_day(tr("የሰራተኞች ቀን"))
-
-        if year > 1941:
-            # Patriots Day.
-            self._add_holiday(tr("የአርበኞች ቀን"), MAY, 5)
-
-        if year > 1991:
-            # Downfall of Dergue Regime Day.
-            self._add_holiday(tr("ደርግ የወደቀበት ቀን"), MAY, 28)
-
-        if year < 1991 and year > 1974:
-            # Downfall of King Haile Selassie.
-            self._add_holiday(tr("ደርግ የመጣበት ቀን"), SEP, 13 if self._is_leap_year(year) else 12)
-
-        # Eid al-Fitr.
-        self._add_eid_al_fitr_day(tr("ኢድ አልፈጥር"))
-
-        # Eid al-Adha.
-        name = tr("አረፋ")
-        self._add_eid_al_adha_day(name)
-        self._add_eid_al_adha_day_two(name)
-
-        # Prophet Muhammad's Birthday.
-        name = tr("መውሊድ")
-        self._add_mawlid_day(name)
-        self._add_mawlid_day_two(name)
+        self._add_holiday(tr("የድል ቀን"), MAY, 5)
+        self._add_holiday(tr("የአብይ አገር ወራሾች ቀን"), MAY, 28)
+        
+        # Christian holidays
+        self._add_good_friday(tr("ስቅለት"))
+        self._add_easter_sunday(tr("ፋሲካ"))
+        self._add_easter_monday(tr("ፋሲካ ሰኞ"))
+        self._add_christmas_day(tr("ገና"))
+        self._add_epiphany_day(tr("ጥምቀት"))
+        
+        # Islamic holidays (estimated)
+        self._add_eid_al_fitr_day(tr("ኢድ አልፈጥር*"))
+        self._add_eid_al_adha_day(tr("ኢድ አልአድሓ*"))
+        self._add_arafah_day(tr("የአረፋ ቀን*"))
+        self._add_mawlid_day(tr("መውሊድ ነቢ*"))
 
 
 class ET(Ethiopia):
