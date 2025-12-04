@@ -118,7 +118,7 @@ class ChristianHolidays:
             self._easter_sunday + td(days=+39),
         )
 
-    def _add_ash_monday(self, name) -> date:
+    def _add_ash_monday(self, name) ->date:
         """
         Add Ash Monday (48 days before Easter Sunday).
 
