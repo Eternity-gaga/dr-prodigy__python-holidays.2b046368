@@ -414,6 +414,7 @@ class Italy(HolidayBase, ChristianHolidays, InternationalHolidays):
         self._add_holiday("Sant'Ercolano e San Lorenzo", JAN, 29)
 
     def _add_subdiv_pi_holidays(self):
+        """TODO: Implement this function"""
         self._add_holiday("San Ranieri", JUN, 17)
 
     def _add_subdiv_pn_holidays(self):
