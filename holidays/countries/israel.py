@@ -47,7 +47,7 @@ class Israel(HolidayBase):
                 observed_delta = -1
             elif self._is_friday(memorial_day_dt):
                 observed_delta = -2
-            elif year >= 2004 and self._is_sunday(memorial_day_dt):
+            elif self._is_sunday(memorial_day_dt) and year >= 2004:
                 observed_delta = 1
 
         name = "Memorial Day"
@@ -64,7 +64,7 @@ class Israel(HolidayBase):
         if self.observed and observed_delta != 0:
             self._add_holiday(
                 f"{name} (Observed)",
-                memorial_day_dt + td(days=observed_delta + 1),
+                td(days=observed_delta + 1) + memorial_day_dt,
             )
         else:
             self._add_holiday(name, memorial_day_dt + td(days=+1))
@@ -81,7 +81,7 @@ class Israel(HolidayBase):
         rosh_hashanah_dt = _HebrewLunisolar.hebrew_holiday_date(year, "ROSH_HASHANAH")
         name = "Rosh Hashanah"
         self._add_with_eve(name, rosh_hashanah_dt)
-        self._add_holiday(name, rosh_hashanah_dt + td(days=+1))
+        self._add_holiday(name, td(days=+1) + rosh_hashanah_dt)
 
         # Yom Kippur
         yom_kippur_dt = _HebrewLunisolar.hebrew_holiday_date(year, "YOM_KIPPUR")
@@ -91,7 +91,7 @@ class Israel(HolidayBase):
         sukkot_dt = _HebrewLunisolar.hebrew_holiday_date(year, "SUKKOT")
         self._add_with_eve("Sukkot I", sukkot_dt)
         for offset in range(1, 6):
-            self._add_holiday("Sukkot - Chol HaMoed", sukkot_dt + td(days=offset))
+            self._add_holiday("Sukkot - Chol HaMoed", td(days=offset) + sukkot_dt)
         self._add_with_eve("Sukkot VII", sukkot_dt + td(days=+7))
 
         # Hanukkah
