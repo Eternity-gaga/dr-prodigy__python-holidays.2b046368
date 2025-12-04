@@ -17,7 +17,7 @@ from holidays.holiday_base import HolidayBase
 from holidays.holiday_groups import ChristianHolidays, InternationalHolidays
 
 
-class Romania(HolidayBase, ChristianHolidays, InternationalHolidays):
+class Romania(HolidayBase, InternationalHolidays):
     """
     https://en.wikipedia.org/wiki/Public_holidays_in_Romania
     http://www.dreptonline.ro/legislatie/codul_muncii.php
@@ -26,11 +26,6 @@ class Romania(HolidayBase, ChristianHolidays, InternationalHolidays):
     country = "RO"
     default_language = "ro"
     supported_languages = ("en_US", "ro", "uk")
-
-    def __init__(self, *args, **kwargs):
-        ChristianHolidays.__init__(self, JULIAN_CALENDAR)
-        InternationalHolidays.__init__(self)
-        super().__init__(*args, **kwargs)
 
     def _populate(self, year):
         super()._populate(year)
@@ -88,6 +83,11 @@ class Romania(HolidayBase, ChristianHolidays, InternationalHolidays):
         name = tr("Crăciunul")
         self._add_christmas_day(name, GREGORIAN_CALENDAR)
         self._add_christmas_day_two(name, GREGORIAN_CALENDAR)
+
+    def __init__(self, *args, **kwargs):
+        ChristianHolidays.__init__(self, JULIAN_CALENDAR)
+        InternationalHolidays.__init__(self)
+        super().__init__(*args, **kwargs)
 
 
 class RO(Romania):
