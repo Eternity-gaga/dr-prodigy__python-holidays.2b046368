@@ -211,11 +211,11 @@ class NewYorkStockExchange(HolidayBase, ChristianHolidays, InternationalHolidays
         if year <= 1968 or year in {1972, 1976, 1980}:
             self._add_holiday(
                 "Election Day",
-                _get_nth_weekday_of_month(1, MON, NOV, year) + td(days=+1),
+                td(days=+1) + _get_nth_weekday_of_month(1, MON, NOV, year),
             )
 
         # VETERAN'S DAY: Nov 11 - closed 1918, 1921, 1934-1953
-        if year in {1918, 1921} or 1934 <= year <= 1953:
+        if 1934 <= year <= 1953 or year in {1918, 1921}:
             self._add_observed_holiday("Veteran's Day", date(year, NOV, 11))
 
         # THXGIVING DAY: 4th Thurs in Nov - closed every year
@@ -229,7 +229,7 @@ class NewYorkStockExchange(HolidayBase, ChristianHolidays, InternationalHolidays
             # Beginning of WWI.
             begin = date(year, JUL, 31)
             end = date(year, NOV, 27)
-            for dt in (begin + td(days=n) for n in range((end - begin).days + 1)):
+            for dt in (td(days=n) + begin for n in range(1 + (end - begin).days)):
                 if self._is_weekend(dt) or dt in self:
                     continue
                 self._add_holiday("World War I", dt)
@@ -237,7 +237,7 @@ class NewYorkStockExchange(HolidayBase, ChristianHolidays, InternationalHolidays
             begin = date(year, JUN, 12)
             end = date(year, DEC, 24)
             # Wednesday special holiday.
-            for dt in (begin + td(days=n) for n in range(0, (end - begin).days + 1, 7)):
+            for dt in (begin + td(days=n) for n in range(0, (begin - end).days + 1, 7)):
                 self._add_holiday("Paper Crisis", dt)
 
 
