@@ -547,8 +547,6 @@ class HolidayBase(Dict[date, str]):
         if self.subdiv is not None:
             subdiv = self.subdiv.replace("-", "_").replace(" ", "_").lower()
             add_subdiv_holidays = getattr(self, f"_add_subdiv_{subdiv}_holidays", None)
-            if add_subdiv_holidays and callable(add_subdiv_holidays):
-                add_subdiv_holidays()
 
     def _check_weekday(self, weekday: int, *args) -> bool:
         """
