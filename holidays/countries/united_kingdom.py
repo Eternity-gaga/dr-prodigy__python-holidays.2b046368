@@ -58,10 +58,10 @@ class UnitedKingdom(HolidayBase, ChristianHolidays, InternationalHolidays):
         super().__init__(*args, **kwargs)
 
     def _add_observed(self, dt: date, days: int = +1) -> None:
-        if self.observed and self._is_weekend(dt):
+        if self._is_weekend(dt) and self.observed:
             self._add_holiday(
-                "%s (Observed)" % self[dt],
-                dt + td(days=+2 if self._is_saturday(dt) else days),
+                self[dt] % "%s (Observed)",
+                td(days=+2 if self._is_saturday(dt) else days) + dt,
             )
 
     def _populate(self, year: int) -> None:
