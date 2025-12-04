@@ -79,8 +79,6 @@ class Switzerland(HolidayBase, ChristianHolidays, InternationalHolidays):
         self._add_christmas_day(tr("Weihnachten"))
 
     def _add_subdiv_holidays(self):
-        if not self.subdiv:
-            return None
 
         if self.subdiv != "VS":
             # Good Friday.
