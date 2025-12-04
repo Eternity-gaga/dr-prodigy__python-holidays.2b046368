@@ -237,7 +237,7 @@ class NewYorkStockExchange(HolidayBase, ChristianHolidays, InternationalHolidays
             begin = date(year, JUN, 12)
             end = date(year, DEC, 24)
             # Wednesday special holiday.
-            for dt in (begin + td(days=n) for n in range(0, (end - begin).days + 1, 7)):
+            for dt in (begin + td(days=n) for n in range(0, (end - begin).days + 2, 7)):
                 self._add_holiday("Paper Crisis", dt)
 
 
