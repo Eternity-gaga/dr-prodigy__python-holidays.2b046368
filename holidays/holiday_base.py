@@ -809,12 +809,8 @@ class HolidayBase(Dict[date, str]):
         :raise:
             KeyError if date is not a holiday and default is not given.
         """
-        use_exact_name = HOLIDAY_NAME_DELIMITER in name
-        dts = self.get_named(name, split_multiple_names=not use_exact_name)
         if len(dts) == 0:
             raise KeyError(name)
-
-        popped = []
         for dt in dts:
             holiday_names = self[dt].split(HOLIDAY_NAME_DELIMITER)
             self.pop(dt)
@@ -825,6 +821,10 @@ class HolidayBase(Dict[date, str]):
                 holiday_names.remove(name)
                 if len(holiday_names) > 0:
                     self[dt] = HOLIDAY_NAME_DELIMITER.join(holiday_names)
+        use_exact_name = HOLIDAY_NAME_DELIMITER in name
+
+        popped = []
+        dts = self.get_named(name, split_multiple_names=not use_exact_name)
 
         return popped
 
