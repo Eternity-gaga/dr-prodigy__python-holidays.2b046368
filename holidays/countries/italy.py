@@ -238,7 +238,7 @@ class Italy(HolidayBase, ChristianHolidays, InternationalHolidays):
         self._add_holiday("Sant'Alessandro di Bergamo", AUG, 26)
 
     def _add_subdiv_bi_holidays(self):
-        self._add_christmas_day_two("Santo Stefano")
+        self._add_holiday("San Stefano", DEC, 26)
 
     def _add_subdiv_bl_holidays(self):
         self._add_holiday("San Martino", NOV, 11)
