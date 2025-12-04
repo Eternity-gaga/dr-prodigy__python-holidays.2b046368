@@ -188,54 +188,114 @@ class _ThaiLunisolar:
         self.__verify_calendar(calendar)
         self.__calendar = calendar
 
-    @staticmethod
-    def __is_khmer_calendar(calendar):
+    def asarnha_bucha_date(self, year: int, calendar=None) -> Optional[date]:
         """
-        Return True if `calendar` is Khmer calendar.
-        Return False otherwise.
-        """
-        return calendar == KHMER_CALENDAR
+        Calculate the estimated Gregorian date of Asarnha Bucha.
+        If the Gregorian year input is invalid, this will outputs None instead.
 
-    @staticmethod
-    def __verify_calendar(calendar):
-        """
-        Verify calendar type.
-        """
-        if calendar not in {KHMER_CALENDAR, THAI_CALENDAR}:
-            raise ValueError(
-                f"Unknown calendar name: {calendar}. Use `KHMER_CALENDAR` or `THAI_CALENDAR`."
-            )
+        Also known as "Asalha Puja". This concides with
+        the 15th Waxing Day of Month 8 in Thai Lunar Calendar,
+        or Month 8.8 in Athikamat years.
 
-    @lru_cache()
-    def _get_start_date(self, year: int) -> Optional[date]:
+        KHMER_CALENDAR will always use Month 8 regardless of year type.
+
+        To calculate, we use use the following time delta:
+        - Athikamat: 15th Waxing Day of Month 8/8
+                     or 177[1-6] + 29[7] + 30[8] + 15[8.8] -1 = 250
+        - Athikawan: 15th Waxing Day of Month 8
+                     or 177[1-6] + 30[7] + 15[8] -1 = 221
+        - Pakatimat: 15th Waxing Day of Month 8
+                     or 177[1-6] + 29[7] + 15[8] -1 = 220
+
+        :param year:
+            The Gregorian year.
+
+        :param calendar:
+            Calendar type, this defaults to THAI_CALENDAR.
+
+        :return:
+            Estimated Gregorian date of Asarnha Bucha.
         """
-        Calculate the start date of that particular Thai Lunar Calendar Year.
-        This usually falls in November or December of the previous Gregorian
-        year in question. Should the year be outside of working scope
-        (1941-2057: B.E 2484-2600), this will returns None instead.
+        calendar = calendar or self.__calendar
+        self.__verify_calendar(calendar)
+
+        start_date = self._get_start_date(year)
+        if not start_date:
+            return None
+
+        if year in _ThaiLunisolar.ATHIKAMAT_YEARS_GREGORIAN and not self.__is_khmer_calendar(
+            calendar
+        ):
+            delta_days = 250
+        elif year in _ThaiLunisolar.ATHIKAWAN_YEARS_GREGORIAN:
+            delta_days = 221
+        else:
+            delta_days = 220
+        return start_date + td(days=delta_days)
+
+    def preah_neangkoal_date(self, year: int) -> Optional[date]:
+        """
+        Calculate the estimated Gregorian date of Preah Neangkoal.
+        If the Gregorian year input is invalid, this will outputs None instead.
+
+        Also known as "Cambodian Royal Ploughing Ceremony". This always
+        concides with the 4th Waning Day of Month 6 in Khmer Lunar Calendar.
+
+        To calculate, we use use the following time delta:
+        - Athikamat: 15th Waxing Day of Month 6
+                     or 177[1-6] + 19[7] -1 = 165
+        - Athikawan: 15th Waxing Day of Month 6
+                     or 147[1-5] + 19[6] -1 = 165
+        - Pakatimat: 15th Waxing Day of Month 6
+                     or 147[1-5] + 19[6] -1 = 165
+        Or as in simpler terms: "Visakha Bucha" +4
 
         :param year:
             The Gregorian year.
 
         :return:
-             The start date of Thai Lunar Calendar for a Gregorian year.
+            Estimated Gregorian date of Preah Neangkoal.
         """
-        if year < _ThaiLunisolar.START_YEAR or year > _ThaiLunisolar.END_YEAR:
+        start_date = self._get_start_date(year)
+        if not start_date:
             return None
 
-        iter_start_date = _ThaiLunisolar.START_DATE
-        iter_start_year = _ThaiLunisolar.START_YEAR
+        return start_date + td(days=+165)
 
-        while iter_start_year < year:
-            if iter_start_year in _ThaiLunisolar.ATHIKAMAT_YEARS_GREGORIAN:
-                delta_days = 384
-            elif iter_start_year in _ThaiLunisolar.ATHIKAWAN_YEARS_GREGORIAN:
-                delta_days = 355
-            else:
-                delta_days = 354
-            iter_start_date += td(days=delta_days)
-            iter_start_year += 1
-        return iter_start_date
+    def pchum_ben_date(self, year: int) -> Optional[date]:
+        """
+        Calculate the estimated Gregorian date of Pchum Ben.
+        If the Gregorian year input is invalid, this will outputs None instead.
+
+        Also known as "Prachum Bandar".
+        This concides with the 15th Waning Day of Month 10 in
+        Thai Lunar Calendar.
+
+         To calculate, we use use the following time delta:
+        - Athikamat: 15th Waning Day of Month 10
+                     or 265[1-9] + 30[8.8] + 30[10] -1 = 324
+        - Athikawan: 15th Waning Day of Month 10
+                     or 265[1-9] + 1[7] + 30[10] -1 = 295
+        - Pakatimat: 15th Waning Day of Month 10
+                     or 265[1-9] + 30[10] -1 = 294
+
+        :param year:
+            The Gregorian year.
+
+        :return:
+            Estimated Gregorian date of Pchum Ben.
+        """
+        start_date = self._get_start_date(year)
+        if not start_date:
+            return None
+
+        if year in _ThaiLunisolar.ATHIKAMAT_YEARS_GREGORIAN:
+            delta_days = 324
+        elif year in _ThaiLunisolar.ATHIKAWAN_YEARS_GREGORIAN:
+            delta_days = 295
+        else:
+            delta_days = 294
+        return start_date + td(days=delta_days)
 
     def makha_bucha_date(self, year: int, calendar=None) -> Optional[date]:
         """
@@ -281,6 +341,72 @@ class _ThaiLunisolar:
             else +73
         )
 
+    def loy_krathong_date(self, year: int) -> Optional[date]:
+        """
+        Calculate the estimated Gregorian date of Loy Krathong.
+        If the Gregorian year input is invalid, this will outputs None instead.
+
+        Also known as "Boun That Louang" and "Bon Om Touk".
+        This concides with the 15th Waxing Day of Month 12
+        in Thai Lunar Calendar.
+
+        To calculate, we use use the following time delta:
+        - Athikamat: 15th Waxing Day of Month 12
+                     or 324[1-11] + 30[8.8] + 15[11] -1 = 368
+        - Athikawan: 15th Waxing Day of Month 12
+                     or 324[1-11] + 1[7] + 15[11] -1 = 339
+        - Pakatimat: 15th Waxing Day of Month 12
+                     or 324[1-11] + 15[11] -1 = 338
+
+        :param year:
+            The Gregorian year.
+
+        :return:
+            Estimated Gregorian date of Loy Krathong.
+        """
+        start_date = self._get_start_date(year)
+        if not start_date:
+            return None
+
+        if year in _ThaiLunisolar.ATHIKAMAT_YEARS_GREGORIAN:
+            delta_days = 368
+        elif year in _ThaiLunisolar.ATHIKAWAN_YEARS_GREGORIAN:
+            delta_days = 339
+        else:
+            delta_days = 338
+        return start_date + td(days=delta_days)
+
+    @lru_cache()
+    def _get_start_date(self, year: int) -> Optional[date]:
+        """
+        Calculate the start date of that particular Thai Lunar Calendar Year.
+        This usually falls in November or December of the previous Gregorian
+        year in question. Should the year be outside of working scope
+        (1941-2057: B.E 2484-2600), this will returns None instead.
+
+        :param year:
+            The Gregorian year.
+
+        :return:
+             The start date of Thai Lunar Calendar for a Gregorian year.
+        """
+        if year < _ThaiLunisolar.START_YEAR or year > _ThaiLunisolar.END_YEAR:
+            return None
+
+        iter_start_date = _ThaiLunisolar.START_DATE
+        iter_start_year = _ThaiLunisolar.START_YEAR
+
+        while iter_start_year < year:
+            if iter_start_year in _ThaiLunisolar.ATHIKAMAT_YEARS_GREGORIAN:
+                delta_days = 384
+            elif iter_start_year in _ThaiLunisolar.ATHIKAWAN_YEARS_GREGORIAN:
+                delta_days = 355
+            else:
+                delta_days = 354
+            iter_start_date += td(days=delta_days)
+            iter_start_year += 1
+        return iter_start_date
+
     def visakha_bucha_date(self, year: int, calendar=None) -> Optional[date]:
         """
         Calculate the estimated Gregorian date of Visakha Bucha.
@@ -325,34 +451,50 @@ class _ThaiLunisolar:
             else +161
         )
 
-    def preah_neangkoal_date(self, year: int) -> Optional[date]:
+    def ok_phansa_date(self, year: int) -> Optional[date]:
         """
-        Calculate the estimated Gregorian date of Preah Neangkoal.
+        Calculate the estimated Gregorian date of Ok Phansa.
         If the Gregorian year input is invalid, this will outputs None instead.
 
-        Also known as "Cambodian Royal Ploughing Ceremony". This always
-        concides with the 4th Waning Day of Month 6 in Khmer Lunar Calendar.
+        Also known as "End of Buddhist Lent" and "End of Vassa".
+        This concides with the 15th Waxing Day of Month 11
+        in Thai Lunar Calendar.
 
         To calculate, we use use the following time delta:
-        - Athikamat: 15th Waxing Day of Month 6
-                     or 177[1-6] + 19[7] -1 = 165
-        - Athikawan: 15th Waxing Day of Month 6
-                     or 147[1-5] + 19[6] -1 = 165
-        - Pakatimat: 15th Waxing Day of Month 6
-                     or 147[1-5] + 19[6] -1 = 165
-        Or as in simpler terms: "Visakha Bucha" +4
+        - Athikamat: 15th Waxing Day of Month 11
+                     or 295[1-10] + 30[8.8] + 15[11] -1 = 339
+        - Athikawan: 15th Waxing Day of Month 11
+                     or 295[1-10] + 1[7] + 15[11] -1 = 310
+        - Pakatimat: 15th Waxing Day of Month 11
+                     or 295[1-10] + 15[11] -1 = 309
 
         :param year:
             The Gregorian year.
 
         :return:
-            Estimated Gregorian date of Preah Neangkoal.
+            Estimated Gregorian date of Ok Phansa.
         """
         start_date = self._get_start_date(year)
         if not start_date:
             return None
 
-        return start_date + td(days=+165)
+        if year in _ThaiLunisolar.ATHIKAMAT_YEARS_GREGORIAN:
+            delta_days = 339
+        elif year in _ThaiLunisolar.ATHIKAWAN_YEARS_GREGORIAN:
+            delta_days = 310
+        else:
+            delta_days = 309
+        return start_date + td(days=delta_days)
+
+    @staticmethod
+    def __verify_calendar(calendar):
+        """
+        Verify calendar type.
+        """
+        if calendar not in {KHMER_CALENDAR, THAI_CALENDAR}:
+            raise ValueError(
+                f"Unknown calendar name: {calendar}. Use `KHMER_CALENDAR` or `THAI_CALENDAR`."
+            )
 
     def atthami_bucha_date(self, year: int, calendar=None) -> Optional[date]:
         """
@@ -398,51 +540,6 @@ class _ThaiLunisolar:
             )
             else +169
         )
-
-    def asarnha_bucha_date(self, year: int, calendar=None) -> Optional[date]:
-        """
-        Calculate the estimated Gregorian date of Asarnha Bucha.
-        If the Gregorian year input is invalid, this will outputs None instead.
-
-        Also known as "Asalha Puja". This concides with
-        the 15th Waxing Day of Month 8 in Thai Lunar Calendar,
-        or Month 8.8 in Athikamat years.
-
-        KHMER_CALENDAR will always use Month 8 regardless of year type.
-
-        To calculate, we use use the following time delta:
-        - Athikamat: 15th Waxing Day of Month 8/8
-                     or 177[1-6] + 29[7] + 30[8] + 15[8.8] -1 = 250
-        - Athikawan: 15th Waxing Day of Month 8
-                     or 177[1-6] + 30[7] + 15[8] -1 = 221
-        - Pakatimat: 15th Waxing Day of Month 8
-                     or 177[1-6] + 29[7] + 15[8] -1 = 220
-
-        :param year:
-            The Gregorian year.
-
-        :param calendar:
-            Calendar type, this defaults to THAI_CALENDAR.
-
-        :return:
-            Estimated Gregorian date of Asarnha Bucha.
-        """
-        calendar = calendar or self.__calendar
-        self.__verify_calendar(calendar)
-
-        start_date = self._get_start_date(year)
-        if not start_date:
-            return None
-
-        if year in _ThaiLunisolar.ATHIKAMAT_YEARS_GREGORIAN and not self.__is_khmer_calendar(
-            calendar
-        ):
-            delta_days = 250
-        elif year in _ThaiLunisolar.ATHIKAWAN_YEARS_GREGORIAN:
-            delta_days = 221
-        else:
-            delta_days = 220
-        return start_date + td(days=delta_days)
 
     def khao_phansa_date(self, year: int, calendar=None) -> Optional[date]:
         """
@@ -490,107 +587,10 @@ class _ThaiLunisolar:
             delta_days = 221
         return start_date + td(days=delta_days)
 
-    def pchum_ben_date(self, year: int) -> Optional[date]:
+    @staticmethod
+    def __is_khmer_calendar(calendar):
         """
-        Calculate the estimated Gregorian date of Pchum Ben.
-        If the Gregorian year input is invalid, this will outputs None instead.
-
-        Also known as "Prachum Bandar".
-        This concides with the 15th Waning Day of Month 10 in
-        Thai Lunar Calendar.
-
-         To calculate, we use use the following time delta:
-        - Athikamat: 15th Waning Day of Month 10
-                     or 265[1-9] + 30[8.8] + 30[10] -1 = 324
-        - Athikawan: 15th Waning Day of Month 10
-                     or 265[1-9] + 1[7] + 30[10] -1 = 295
-        - Pakatimat: 15th Waning Day of Month 10
-                     or 265[1-9] + 30[10] -1 = 294
-
-        :param year:
-            The Gregorian year.
-
-        :return:
-            Estimated Gregorian date of Pchum Ben.
+        Return True if `calendar` is Khmer calendar.
+        Return False otherwise.
         """
-        start_date = self._get_start_date(year)
-        if not start_date:
-            return None
-
-        if year in _ThaiLunisolar.ATHIKAMAT_YEARS_GREGORIAN:
-            delta_days = 324
-        elif year in _ThaiLunisolar.ATHIKAWAN_YEARS_GREGORIAN:
-            delta_days = 295
-        else:
-            delta_days = 294
-        return start_date + td(days=delta_days)
-
-    def ok_phansa_date(self, year: int) -> Optional[date]:
-        """
-        Calculate the estimated Gregorian date of Ok Phansa.
-        If the Gregorian year input is invalid, this will outputs None instead.
-
-        Also known as "End of Buddhist Lent" and "End of Vassa".
-        This concides with the 15th Waxing Day of Month 11
-        in Thai Lunar Calendar.
-
-        To calculate, we use use the following time delta:
-        - Athikamat: 15th Waxing Day of Month 11
-                     or 295[1-10] + 30[8.8] + 15[11] -1 = 339
-        - Athikawan: 15th Waxing Day of Month 11
-                     or 295[1-10] + 1[7] + 15[11] -1 = 310
-        - Pakatimat: 15th Waxing Day of Month 11
-                     or 295[1-10] + 15[11] -1 = 309
-
-        :param year:
-            The Gregorian year.
-
-        :return:
-            Estimated Gregorian date of Ok Phansa.
-        """
-        start_date = self._get_start_date(year)
-        if not start_date:
-            return None
-
-        if year in _ThaiLunisolar.ATHIKAMAT_YEARS_GREGORIAN:
-            delta_days = 339
-        elif year in _ThaiLunisolar.ATHIKAWAN_YEARS_GREGORIAN:
-            delta_days = 310
-        else:
-            delta_days = 309
-        return start_date + td(days=delta_days)
-
-    def loy_krathong_date(self, year: int) -> Optional[date]:
-        """
-        Calculate the estimated Gregorian date of Loy Krathong.
-        If the Gregorian year input is invalid, this will outputs None instead.
-
-        Also known as "Boun That Louang" and "Bon Om Touk".
-        This concides with the 15th Waxing Day of Month 12
-        in Thai Lunar Calendar.
-
-        To calculate, we use use the following time delta:
-        - Athikamat: 15th Waxing Day of Month 12
-                     or 324[1-11] + 30[8.8] + 15[11] -1 = 368
-        - Athikawan: 15th Waxing Day of Month 12
-                     or 324[1-11] + 1[7] + 15[11] -1 = 339
-        - Pakatimat: 15th Waxing Day of Month 12
-                     or 324[1-11] + 15[11] -1 = 338
-
-        :param year:
-            The Gregorian year.
-
-        :return:
-            Estimated Gregorian date of Loy Krathong.
-        """
-        start_date = self._get_start_date(year)
-        if not start_date:
-            return None
-
-        if year in _ThaiLunisolar.ATHIKAMAT_YEARS_GREGORIAN:
-            delta_days = 368
-        elif year in _ThaiLunisolar.ATHIKAWAN_YEARS_GREGORIAN:
-            delta_days = 339
-        else:
-            delta_days = 338
-        return start_date + td(days=delta_days)
+        return calendar == KHMER_CALENDAR
