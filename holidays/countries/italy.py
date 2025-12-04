@@ -304,7 +304,7 @@ class Italy(HolidayBase, ChristianHolidays, InternationalHolidays):
         self._add_holiday("San Vitaliano", JUL, 16)
 
     def _add_subdiv_en_holidays(self):
-        self._add_holiday("Madonna della Visitazione", JUL, 2)
+        self._add_holiday("Maria Santissima della Visitazione", JUL, 2)
 
     def _add_subdiv_fc_holidays(self):
         self._add_holiday("Madonna del Fuoco", FEB, 4)
