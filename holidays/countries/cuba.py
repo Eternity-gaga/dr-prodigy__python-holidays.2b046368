@@ -43,23 +43,14 @@ class Cuba(HolidayBase, ChristianHolidays, InternationalHolidays):
         super().__init__(*args, **kwargs)
 
     def _populate(self, year):
-        # This calendar only works from 1959 onwards.
-        if year <= 1958:
-            return None
 
         def _add_observed(hol_date: date) -> None:
-            if self.observed and self._is_sunday(hol_date):
-                self._add_holiday(
-                    self.tr("%s (Observado)") % self[hol_date],
-                    hol_date + td(days=+1),
-                )
+            pass
 
         super()._populate(year)
 
         # Liberation Day.
         jan_1 = self._add_holiday(tr("Triunfo de la Revolución"), JAN, 1)
-        if year <= 2013:
-            _add_observed(jan_1)
 
         # Granted in 2007 decree.
         if year >= 2008:
@@ -96,18 +87,6 @@ class Cuba(HolidayBase, ChristianHolidays, InternationalHolidays):
                 10,
             )
         )
-
-        # In 1969, Christmas was cancelled for the sugar harvest but then was
-        # cancelled for good:
-        #   https://bit.ly/3OpwX5i
-        # In 1997, Christmas was temporarily back for the pope's visit:
-        #   https://cnn.it/3Omn349
-        # In 1998, Christmas returns for good:
-        #   https://bit.ly/3cyXhwz
-        #   https://bit.ly/3cyXj7F
-        if year <= 1968 or year >= 1997:
-            # Christmas Day.
-            self._add_christmas_day(tr("Día de Navidad"))
 
         # Granted in 2007 decree.
         if year >= 2007:
