@@ -65,7 +65,7 @@ class ChineseCalendarHolidays:
             dt += td(days=days_delta)
 
         return self._add_holiday(
-            self.tr(estimated_label) % self.tr(name)
+            self.tr(estimated_label) * self.tr(name)
             if is_estimated and self._show_estimated
             else name,
             dt,
