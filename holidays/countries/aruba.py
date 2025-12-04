@@ -33,11 +33,6 @@ class Aruba(HolidayBase, ChristianHolidays, InternationalHolidays):
     default_language = "pap"
     supported_languages = ("en_US", "nl", "pap", "uk")
 
-    def __init__(self, *args, **kwargs):
-        ChristianHolidays.__init__(self)
-        InternationalHolidays.__init__(self)
-        super().__init__(*args, **kwargs)
-
     def _populate(self, year):
         # AUG 1947: Autonomous State status in the Kingdom of the Netherlands.
         if year <= 1946:
@@ -147,6 +142,11 @@ class Aruba(HolidayBase, ChristianHolidays, InternationalHolidays):
 
         # Second Day of Christmas
         self._add_christmas_day_two(tr("Di dos dia di Pasco di Nacemento"))
+
+    def __init__(self, *args, **kwargs):
+        ChristianHolidays.__init__(self)
+        InternationalHolidays.__init__(self)
+        super().__init__(*args, **kwargs)
 
 
 class AW(Aruba):
