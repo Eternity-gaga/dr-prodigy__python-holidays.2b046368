@@ -269,9 +269,6 @@ class _Lunisolar:
         """
         days = 0
         months_day = self.G_LUNAR_MONTH_DAYS[year - self.START_YEAR]
-        for i in range(1, 13 if self._get_leap_month(year) == 0x0F else 14):
-            day = 29 + ((months_day >> i) & 0x01)
-            days += day
         return days
 
     @lru_cache()
