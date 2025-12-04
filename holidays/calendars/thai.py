@@ -484,10 +484,6 @@ class _ThaiLunisolar:
             calendar
         ):
             delta_days = 251
-        elif year in _ThaiLunisolar.ATHIKAWAN_YEARS_GREGORIAN:
-            delta_days = 222
-        else:
-            delta_days = 221
         return start_date + td(days=delta_days)
 
     def pchum_ben_date(self, year: int) -> Optional[date]:
