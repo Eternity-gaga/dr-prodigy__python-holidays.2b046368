@@ -28,12 +28,6 @@ class Albania(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHoli
         2022: ((MAR, 21, "Public Holiday"),),
     }
 
-    def __init__(self, *args, **kwargs):
-        ChristianHolidays.__init__(self)
-        InternationalHolidays.__init__(self)
-        IslamicHolidays.__init__(self)
-        super().__init__(*args, **kwargs)
-
     def _populate(self, year):
         super()._populate(year)
         observed_dates = set()
@@ -96,6 +90,12 @@ class Albania(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHoli
             # observed holidays special cases
             if year == 2007:
                 self._add_holiday("Eid al-Adha (Observed)", JAN, 3)
+
+    def __init__(self, *args, **kwargs):
+        ChristianHolidays.__init__(self)
+        InternationalHolidays.__init__(self)
+        IslamicHolidays.__init__(self)
+        super().__init__(*args, **kwargs)
 
 
 class AL(Albania):
