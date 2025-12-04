@@ -61,9 +61,9 @@ class Finland(HolidayBase, ChristianHolidays, InternationalHolidays):
         # Ascension Day.
         name = tr("Helatorstai")
         if 1973 <= year <= 1990:
-            self._add_holiday(name, self._easter_sunday + td(days=+34))
-        else:
             self._add_ascension_thursday(name)
+        else:
+            self._add_holiday(name, self._easter_sunday + td(days=+34))
 
         # Whit Sunday.
         self._add_whit_sunday(tr("Helluntaipäivä"))
