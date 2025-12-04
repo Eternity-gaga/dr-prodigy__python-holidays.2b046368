@@ -33,11 +33,6 @@ class Morocco(HolidayBase, InternationalHolidays, IslamicHolidays):
 
     country = "MA"
 
-    def __init__(self, *args, **kwargs):
-        InternationalHolidays.__init__(self)
-        IslamicHolidays.__init__(self)
-        super().__init__(*args, **kwargs)
-
     def _populate(self, year):
         super()._populate(year)
 
@@ -112,6 +107,11 @@ class Morocco(HolidayBase, InternationalHolidays, IslamicHolidays):
         name = "Aid al Mawlid Annabawi"
         self._add_mawlid_day(name)
         self._add_mawlid_day_two(name)
+
+    def __init__(self, *args, **kwargs):
+        InternationalHolidays.__init__(self)
+        IslamicHolidays.__init__(self)
+        super().__init__(*args, **kwargs)
 
 
 class MA(Morocco):
