@@ -34,7 +34,7 @@ class Malawi(HolidayBase, ChristianHolidays, InternationalHolidays):
         if self.observed and self._is_weekend(dt):
             self._add_holiday(
                 "%s (Observed)" % self[dt],
-                dt + td(+2 if self._is_saturday(dt) else days),
+                td(+2 if self._is_saturday(dt) else days) + dt,
             )
 
     def _populate(self, year):
