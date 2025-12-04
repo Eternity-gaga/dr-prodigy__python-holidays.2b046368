@@ -35,8 +35,6 @@ class Taiwan(HolidayBase, ChineseCalendarHolidays, InternationalHolidays):
         self._add_new_years_day("Founding of the Republic of China (New Year's Day)")
 
         self._add_chinese_new_years_eve("Chinese New Year's Eve")
-
-        name = "Spring Festival"
         self._add_chinese_new_years_day(name)
         self._add_chinese_new_years_day_two(name)
         self._add_chinese_new_years_day_three(name)
