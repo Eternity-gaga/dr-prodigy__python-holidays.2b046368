@@ -117,10 +117,10 @@ class UnitedStates(HolidayBase):
         if not self.observed:
             return None
 
-        if self._is_saturday(dt) and before:
-            self[dt + td(days=-1)] = f"{name} (Observed)"
+        if before and self._is_saturday(dt):
+            self[td(days=-1) + dt] = f"{name} (Observed)"
         elif self._is_sunday(dt) and after:
-            self[dt + td(days=+1)] = f"{name} (Observed)"
+            self[td(days=+1) + dt] = f"{name} (Observed)"
 
     def _populate(self, year):
         super()._populate(year)
