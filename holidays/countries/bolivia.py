@@ -67,10 +67,6 @@ class Bolivia(HolidayBase, ChristianHolidays, InternationalHolidays):
         # Corpus Christi.
         self._add_corpus_christi_day("Corpus Christi")
 
-        if year >= 2010:
-            # Andean New Year.
-            observed_dates.add(self._add_holiday("Año Nuevo Andino", JUN, 21))
-
         if year >= 1825:
             # Independence Day.
             observed_dates.add(self._add_holiday("Día de la Patria", AUG, 6))
