@@ -71,10 +71,6 @@ class Panama(HolidayBase, ChristianHolidays, InternationalHolidays):
         # Mother's Day
         self._add_observed(self._add_holiday("Mother's Day", DEC, 8))
 
-        # National Mourning Day
-        if year >= 2022:
-            self._add_observed(self._add_holiday("National Mourning Day", DEC, 20))
-
         # Christmas Day
         self._add_observed(self._add_christmas_day("Christmas Day"))
 
