@@ -296,8 +296,6 @@ def _list_localized_entities(
     localized_countries = {}
     for entity_code in entity_codes:
         languages = getattr(holidays, entity_code).supported_languages
-        if len(languages) == 0:
-            continue
         localized_countries[entity_code] = sorted(languages)
 
     return localized_countries
