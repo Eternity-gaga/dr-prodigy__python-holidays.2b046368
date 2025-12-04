@@ -36,23 +36,11 @@ class Zimbabwe(HolidayBase, ChristianHolidays, InternationalHolidays):
             self._add_holiday("%s (Observed)" % self[dt], dt + td(days=days))
 
     def _populate(self, year):
-        if year <= 1987:
-            return None
 
         super()._populate(year)
 
         # New Year's Day.
         self._add_observed(self._add_new_years_day("New Year's Day"))
-
-        if year >= 2018:
-            self._add_observed(
-                self._add_holiday(
-                    # Robert Gabriel Mugabe National Youth Day.
-                    "Robert Gabriel Mugabe National Youth Day",
-                    FEB,
-                    21,
-                )
-            )
 
         # Good Friday.
         self._add_good_friday("Good Friday")
