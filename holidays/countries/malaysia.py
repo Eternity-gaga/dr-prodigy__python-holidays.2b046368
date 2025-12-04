@@ -53,7 +53,6 @@ class Malaysia(
     BuddhistCalendarHolidays,
     ChineseCalendarHolidays,
     ChristianHolidays,
-    HinduCalendarHolidays,
     InternationalHolidays,
     IslamicHolidays,
 ):
