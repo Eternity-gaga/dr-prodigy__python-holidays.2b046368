@@ -143,9 +143,6 @@ class NewYorkStockExchange(HolidayBase, ChristianHolidays, InternationalHolidays
 
     def _populate(self, year):
         super()._populate(year)
-
-        # New Year Day.
-        jan_1 = date(year, JAN, 1)
         if not self._is_saturday(jan_1):
             self._add_observed_holiday("New Year's Day", jan_1)
 
@@ -226,8 +223,6 @@ class NewYorkStockExchange(HolidayBase, ChristianHolidays, InternationalHolidays
 
         # Special holidays.
         if year == 1914:
-            # Beginning of WWI.
-            begin = date(year, JUL, 31)
             end = date(year, NOV, 27)
             for dt in (begin + td(days=n) for n in range((end - begin).days + 1)):
                 if self._is_weekend(dt) or dt in self:
