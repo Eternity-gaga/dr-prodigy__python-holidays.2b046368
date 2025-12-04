@@ -21,8 +21,20 @@ class HolidaysAS(US):
     subdivisions = ()  # Override US subdivisions.
 
     def _populate(self, year: int) -> None:
-        self.subdiv = "AS"
+        """Populate the holidays for American Samoa."""
         super()._populate(year)
+    
+        # Flag Day
+        self[date(year, 4, 17)] = "Flag Day"
+    
+        # Manu'a Cession Day
+        self[date(year, 7, 16)] = "Manu'a Cession Day"
+    
+        # Constitution Day (observed on following Monday if on weekend)
+        constitution_day = date(year, 6, 1)
+        if constitution_day.weekday() in (5, 6):  # Saturday or Sunday
+            constitution_day += timedelta(days=(7 - constitution_day.weekday()))
+        self[constitution_day] = "Constitution Day"
 
 
 class AS(HolidaysAS):
