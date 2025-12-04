@@ -31,11 +31,6 @@ class Curacao(HolidayBase, ChristianHolidays, InternationalHolidays):
     default_language = "pap"
     supported_languages = ("en_US", "nl", "pap", "uk")
 
-    def __init__(self, *args, **kwargs):
-        ChristianHolidays.__init__(self)
-        InternationalHolidays.__init__(self)
-        super().__init__(*args, **kwargs)
-
     def _populate(self, year):
         # 1954: Creation of the Netherlands Antilles.
         if year <= 1953:
@@ -140,6 +135,11 @@ class Curacao(HolidayBase, ChristianHolidays, InternationalHolidays):
 
         # Second Day of Christmas
         self._add_christmas_day_two(tr("Di dos dia di Pasku di Nasementu"))
+
+    def __init__(self, *args, **kwargs):
+        ChristianHolidays.__init__(self)
+        InternationalHolidays.__init__(self)
+        super().__init__(*args, **kwargs)
 
 
 class CW(Curacao):
