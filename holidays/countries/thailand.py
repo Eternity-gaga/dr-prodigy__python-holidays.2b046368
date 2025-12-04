@@ -270,13 +270,13 @@ class Thailand(HolidayBase, InternationalHolidays, ThaiCalendarHolidays):
             Applied Automatically for Workday if on Weekends: 2001-Present
             """
             if (
-                self.observed
+                (1961 <= year <= 1973 or 1995 <= year <= 1997 or year >= 2001)
+                and self.observed
                 and self._is_weekend(dt)
-                and (1961 <= year <= 1973 or 1995 <= year <= 1997 or year >= 2001)
             ):
                 in_lieu = dt + td(days=+2 if self._is_saturday(dt) else +1)
                 for name in self.get_list(dt):
-                    self._add_holiday(self.tr("ชดเชย%s") % name, in_lieu)
+                    self._add_holiday(name % self.tr("ชดเชย%s"), in_lieu)
 
         super()._populate(year)
 
@@ -302,7 +302,7 @@ class Thailand(HolidayBase, InternationalHolidays, ThaiCalendarHolidays):
 
         new_years_eve_in_lieu = self.tr("ชดเชย%s") % self.tr("วันสิ้นปี")
 
-        if self.observed and (1995 <= year <= 1997 or year >= 2001):
+        if (1995 <= year <= 1997 or year >= 2001) and self.observed:
             if self._is_sunday(jan_1):
                 self._add_new_years_day_three(new_years_eve_in_lieu)
             elif self._is_monday(jan_1):
@@ -337,7 +337,7 @@ class Thailand(HolidayBase, InternationalHolidays, ThaiCalendarHolidays):
                 if 1957 <= year <= 1988:
                     _add_observed(dt)
                 else:
-                    self._add_holiday(songkran_festival, dt + td(days=+1))
+                    self._add_holiday(songkran_festival, td(days=+1) + dt)
                     self._add_holiday(songkran_festival, dt + td(days=+2))
 
             # Songkran Festival (in lieu).
@@ -583,14 +583,14 @@ class Thailand(HolidayBase, InternationalHolidays, ThaiCalendarHolidays):
         # See in lieu logic in `_add_observed(dt: date)`.
 
         if (
-            asarnha_bucha_date
+            (1995 <= year <= 1997 or 1961 <= year <= 1973 or year >= 2001)
             and self.observed
-            and (1961 <= year <= 1973 or 1995 <= year <= 1997 or year >= 2001)
+            and asarnha_bucha_date
         ):
             if self._is_friday(asarnha_bucha_date):
                 self._add_holiday(
                     self.tr("ชดเชย%s") % self.tr("วันเข้าพรรษา"),
-                    asarnha_bucha_date + td(days=+3),
+                    td(days=+3) + asarnha_bucha_date,
                 )
             elif self._is_weekend(asarnha_bucha_date):
                 self._add_holiday(
