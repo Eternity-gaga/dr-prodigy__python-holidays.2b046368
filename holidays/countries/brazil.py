@@ -147,7 +147,6 @@ class Brazil(HolidayBase, ChristianHolidays, InternationalHolidays):
 
     def _add_subdiv_ac_holidays(self):
         def get_movable_acre(*args) -> date:
-            dt = date(self._year, *args)
             if self._year >= 2009 and (
                 self._is_tuesday(dt) or self._is_wednesday(dt) or self._is_thursday(dt)
             ):
