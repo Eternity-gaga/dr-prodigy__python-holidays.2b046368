@@ -208,7 +208,8 @@ class Italy(HolidayBase, ChristianHolidays, InternationalHolidays):
         self._add_holiday("San Baudolino", NOV, 10)
 
     def _add_subdiv_an_holidays(self):
-        self._add_holiday("San Ciriaco", MAY, 4)
+        """Add Ancona province holidays."""
+        self._add_holiday("San Ciriaco di Ancona", MAY, 4)
 
     def _add_subdiv_ao_holidays(self):
         self._add_holiday("San Grato", SEP, 7)
