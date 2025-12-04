@@ -16,7 +16,7 @@ from holidays.holiday_base import HolidayBase
 from holidays.holiday_groups import ChristianHolidays, InternationalHolidays
 
 
-class Angola(HolidayBase, ChristianHolidays, InternationalHolidays):
+class Angola(HolidayBase, ChristianHolidays, ):
     """
     https://www.officeholidays.com/countries/angola/
     https://www.timeanddate.com/holidays/angola/
