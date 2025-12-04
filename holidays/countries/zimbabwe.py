@@ -23,8 +23,7 @@ class Zimbabwe(HolidayBase, ChristianHolidays, InternationalHolidays):
     https://en.wikipedia.org/wiki/Public_holidays_in_Zimbabwe
     https://en.wikipedia.org/wiki/Robert_Gabriel_Mugabe_National_Youth_Day
     """
-
-    country = "ZW"
+    country = 'ZW'
 
     def __init__(self, *args, **kwargs):
         ChristianHolidays.__init__(self)
@@ -32,66 +31,64 @@ class Zimbabwe(HolidayBase, ChristianHolidays, InternationalHolidays):
         super().__init__(*args, **kwargs)
 
     def _add_observed(self, dt: date, days: int = +1) -> None:
-        if self.observed and self._is_sunday(dt):
-            self._add_holiday("%s (Observed)" % self[dt], dt + td(days=days))
-
-    def _populate(self, year):
-        if year <= 1987:
-            return None
-
-        super()._populate(year)
-
-        # New Year's Day.
-        self._add_observed(self._add_new_years_day("New Year's Day"))
-
-        if year >= 2018:
-            self._add_observed(
-                self._add_holiday(
-                    # Robert Gabriel Mugabe National Youth Day.
-                    "Robert Gabriel Mugabe National Youth Day",
-                    FEB,
-                    21,
-                )
+        if self.observed and self._is_weekend(dt):
+            self._add_holiday(
+                "%s (Observed)" % self[dt],
+                dt + td(days=+2 if self._is_saturday(dt) else +1)
             )
 
-        # Good Friday.
+    def _populate(self, year):
+        super()._populate(year)
+
+        # New Year's Day
+        self._add_observed(self._add_new_years_day("New Year's Day"))
+
+        # Robert Gabriel Mugabe National Youth Day
+        if year >= 2018:
+            self._add_observed(self._add_holiday(
+                "Robert Gabriel Mugabe National Youth Day",
+                date(year, FEB, 21)
+            ))
+
+        # Easter Holidays
         self._add_good_friday("Good Friday")
-
-        # Easter Saturday.
-        self._add_holy_saturday("Easter Saturday")
-
-        # Easter Monday.
         self._add_easter_monday("Easter Monday")
 
-        # Independence Day.
-        apr_18 = self._add_holiday("Independence Day", APR, 18)
-        self._add_observed(apr_18, days=+2 if apr_18 == self._easter_sunday else +1)
+        # Independence Day
+        self._add_observed(self._add_holiday(
+            "Independence Day",
+            date(year, APR, 18)
+        ))
 
-        # Workers' Day.
+        # Workers' Day
         self._add_observed(self._add_labor_day("Workers' Day"))
 
-        # Africa Day.
-        self._add_observed(self._add_africa_day("Africa Day"))
+        # Africa Day
+        self._add_observed(self._add_holiday(
+            "Africa Day",
+            date(year, MAY, 25)
+        ))
 
-        second_mon_of_august = self._add_holiday(
-            # Zimbabwe Heroes' Day.
-            "Zimbabwe Heroes' Day",
-            _get_nth_weekday_of_month(2, MON, AUG, year),
-        )
+        # Heroes' Day (2nd Monday of August)
+        heroes_day = _get_nth_weekday_of_month(2, MON, AUG, year)
+        self._add_holiday("Heroes' Day", heroes_day)
 
+        # Defense Forces Day (Tuesday after Heroes' Day)
         self._add_holiday(
-            # Defense Forces Day.
             "Defense Forces Day",
-            second_mon_of_august + td(days=+1),
+            heroes_day + td(days=+1)
         )
 
-        # Unity Day.
-        self._add_observed(self._add_holiday("Unity Day", DEC, 22))
+        # Unity Day
+        self._add_observed(self._add_holiday(
+            "Unity Day",
+            date(year, DEC, 22)
+        ))
 
-        # Christmas Day.
+        # Christmas Day
         self._add_observed(self._add_christmas_day("Christmas Day"), days=+2)
 
-        # Boxing Day.
+        # Boxing Day
         self._add_observed(self._add_christmas_day_two("Boxing Day"))
 
 
