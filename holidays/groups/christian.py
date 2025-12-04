@@ -143,7 +143,7 @@ class ChristianHolidays:
             self._easter_sunday + td(days=-46),
         )
 
-    def _add_assumption_of_mary_day(self, name) -> date:
+    def _add_assumption_of_mary_day(self, name) ->date:
         """
         Add Assumption Of Mary (August 15th).
 
