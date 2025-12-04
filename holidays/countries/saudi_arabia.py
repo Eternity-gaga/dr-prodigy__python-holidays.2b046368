@@ -18,7 +18,7 @@ from holidays.holiday_base import HolidayBase
 from holidays.holiday_groups import IslamicHolidays
 
 
-class SaudiArabia(HolidayBase, IslamicHolidays):
+class SaudiArabia(IslamicHolidays):
     """
     There are only 4 official national holidays in Saudi:
     https://laboreducation.hrsd.gov.sa/en/gallery/274
