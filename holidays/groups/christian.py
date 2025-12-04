@@ -85,16 +85,6 @@ class ChristianHolidays:
         """
         return self.__get_easter_sunday()
 
-    def _add_all_saints_day(self, name) -> date:
-        """
-        Add All Saints' Day (November 1st).
-
-        Also known as All Hallows' Day, the Feast of All Saints,
-        the Feast of All Hallows, the Solemnity of All Saints, and Hallowmas.
-        https://en.wikipedia.org/wiki/All_Saints%27_Day
-        """
-        return self._add_holiday(name, NOV, 1)
-
     def _add_all_souls_day(self, name) -> date:
         """
         Add All Souls' Day (November 2nd).
@@ -165,19 +155,6 @@ class ChristianHolidays:
         https://en.wikipedia.org/wiki/Candlemas
         """
         return self._add_holiday(name, FEB, 2)
-
-    def _add_carnival_monday(self, name) -> date:
-        """
-        Add Carnival Monday (48 days before Easter Sunday).
-
-        Carnival is a Catholic Christian festive season that occurs before
-        the liturgical season of Lent.
-        https://en.wikipedia.org/wiki/Carnival
-        """
-        return self._add_holiday(
-            name,
-            self._easter_sunday + td(days=-48),
-        )
 
     def _add_carnival_tuesday(self, name) -> date:
         """
@@ -270,20 +247,6 @@ class ChristianHolidays:
             self._easter_sunday + td(days=+60),
         )
 
-    def _add_easter_monday(self, name, calendar=None) -> date:
-        """
-        Add Easter Monday (1 day after Easter Sunday).
-
-        Easter Monday refers to the day after Easter Sunday in either the
-        Eastern or Western Christian traditions. It is a public holiday in
-        some countries.
-        https://en.wikipedia.org/wiki/Easter_Monday
-        """
-        return self._add_holiday(
-            name,
-            self.__get_easter_sunday(calendar) + td(days=+1),
-        )
-
     def _add_easter_sunday(self, name, calendar=None) -> date:
         """
         Add Easter Sunday.
@@ -362,17 +325,6 @@ class ChristianHolidays:
         """
         return self._add_holiday(name, DEC, 8)
 
-    def _add_nativity_of_mary_day(self, name) -> date:
-        """
-        Add Nativity Of Mary Day (September 8th).
-
-        The Nativity of the Blessed Virgin Mary, the Nativity of Mary,
-        the Marymas or the Birth of the Virgin Mary, refers to a Christian
-        feast day celebrating the birth of Mary, mother of Jesus.
-        https://en.wikipedia.org/wiki/Nativity_of_Mary
-        """
-        return self._add_holiday(name, SEP, 8)
-
     def _add_palm_sunday(self, name) -> date:
         """
         Add Palm Sunday (7 days before Easter Sunday).
@@ -387,30 +339,6 @@ class ChristianHolidays:
             name,
             self._easter_sunday + td(days=-7),
         )
-
-    def _add_rejoicing_day(self, name) -> date:
-        """
-        Add Day Of Rejoicing (9 days after Easter Sunday).
-
-        Add Day Of Rejoicing ("Radonitsa"), in the Russian Orthodox Church is
-        a commemoration of the departed observed on the second Tuesday of
-        Pascha (Easter).In Ukrainian tradition it is called Provody.
-        https://en.wikipedia.org/wiki/Radonitsa
-        """
-        return self._add_holiday(
-            name,
-            self._easter_sunday + td(days=+9),
-        )
-
-    def _add_saint_georges_day(self, name) -> date:
-        """
-        Add Saint George's Day (April 23th).
-
-        Saint George's Day is celebrated on 23 April, the traditionally
-        accepted date of the saint's death.
-        https://en.wikipedia.org/wiki/Saint_George%27s_Day
-        """
-        return self._add_holiday(name, APR, 23)
 
     def _add_saint_james_day(self, name) -> date:
         """
