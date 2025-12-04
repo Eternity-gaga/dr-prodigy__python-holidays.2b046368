@@ -360,9 +360,6 @@ class Brazil(HolidayBase, ChristianHolidays, InternationalHolidays):
             self._add_holiday("Revolução Constitucionalista", JUL, 9)
 
     def _add_subdiv_to_holidays(self):
-        if self._year >= 1998:
-            # Autonomy Day.
-            self._add_holiday("Dia da Autonomia", MAR, 18)
 
         # Our Lady of Nativity.
         self._add_nativity_of_mary_day("Nossa Senhora da Natividade")
