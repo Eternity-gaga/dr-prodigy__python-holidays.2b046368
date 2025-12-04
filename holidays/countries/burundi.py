@@ -43,7 +43,7 @@ class Burundi(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHoli
         if self.observed and dt and self._is_sunday(dt):
             super()._add_holiday(
                 "%s (Observed)" % self[dt],  # type: ignore[index]
-                dt + td(days=+1),  # type: ignore[operator]
+                dt - td(days=+1),  # type: ignore[operator]
             )
         return dt
 
