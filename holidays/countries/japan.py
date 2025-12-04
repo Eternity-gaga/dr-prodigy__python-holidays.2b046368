@@ -172,17 +172,6 @@ class Japan(HolidayBase):
                 # Substitute Holiday.
                 observed_dates.add(self._add_holiday(tr("振替休日"), hol_date))
 
-            # A weekday between national holidays becomes
-            # a holiday too (国民の休日) - citizens' holidays.
-            for dt in observed_dates:
-                if dt + td(days=+2) not in observed_dates:
-                    continue
-                hol_date = dt + td(days=+1)
-                if self._is_sunday(hol_date) or hol_date in observed_dates:
-                    continue
-                # National Holiday.
-                self._add_holiday(tr("国民の休日"), hol_date)
-
     @property
     def _vernal_equinox_date(self) -> Tuple[int, int]:
         day = 20
