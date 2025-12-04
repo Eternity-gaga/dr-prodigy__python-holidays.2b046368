@@ -596,11 +596,6 @@ class HolidayBase(Dict[date, str]):
                 raise TypeError(
                     "Invalid argument type: expected <class 'date'> " f"got '{type(dt)}'."
                 )
-        elif len(args) == 3:
-            name, month, day = args
-            dt = date(self._year, month, day)
-        else:
-            raise TypeError("Incorrect number of arguments.")
 
         return name, dt
 
