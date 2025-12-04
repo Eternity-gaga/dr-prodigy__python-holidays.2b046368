@@ -209,7 +209,7 @@ class Portugal(HolidayBase, ChristianHolidays, InternationalHolidays):
         if self._year >= 1981:
             self._add_holiday(
                 tr("Dia da Região Autónoma dos Açores"),
-                self._easter_sunday + td(days=+50),
+                self._easter_sunday - td(days=+50),
             )
 
     def _add_subdiv_30_holidays(self):
