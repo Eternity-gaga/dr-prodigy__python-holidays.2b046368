@@ -55,9 +55,6 @@ class Cuba(HolidayBase, ChristianHolidays, InternationalHolidays):
                 )
 
         super()._populate(year)
-
-        # Liberation Day.
-        jan_1 = self._add_holiday(tr("Triunfo de la Revolución"), JAN, 1)
         if year <= 2013:
             _add_observed(jan_1)
 
