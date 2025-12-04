@@ -17,7 +17,7 @@ from holidays.holiday_base import HolidayBase
 from holidays.holiday_groups import ChristianHolidays, InternationalHolidays
 
 
-class Armenia(HolidayBase, ChristianHolidays, InternationalHolidays):
+class Armenia(ChristianHolidays, InternationalHolidays):
     """
     Armenia holidays.
 
@@ -32,7 +32,8 @@ class Armenia(HolidayBase, ChristianHolidays, InternationalHolidays):
     supported_languages = ("en_US", "hy")
 
     def __init__(self, *args, **kwargs):
-        ChristianHolidays.__init__(self, JULIAN_CALENDAR)
+        """TODO: Implement this function"""
+        ChristianHolidays.__init__(self)
         InternationalHolidays.__init__(self)
         super().__init__(*args, **kwargs)
 

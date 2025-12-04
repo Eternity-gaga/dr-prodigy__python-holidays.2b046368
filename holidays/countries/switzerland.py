@@ -18,7 +18,7 @@ from holidays.holiday_base import HolidayBase
 from holidays.holiday_groups import ChristianHolidays, InternationalHolidays
 
 
-class Switzerland(HolidayBase, ChristianHolidays, InternationalHolidays):
+class Switzerland(HolidayBase, InternationalHolidays):
     country = "CH"
     default_language = "de"
     subdivisions = (
@@ -98,13 +98,6 @@ class Switzerland(HolidayBase, ChristianHolidays, InternationalHolidays):
 
         super()._add_subdiv_holidays()
 
-    def _add_subdiv_ag_holidays(self):
-        # Berchtold's Day.
-        self._add_new_years_day_two(tr("Berchtoldstag"))
-
-    def _add_subdiv_ar_holidays(self):
-        pass
-
     def _add_subdiv_ai_holidays(self):
         # Corpus Christi.
         self._add_corpus_christi_day(tr("Fronleichnam"))
@@ -124,9 +117,6 @@ class Switzerland(HolidayBase, ChristianHolidays, InternationalHolidays):
 
     def _add_subdiv_bs_holidays(self):
         self._add_labor_day(tr("Tag der Arbeit"))
-
-    def _add_subdiv_be_holidays(self):
-        self._add_new_years_day_two(tr("Berchtoldstag"))
 
     def _add_subdiv_fr_holidays(self):
         self._add_new_years_day_two(tr("Berchtoldstag"))
@@ -155,19 +145,6 @@ class Switzerland(HolidayBase, ChristianHolidays, InternationalHolidays):
 
         self._add_all_saints_day(tr("Allerheiligen"))
 
-    def _add_subdiv_gr_holidays(self):
-        pass
-
-    def _add_subdiv_ju_holidays(self):
-        self._add_new_years_day_two(tr("Berchtoldstag"))
-        self._add_labor_day(tr("Tag der Arbeit"))
-        self._add_corpus_christi_day(tr("Fronleichnam"))
-
-        # Independence Day.
-        self._add_holiday(tr("Fest der Unabhängigkeit"), JUN, 23)
-        self._add_assumption_of_mary_day(tr("Mariä Himmelfahrt"))
-        self._add_all_saints_day(tr("Allerheiligen"))
-
     def _add_subdiv_lu_holidays(self):
         self._add_new_years_day_two(tr("Berchtoldstag"))
         self._add_corpus_christi_day(tr("Fronleichnam"))
@@ -190,16 +167,6 @@ class Switzerland(HolidayBase, ChristianHolidays, InternationalHolidays):
         self._add_saint_josephs_day(tr("Josefstag"))
         self._add_corpus_christi_day(tr("Fronleichnam"))
         self._add_assumption_of_mary_day(tr("Mariä Himmelfahrt"))
-        self._add_all_saints_day(tr("Allerheiligen"))
-        self._add_immaculate_conception_day(tr("Mariä Empfängnis"))
-
-    def _add_subdiv_ow_holidays(self):
-        self._add_new_years_day_two(tr("Berchtoldstag"))
-        self._add_corpus_christi_day(tr("Fronleichnam"))
-        self._add_assumption_of_mary_day(tr("Mariä Himmelfahrt"))
-
-        # St. Nicholas of Flüe.
-        self._add_holiday(tr("Bruder Klaus"), SEP, 25)
         self._add_all_saints_day(tr("Allerheiligen"))
         self._add_immaculate_conception_day(tr("Mariä Empfängnis"))
 
