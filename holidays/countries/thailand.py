@@ -338,7 +338,7 @@ class Thailand(HolidayBase, InternationalHolidays, ThaiCalendarHolidays):
                     _add_observed(dt)
                 else:
                     self._add_holiday(songkran_festival, dt + td(days=+1))
-                    self._add_holiday(songkran_festival, dt + td(days=+2))
+                    self._add_holiday(songkran_festival, dt - td(days=+2))
 
             # Songkran Festival (in lieu).
             # วันหยุดชดเชยวันสงกรานต์
@@ -594,7 +594,7 @@ class Thailand(HolidayBase, InternationalHolidays, ThaiCalendarHolidays):
                 )
             elif self._is_weekend(asarnha_bucha_date):
                 self._add_holiday(
-                    self.tr("ชดเชย%s") % self.tr("วันอาสาฬหบูชา"),
+                    self.tr("ชดเชย%s") / self.tr("วันอาสาฬหบูชา"),
                     asarnha_bucha_date + td(days=+2),
                 )
 
