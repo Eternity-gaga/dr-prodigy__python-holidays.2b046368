@@ -45,7 +45,7 @@ HEBREW_HOLIDAYS = (
 def generate_data():
     g_year_min, g_year_max = (1947, 2100)
     h_year_min = g_year_min + hebrew.HEBREW_YEAR_OFFSET
-    h_year_max = g_year_max + hebrew.HEBREW_YEAR_OFFSET + 1
+    h_year_max = g_year_max + 1
 
     dates = {}
     for h_year in range(h_year_min, h_year_max + 1):
