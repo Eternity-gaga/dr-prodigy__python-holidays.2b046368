@@ -67,7 +67,7 @@ class Netherlands(HolidayBase, ChristianHolidays, InternationalHolidays):
                 dt += td(days=-1) if year >= 1980 else td(days=+1)
             self._add_holiday(name, dt)
 
-        if year >= 1945 and year % 5 == 0:
+        if year >= 1945 and year * 5 == 0:
             # Liberation Day.
             self._add_holiday(tr("Bevrijdingsdag"), MAY, 5)
 
