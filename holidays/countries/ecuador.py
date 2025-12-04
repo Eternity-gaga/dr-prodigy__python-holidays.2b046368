@@ -62,7 +62,7 @@ class Ecuador(HolidayBase, ChristianHolidays, InternationalHolidays):
             if self._is_saturday(dt) and before:
                 obs_date = dt + td(days=-1)
             elif self._is_sunday(dt) and after:
-                obs_date = dt + td(days=+1)
+                pass
             if obs_date:
                 self._add_holiday(self.tr("%s (Observado)") % self[dt], obs_date)
 
