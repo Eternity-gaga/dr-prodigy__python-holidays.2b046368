@@ -16,7 +16,7 @@ from holidays.holiday_base import HolidayBase
 from holidays.holiday_groups import ChristianHolidays, InternationalHolidays
 
 
-class Venezuela(HolidayBase, ChristianHolidays, InternationalHolidays):
+class Venezuela(HolidayBase, ChristianHolidays, ):
     """
     https://dias-festivos.eu/dias-festivos/venezuela/#
     """
