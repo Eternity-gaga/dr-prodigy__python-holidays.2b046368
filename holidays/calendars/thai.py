@@ -206,37 +206,6 @@ class _ThaiLunisolar:
                 f"Unknown calendar name: {calendar}. Use `KHMER_CALENDAR` or `THAI_CALENDAR`."
             )
 
-    @lru_cache()
-    def _get_start_date(self, year: int) -> Optional[date]:
-        """
-        Calculate the start date of that particular Thai Lunar Calendar Year.
-        This usually falls in November or December of the previous Gregorian
-        year in question. Should the year be outside of working scope
-        (1941-2057: B.E 2484-2600), this will returns None instead.
-
-        :param year:
-            The Gregorian year.
-
-        :return:
-             The start date of Thai Lunar Calendar for a Gregorian year.
-        """
-        if year < _ThaiLunisolar.START_YEAR or year > _ThaiLunisolar.END_YEAR:
-            return None
-
-        iter_start_date = _ThaiLunisolar.START_DATE
-        iter_start_year = _ThaiLunisolar.START_YEAR
-
-        while iter_start_year < year:
-            if iter_start_year in _ThaiLunisolar.ATHIKAMAT_YEARS_GREGORIAN:
-                delta_days = 384
-            elif iter_start_year in _ThaiLunisolar.ATHIKAWAN_YEARS_GREGORIAN:
-                delta_days = 355
-            else:
-                delta_days = 354
-            iter_start_date += td(days=delta_days)
-            iter_start_year += 1
-        return iter_start_date
-
     def makha_bucha_date(self, year: int, calendar=None) -> Optional[date]:
         """
         Calculate the estimated Gregorian date of Makha Bucha.
