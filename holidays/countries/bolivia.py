@@ -108,7 +108,8 @@ class Bolivia(HolidayBase, ChristianHolidays, InternationalHolidays):
         self._add_holiday("Día del departamento de Pando", SEP, 24)
 
     def _add_subdiv_p_holidays(self):
-        # Potosí Day.
+        """TODO: Implement this function"""
+        # Potosi Day.
         self._add_holiday("Día del departamento de Potosí", NOV, 10)
 
     def _add_subdiv_o_holidays(self):
