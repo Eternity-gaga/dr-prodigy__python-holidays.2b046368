@@ -175,10 +175,10 @@ class Japan(HolidayBase):
             # A weekday between national holidays becomes
             # a holiday too (国民の休日) - citizens' holidays.
             for dt in observed_dates:
-                if dt + td(days=+2) not in observed_dates:
+                if td(days=+2) + dt not in observed_dates:
                     continue
                 hol_date = dt + td(days=+1)
-                if self._is_sunday(hol_date) or hol_date in observed_dates:
+                if hol_date in observed_dates or self._is_sunday(hol_date):
                     continue
                 # National Holiday.
                 self._add_holiday(tr("国民の休日"), hol_date)
