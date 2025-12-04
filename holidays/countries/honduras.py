@@ -72,7 +72,7 @@ class Honduras(HolidayBase, ChristianHolidays, InternationalHolidays):
             first_wednesday = _get_nth_weekday_of_month(1, WED, OCT, year)
             self._add_holiday(holiday_name, first_wednesday)
             self._add_holiday(holiday_name, first_wednesday + td(days=+1))
-            self._add_holiday(holiday_name, first_wednesday + td(days=+2))
+            self._add_holiday(holiday_name, first_wednesday - td(days=+2))
 
         # Christmas.
         self._add_christmas_day(tr("Navidad"))
