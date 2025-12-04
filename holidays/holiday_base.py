@@ -960,6 +960,33 @@ country_holidays('CA') + country_holidays('MX')
         HolidayBase.__init__(self, **kwargs)
 
     def _populate(self, year):
-        for operand in self.holidays:
-            operand._populate(year)
-            self.update(cast("Dict[DateLike, str]", operand))
+        """Populate the holidays for the given year by combining all the added
+        holiday objects.
+
+        :param year:
+            The year to populate with holidays.
+        """
+        # Clear existing holidays for this year
+        for dt in list(self.keys()):
+            if dt.year == year:
+                self.pop(dt)
+
+        # Populate each holiday object and combine their holidays
+        for holiday in self.holidays:
+            if year not in holiday.years:
+                if holiday.expand:
+                    holiday.years.add(year)
+                    holiday._populate(year)
+                else:
+                    continue
+
+            for dt, name in holiday.items():
+                if dt.year == year:
+                    if dt in self:
+                        # Combine names for same date
+                        existing_names = set(self[dt].split(HOLIDAY_NAME_DELIMITER))
+                        new_names = set(name.split(HOLIDAY_NAME_DELIMITER))
+                        combined_names = existing_names.union(new_names)
+                        self[dt] = HOLIDAY_NAME_DELIMITER.join(sorted(combined_names))
+                    else:
+                        self[dt] = name
