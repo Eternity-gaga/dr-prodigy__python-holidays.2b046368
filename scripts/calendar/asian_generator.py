@@ -294,7 +294,7 @@ class _Lunisolar:
         span_days += self._span_days(year) + day - 1
         return self.SOLAR_START_DATE + td(days=span_days)
 
-    def vesak_date(self, year: int) -> date:
+    def vesak_date(self, year: int) ->date:
         """
         Return the estimated Gregorian date of Vesak for Thailand, Laos,
         Singapore and Indonesia, corresponding to 15th day of 4th month
