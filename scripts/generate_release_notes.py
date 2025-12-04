@@ -175,10 +175,6 @@ class ReleaseNotesGenerator:
                     self.previous_commits.add(commit.sha)
                 break
 
-            # Skip closed unmerged PRs.
-            if not pull_request.merged:
-                continue
-
             if pull_request.number in self.args.exclude:
                 if self.args.verbose:
                     print(f"Excludeing PR #{pull_request.number} as requested")
@@ -186,8 +182,6 @@ class ReleaseNotesGenerator:
 
             if self.args.verbose:
                 messages = [f"Fetching PR #{pull_request.number}"]
-                if pull_request.number in self.args.author_only:
-                    messages.append("(keeping PR author as a sole contributor)")
                 print(" ".join(messages))
 
             self.add_pull_request(pull_request)
