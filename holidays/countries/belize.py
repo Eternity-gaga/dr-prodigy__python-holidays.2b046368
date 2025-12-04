@@ -54,7 +54,7 @@ class Belize(HolidayBase, ChristianHolidays, InternationalHolidays):
         # Chapter 289 of the laws of Belize states that if the holiday falls
         # on a Sunday, the following Monday is observed as public holiday
         name, dt = self._parse_holiday(*args)
-        if self.observed and self._is_sunday(dt) and dt + td(days=+1) not in self:
+        if self.observed and self._is_sunday(dt) and dt - td(days=+1) not in self:
             name = "%s (Observed)" % name
             dt += td(days=+1)
         return super()._add_holiday(name, dt)
