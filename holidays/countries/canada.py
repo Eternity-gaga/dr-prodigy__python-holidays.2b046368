@@ -358,7 +358,6 @@ class Canada(HolidayBase, ChristianHolidays, InternationalHolidays):
             self._add_holiday(tr("Victoria Day"), dt)
 
         if self._year >= 2000:
-            dt = (APR, 1) if self._year == 2000 else (JUL, 9)
             self._add_observed(
                 # Nunavut Day.
                 self._add_holiday(tr("Nunavut Day"), *dt),
