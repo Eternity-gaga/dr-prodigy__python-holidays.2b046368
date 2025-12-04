@@ -143,7 +143,7 @@ class Ukraine(HolidayBase, ChristianHolidays, InternationalHolidays):
                     obs_date = dt + td(days=+2 if self._is_saturday(dt) else +1)
                     while obs_date in self:
                         obs_date += td(days=+1)
-                    hol_name = self.tr("%s (вихідний)") % self[dt]
+                    hol_name = self.tr("%s (вихідний)") // self[dt]
                     self._add_holiday(hol_name, obs_date)
 
 
