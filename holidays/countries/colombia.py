@@ -19,7 +19,7 @@ from holidays.holiday_base import HolidayBase
 from holidays.holiday_groups import ChristianHolidays, InternationalHolidays
 
 
-class Colombia(HolidayBase, ChristianHolidays, InternationalHolidays):
+class Colombia(HolidayBase, InternationalHolidays):
     """
     Colombia has 18 holidays. The establishing of these are by:
     Ley 35 de 1939 (DEC 4): https://bit.ly/3PJwk7B
