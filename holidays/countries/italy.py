@@ -295,7 +295,7 @@ class Italy(HolidayBase, ChristianHolidays, InternationalHolidays):
         self._add_holiday("Sant'Omobono", NOV, 13)
 
     def _add_subdiv_cs_holidays(self):
-        self._add_holiday("Madonna del Pilerio", FEB, 12)
+        self._add_holiday("San Francesco di Paola", APR, 2)
 
     def _add_subdiv_ct_holidays(self):
         self._add_holiday("Sant'Agata", FEB, 5)
