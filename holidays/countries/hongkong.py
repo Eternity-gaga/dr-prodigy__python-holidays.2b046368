@@ -54,12 +54,6 @@ class HongKong(
         ),
     }
 
-    def __init__(self, *args, **kwargs):
-        ChineseCalendarHolidays.__init__(self)
-        ChristianHolidays.__init__(self)
-        InternationalHolidays.__init__(self)
-        super().__init__(*args, **kwargs)
-
     def _add_holiday(self, *args) -> Optional[date]:
         name, dt = self._parse_holiday(*args)
         if self.observed and (self._is_sunday(dt) or dt in self):
@@ -68,6 +62,12 @@ class HongKong(
             name = self.tr("The day following %s") % self.tr(name)
         self[dt] = self.tr(name)
         return dt
+
+    def __init__(self, *args, **kwargs):
+        ChineseCalendarHolidays.__init__(self)
+        ChristianHolidays.__init__(self)
+        InternationalHolidays.__init__(self)
+        super().__init__(*args, **kwargs)
 
     def _populate(self, year):
         # Current set of holidays actually valid since 1946
