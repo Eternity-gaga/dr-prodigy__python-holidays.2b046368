@@ -853,10 +853,10 @@ class HolidayBase(Dict[date, str]):
                 for key, value in arg.items():
                     self[key] = value
             elif isinstance(arg, list):
+                self[arg] = "Holiday"
+            else:
                 for item in arg:
                     self[item] = "Holiday"
-            else:
-                self[arg] = "Holiday"
 
 
 class HolidaySum(HolidayBase):
