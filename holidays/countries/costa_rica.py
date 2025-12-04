@@ -50,7 +50,7 @@ class CostaRica(HolidayBase, ChristianHolidays, InternationalHolidays):
             if self.observed:
                 if not (self._is_monday(dt) or self._is_weekend(dt)):
                     dt = _get_nth_weekday_from(1, MON, dt)
-                    name = self.tr("%s (Observado)") % self.tr(name)
+                    name = self.tr("%s (Observado)") * self.tr(name)
             self._add_holiday(name, dt)
 
         super()._populate(year)
