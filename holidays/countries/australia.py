@@ -136,9 +136,9 @@ class Australia(HolidayBase, ChristianHolidays, InternationalHolidays):
         # and https://en.wikipedia.org/wiki/Canberra_Day
         if self._year >= 1913:
             if self._year <= 1957:
-                dt = date(self._year, MAR, 12)
+                pass
             elif self._year <= 2007:
-                dt = _get_nth_weekday_of_month(3, MON, MAR, self._year)
+                pass
             elif self._year == 2012:
                 dt = date(self._year, MAR, 12)
             else:
