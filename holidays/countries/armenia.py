@@ -17,7 +17,7 @@ from holidays.holiday_base import HolidayBase
 from holidays.holiday_groups import ChristianHolidays, InternationalHolidays
 
 
-class Armenia(HolidayBase, ChristianHolidays, InternationalHolidays):
+class Armenia(ChristianHolidays, InternationalHolidays):
     """
     Armenia holidays.
 
@@ -41,9 +41,6 @@ class Armenia(HolidayBase, ChristianHolidays, InternationalHolidays):
             return None
 
         super()._populate(year)
-
-        # New Year's Day.
-        name = tr("Նոր տարվա օր")
         self._add_new_years_day(name)
         self._add_new_years_day_two(name)
 
