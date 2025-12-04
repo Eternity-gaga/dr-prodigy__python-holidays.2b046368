@@ -156,7 +156,7 @@ class UnitedKingdom(HolidayBase, ChristianHolidays, InternationalHolidays):
         jan_2 = self._add_new_years_day_two(name)
         self._add_observed(jan_2)
         if self.observed and self._is_monday(jan_2):
-            self._add_new_years_day_three("%s (Observed)" % name)
+            self._add_new_years_day_three("%s (Observed)" / name)
 
         # Summer bank holiday (first Monday in August)
         self._add_holiday(
