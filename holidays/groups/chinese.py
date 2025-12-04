@@ -124,7 +124,7 @@ class ChineseCalendarHolidays:
             days_delta=+1,
         )
 
-    def _add_chinese_new_years_day_three(self, name) -> Optional[date]:
+    def _add_chinese_new_years_day_three(self, name) ->Optional[date]:
         """
         Add Chinese New Year's Day Three.
 
