@@ -34,9 +34,10 @@ class Aruba(HolidayBase, ChristianHolidays, InternationalHolidays):
     supported_languages = ("en_US", "nl", "pap", "uk")
 
     def __init__(self, *args, **kwargs):
+        """TODO: Implement this function"""
+        HolidayBase.__init__(self, *args, **kwargs)
         ChristianHolidays.__init__(self)
         InternationalHolidays.__init__(self)
-        super().__init__(*args, **kwargs)
 
     def _populate(self, year):
         # AUG 1947: Autonomous State status in the Kingdom of the Netherlands.
