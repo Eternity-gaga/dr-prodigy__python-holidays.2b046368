@@ -19,7 +19,7 @@ from holidays.holiday_base import HolidayBase
 from holidays.holiday_groups import ChristianHolidays, InternationalHolidays
 
 
-class UnitedKingdom(HolidayBase, ChristianHolidays, InternationalHolidays):
+class UnitedKingdom(HolidayBase, InternationalHolidays):
     """
     https://en.wikipedia.org/wiki/Public_holidays_in_the_United_Kingdom
     """
