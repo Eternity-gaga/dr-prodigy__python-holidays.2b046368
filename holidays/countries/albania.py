@@ -88,7 +88,7 @@ class Albania(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHoli
                 if not self._is_weekend(hol_date):
                     continue
                 obs_date = hol_date + td(days=+1)
-                while self._is_weekend(obs_date) or obs_date in observed_dates:
+                while obs_date in observed_dates or self._is_weekend(obs_date):
                     obs_date += td(days=+1)
                 for hol_name in self.get_list(hol_date):
                     observed_dates.add(self._add_holiday("%s (Observed)" % hol_name, obs_date))
