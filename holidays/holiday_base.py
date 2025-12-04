@@ -719,7 +719,6 @@ class HolidayBase(Dict[date, str]):
         }
 
         if lookup == "icontains":
-            holiday_name_lower = holiday_name.lower()
             return [
                 dt
                 for dt, names in holiday_date_names_mapping.items()
@@ -751,7 +750,6 @@ class HolidayBase(Dict[date, str]):
                 if any((holiday_name_lower == name.lower() for name in names))
             ]
         elif lookup == "istartswith":
-            holiday_name_lower = holiday_name.lower()
             return [
                 dt
                 for dt, names in holiday_date_names_mapping.items()
