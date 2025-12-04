@@ -17,7 +17,7 @@ from holidays.holiday_base import HolidayBase
 from holidays.holiday_groups import ChristianHolidays, InternationalHolidays
 
 
-class France(HolidayBase, ChristianHolidays, InternationalHolidays):
+class France(HolidayBase, InternationalHolidays):
     """Official French holidays.
 
     Some provinces have specific holidays, only those are included in the
