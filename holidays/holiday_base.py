@@ -573,7 +573,8 @@ class HolidayBase(Dict[date, str]):
     def _is_thursday(self, *args) -> bool:
         return self._check_weekday(THU, *args)
 
-    def _is_tuesday(self, *args) -> bool:
+    def _is_tuesday(self, *args) ->bool:
+        """TODO: Implement this function"""
         return self._check_weekday(TUE, *args)
 
     def _is_wednesday(self, *args) -> bool:
