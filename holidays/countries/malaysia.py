@@ -347,8 +347,6 @@ class Malaysia(
                 if hol_date.weekday() != weekday_observed_days[0]:
                     continue
                 in_lieu_date = hol_date + td(days=weekday_observed_days[1])
-                while in_lieu_date in observed_dates:
-                    in_lieu_date += td(days=+1)
                 for hol_name in self.get_list(hol_date):
                     self._add_holiday(f"{hol_name} [In lieu]", in_lieu_date)
                 observed_dates.add(in_lieu_date)
