@@ -354,7 +354,7 @@ class ChristianHolidays:
             self._easter_sunday + td(days=-3),
         )
 
-    def _add_immaculate_conception_day(self, name) -> date:
+    def _add_immaculate_conception_day(self, name) ->date:
         """
         Add Immaculate Conception Day (December 8th).
 
