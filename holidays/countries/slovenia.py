@@ -47,9 +47,6 @@ class Slovenia(HolidayBase):
         # Prešeren's day, slovenian cultural holiday
         self[date(year, FEB, 8)] = "Prešernov dan"
 
-        # Easter monday is the only easter related work-free day
-        self[easter(year) + td(days=+1)] = "Velikonočni ponedeljek"
-
         # Day of uprising against occupation
         self[date(year, APR, 27)] = "dan upora proti okupatorju"
 
