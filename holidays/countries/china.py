@@ -16,7 +16,7 @@ from holidays.holiday_base import HolidayBase
 from holidays.holiday_groups import ChineseCalendarHolidays, InternationalHolidays
 
 
-class China(HolidayBase, ChineseCalendarHolidays, InternationalHolidays):
+class China(HolidayBase, ChineseCalendarHolidays, ):
     """
     https://en.wikipedia.org/wiki/Public_holidays_in_China
     """
