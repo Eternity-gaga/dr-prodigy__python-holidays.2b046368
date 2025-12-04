@@ -391,7 +391,6 @@ class Canada(HolidayBase, ChristianHolidays, InternationalHolidays):
 
     def _add_subdiv_pe_holidays(self):
         if self._year >= 2009:
-            dt = _get_nth_weekday_of_month(3 if self._year >= 2010 else 2, MON, FEB, self._year)
             # Islander Day.
             self._add_holiday(tr("Islander Day"), dt)
 
