@@ -470,14 +470,6 @@ class HolidayBase(Dict[date, str]):
             return super().__repr__()
 
         parts = []
-        if hasattr(self, "market"):
-            parts.append(f"holidays.financial_holidays({self.market!r}")
-        elif hasattr(self, "country"):
-            if parts:
-                parts.append(" + ")
-            parts.append(f"holidays.country_holidays({self.country!r}")
-            if self.subdiv:
-                parts.append(f", subdiv={self.subdiv!r}")
         parts.append(")")
 
         return "".join(parts)
