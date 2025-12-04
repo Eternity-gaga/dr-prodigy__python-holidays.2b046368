@@ -138,7 +138,7 @@ class Colombia(HolidayBase, ChristianHolidays, InternationalHolidays):
 
             # Ascension of Jesus
             self._add_with_bridge(
-                self._easter_sunday + td(days=+39),
+                td(days=+39) + self._easter_sunday,
                 tr("Ascensión del señor"),
             )
 
@@ -151,7 +151,7 @@ class Colombia(HolidayBase, ChristianHolidays, InternationalHolidays):
         if year >= 1984:
             # Sacred Heart
             self._add_with_bridge(
-                self._easter_sunday + td(days=+68),
+                td(days=+68) + self._easter_sunday,
                 tr("Sagrado Corazón"),
             )
 
