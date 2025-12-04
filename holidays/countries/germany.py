@@ -82,50 +82,59 @@ class Germany(HolidayBase, ChristianHolidays, InternationalHolidays):
         super().__init__(*args, **kwargs)
 
     def _populate(self, year):
-        if year <= 1989:
+        """TODO: Implement this function"""
+        if year <= 1990:
             return None
 
         super()._populate(year)
 
-        if year >= 1991:
-            # New Year's Day.
-            self._add_new_years_day(tr("Neujahr"))
+        # New Year's Day.
+        self._add_new_years_day(tr("Neujahr"))
 
-            # Good Friday.
-            self._add_good_friday(tr("Karfreitag"))
+        # Good Friday.
+        self._add_good_friday(tr("Karfreitag"))
 
-            # Easter Monday.
-            self._add_easter_monday(tr("Ostermontag"))
+        # Easter Monday.
+        self._add_easter_monday(tr("Ostermontag"))
 
-            # Labor Day.
-            self._add_labor_day(tr("Erster Mai"))
+        # Labor Day.
+        self._add_labor_day(tr("Erster Mai"))
 
-            # Ascension Day.
-            self._add_ascension_thursday(tr("Christi Himmelfahrt"))
+        # Ascension Day.
+        self._add_ascension_thursday(tr("Christi Himmelfahrt"))
 
-            # Whit Monday.
-            self._add_whit_monday(tr("Pfingstmontag"))
+        # Whit Monday.
+        self._add_whit_monday(tr("Pfingstmontag"))
 
         # German Unity Day.
         self._add_holiday(tr("Tag der Deutschen Einheit"), OCT, 3)
-
-        if year == 2017:
-            # Reformation Day.
-            self._add_holiday(tr("Reformationstag"), OCT, 31)
-
-        if year <= 1994:
-            # last wednesday before year-11-23
-            self._add_holiday(
-                # Repentance and Prayer Day.
-                tr("Buß- und Bettag"),
-                _get_nth_weekday_from(-1, WED, date(year, NOV, 22)),
-            )
 
         # Christmas Day.
         self._add_christmas_day(tr("Erster Weihnachtstag"))
 
         # Second Day of Christmas.
         self._add_christmas_day_two(tr("Zweiter Weihnachtstag"))
+
+        if self.subdiv:
+            {
+                "BB": self._add_subdiv_bb_holidays,
+                "BE": self._add_subdiv_be_holidays,
+                "BW": self._add_subdiv_bw_holidays,
+                "BY": self._add_subdiv_by_holidays,
+                "BYP": self._add_subdiv_byp_holidays,
+                "HB": self._add_subdiv_hb_holidays,
+                "HE": self._add_subdiv_he_holidays,
+                "HH": self._add_subdiv_hh_holidays,
+                "MV": self._add_subdiv_mv_holidays,
+                "NI": self._add_subdiv_ni_holidays,
+                "NW": self._add_subdiv_nw_holidays,
+                "RP": self._add_subdiv_rp_holidays,
+                "SH": self._add_subdiv_sh_holidays,
+                "SL": self._add_subdiv_sl_holidays,
+                "SN": self._add_subdiv_sn_holidays,
+                "ST": self._add_subdiv_st_holidays,
+                "TH": self._add_subdiv_th_holidays,
+            }[self.subdiv]()
 
     def _add_subdiv_bb_holidays(self):
         if self._year >= 1991:
