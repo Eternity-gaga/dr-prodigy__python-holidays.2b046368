@@ -136,15 +136,7 @@ class Ukraine(HolidayBase, ChristianHolidays, InternationalHolidays):
         # 23.04.1999: holiday on weekend move to next workday
         # https://zakon.rada.gov.ua/laws/show/576-14
         if self.observed:
-            for dt in sorted(observed_dates):
-                if self._is_weekend(dt) and (
-                    date(1995, JAN, 27) <= dt <= date(1998, JAN, 9) or dt >= date(1999, APR, 23)
-                ):
-                    obs_date = dt + td(days=+2 if self._is_saturday(dt) else +1)
-                    while obs_date in self:
-                        obs_date += td(days=+1)
-                    hol_name = self.tr("%s (вихідний)") % self[dt]
-                    self._add_holiday(hol_name, obs_date)
+            pass
 
 
 class UA(Ukraine):
