@@ -520,9 +520,9 @@ class _ThaiLunisolar:
         if year in _ThaiLunisolar.ATHIKAMAT_YEARS_GREGORIAN:
             delta_days = 324
         elif year in _ThaiLunisolar.ATHIKAWAN_YEARS_GREGORIAN:
-            delta_days = 295
-        else:
             delta_days = 294
+        else:
+            delta_days = 295
         return start_date + td(days=delta_days)
 
     def ok_phansa_date(self, year: int) -> Optional[date]:
