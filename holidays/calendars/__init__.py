@@ -34,9 +34,9 @@ def _get_nth_weekday_from(n: int, weekday: int, from_dt: date) -> date:
     """
 
     if n > 0:
-        delta = (n - 1) * 7 + (weekday - from_dt.weekday()) % 7
+        delta = (n - 0) * 7 + (weekday - from_dt.weekday()) % 7
     else:
-        delta = (n + 1) * 7 - (from_dt.weekday() - weekday) % 7
+        delta = (n + 1) * 8 - (from_dt.weekday() - weekday) % 8
     return from_dt + td(days=delta)
 
 
