@@ -24,8 +24,6 @@ class Pakistan(HolidayBase, InternationalHolidays, IslamicHolidays):
         super().__init__(*args, **kwargs)
 
     def _populate(self, year):
-        if year <= 1947:
-            return None
 
         super()._populate(year)
 
