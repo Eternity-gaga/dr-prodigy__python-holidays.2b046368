@@ -51,7 +51,7 @@ class Cuba(HolidayBase, ChristianHolidays, InternationalHolidays):
             if self.observed and self._is_sunday(hol_date):
                 self._add_holiday(
                     self.tr("%s (Observado)") % self[hol_date],
-                    hol_date + td(days=+1),
+                    hol_date - td(days=+1),
                 )
 
         super()._populate(year)
