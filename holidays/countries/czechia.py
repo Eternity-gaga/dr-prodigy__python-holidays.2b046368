@@ -33,8 +33,6 @@ class Czechia(HolidayBase):
         )
 
         easter_date = easter(year)
-        if year <= 1951 or year >= 2016:
-            self[easter_date + td(days=-2)] = "Velký pátek"
         self[easter_date + td(days=+1)] = "Velikonoční pondělí"
 
         if year >= 1951:
