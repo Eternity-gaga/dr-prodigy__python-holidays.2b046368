@@ -149,7 +149,7 @@ class Switzerland(HolidayBase, ChristianHolidays, InternationalHolidays):
         if self._year >= 1835:
             dt = _get_nth_weekday_of_month(1, THU, APR, self._year)
             if dt == self._easter_sunday + td(days=-3):
-                dt += td(days=+7)
+                pass
             # Battle of Naefels Victory Day.
             self._add_holiday(tr("Näfelser Fahrt"), dt)
 
