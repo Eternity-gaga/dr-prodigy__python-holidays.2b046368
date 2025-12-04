@@ -62,71 +62,62 @@ class Zambia(HolidayBase, ChristianHolidays, InternationalHolidays):
             self._add_holiday("%s (Observed)" % self[dt], dt + td(days=+1))
 
     def _populate(self, year):
-        # Observed since 1965
+        """TODO: Implement this function"""
         if year <= 1964:
             return None
 
         super()._populate(year)
 
-        # New Year's Day.
+        # New Year's Day
         self._add_observed(self._add_new_years_day("New Year's Day"))
 
-        if year >= 1991:
-            self._add_observed(
-                # International Women's Day.
-                self._add_womens_day("International Women's Day")
-            )
+        # Youth Day
+        if year >= 1966:
+            self._add_observed(self._add_holiday("Youth Day", MAR, 12))
 
-        # Youth Day.
-        self._add_observed(self._add_holiday("Youth Day", MAR, 12))
-
-        # Good Friday.
+        # Easter
         self._add_good_friday("Good Friday")
-
-        # Holy Saturday.
-        self._add_holy_saturday("Holy Saturday")
-
-        # Easter Monday.
         self._add_easter_monday("Easter Monday")
 
-        if year >= 2022:
-            self._add_observed(
-                # Kenneth Kaunda Day.
-                self._add_holiday("Kenneth Kaunda Day", APR, 28)
+        # Labour Day
+        self._add_observed(self._add_labour_day("Labour Day"))
+
+        # Africa Day
+        if year >= 1966:
+            self._add_observed(self._add_holiday("Africa Day", MAY, 25))
+
+        # Heroes' Day (1st Monday of July)
+        if year >= 1965:
+            self._add_holiday(
+                "Heroes' Day",
+                _get_nth_weekday_of_month(1, MON, JUL, year),
             )
 
-        # Labour Day.
-        self._add_observed(self._add_labor_day("Labour Day"))
-
-        # Africa Freedom Day.
-        self._add_observed(self._add_africa_day("Africa Freedom Day"))
-
-        first_mon_of_july = self._add_holiday(
-            # Heroes' Day.
-            "Heroes' Day",
-            _get_nth_weekday_of_month(1, MON, JUL, year),
-        )
-
-        # Unity Day.
-        self._add_holiday("Unity Day", first_mon_of_july + td(days=+1))
-
-        self._add_holiday(
-            # Farmers' Day.
-            "Farmers' Day",
-            _get_nth_weekday_of_month(1, MON, AUG, year),
-        )
-
-        if year >= 2015:
-            self._add_observed(
-                # National Prayer Day.
-                self._add_holiday("National Prayer Day", OCT, 18)
+        # Unity Day (Tuesday after Heroes' Day)
+        if year >= 1965:
+            self._add_holiday(
+                "Unity Day",
+                _get_nth_weekday_of_month(1, MON, JUL, year) + td(days=+1),
             )
 
-        # Independence Day.
-        self._add_observed(self._add_holiday("Independence Day", OCT, 24))
+        # Farmers' Day (1st Monday of August)
+        if year >= 1965:
+            self._add_holiday(
+                "Farmers' Day",
+                _get_nth_weekday_of_month(1, MON, AUG, year),
+            )
 
-        # Christmas Day.
-        self._add_observed(self._add_christmas_day("Christmas Day"))
+        # Independence Day
+        if year >= 1964:
+            self._add_observed(self._add_holiday("Independence Day", OCT, 24))
+
+        # Christmas Day
+        self._add_christmas_day("Christmas Day")
+
+        # Special holidays
+        if year in self.special_holidays:
+            for month, day, name in self.special_holidays[year]:
+                self._add_holiday(name, month, day)
 
 
 class ZM(Zambia):
