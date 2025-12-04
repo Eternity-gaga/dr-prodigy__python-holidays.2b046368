@@ -51,57 +51,56 @@ class Norway(HolidayBase, ChristianHolidays, InternationalHolidays):
         HolidayBase.__init__(self, **kwargs)
 
     def _populate(self, year):
+        """Populate the holidays for Norway for the given year."""
+        if year <= 1947:
+            return None
+
         super()._populate(year)
 
-        # New Year's Day.
+        # New Year's Day
         self._add_new_years_day(tr("Første nyttårsdag"))
 
-        # Maundy Thursday.
+        # Maundy Thursday
         self._add_holy_thursday(tr("Skjærtorsdag"))
 
-        # Good Friday.
+        # Good Friday
         self._add_good_friday(tr("Langfredag"))
 
-        # Easter Sunday.
+        # Easter Sunday
         self._add_easter_sunday(tr("Første påskedag"))
 
-        # Easter Monday.
+        # Easter Monday
         self._add_easter_monday(tr("Andre påskedag"))
 
-        # Source: https://lovdata.no/dokument/NL/lov/1947-04-26-1
-        if year >= 1947:
-            # Labour Day.
-            self._add_labor_day(tr("Arbeidernes dag"))
+        # Labor Day
+        self._add_labor_day(tr("Arbeidernes dag"))
 
-            # Constitution Day.
-            self._add_holiday(tr("Grunnlovsdag"), MAY, 17)
+        # Constitution Day (May 17th)
+        self._add_holiday(tr("Grunnlovsdagen"), MAY, 17)
 
-        # Ascension Day.
+        # Ascension Day
         self._add_ascension_thursday(tr("Kristi himmelfartsdag"))
 
-        # Whit Sunday.
+        # Pentecost Sunday
         self._add_whit_sunday(tr("Første pinsedag"))
 
-        # Whit Monday.
+        # Pentecost Monday
         self._add_whit_monday(tr("Andre pinsedag"))
 
-        # According to https://no.wikipedia.org/wiki/F%C3%B8rste_juledag,
-        # these dates are only valid from year > 1700
-        # Wikipedia has no source for the statement, so leaving this be for now
-
-        # Christmas Day.
+        # Christmas Day
         self._add_christmas_day(tr("Første juledag"))
 
-        # Second Day of Christmas.
+        # Second Day of Christmas
         self._add_christmas_day_two(tr("Andre juledag"))
 
+        # All Sundays are considered holidays in Norway
         if self.include_sundays:
-            # Optionally add all Sundays of the year.
-            begin = _get_nth_weekday_of_month(1, SUN, JAN, year)
-            end = date(year, DEC, 31)
-            for dt in (begin + td(days=n) for n in range(0, (end - begin).days + 1, 7)):
-                # Sunday.
-                self._add_holiday(tr("Søndag"), dt)
+            # Add all Sundays of the year
+            dt = date(year, JAN, 1)
+            while dt.year == year:
+                if dt.weekday() == SUN:
+                    self._add_holiday(tr("Søndag"), dt.month, dt.day)
+                dt += td(days=1)
 
 
 class NO(Norway):
