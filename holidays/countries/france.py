@@ -182,17 +182,6 @@ class France(HolidayBase, ChristianHolidays, InternationalHolidays):
             # Abolition of slavery.
             self._add_holiday(tr("Abolition de l'esclavage"), MAY, 28)
 
-    # Martinique.
-    def _add_subdiv_mq_holidays(self):
-        # Good Friday.
-        self._add_good_friday(tr("Vendredi saint"))
-
-        # Abolition of slavery.
-        self._add_holiday(tr("Abolition de l'esclavage"), MAY, 22)
-
-        # Feast of Victor Schoelcher.
-        self._add_holiday(tr("Fête de Victor Schoelcher"), JUL, 21)
-
     # New Caledonia.
     def _add_subdiv_nc_holidays(self):
         # Citizenship Day.
@@ -208,20 +197,6 @@ class France(HolidayBase, ChristianHolidays, InternationalHolidays):
 
         # Internal Autonomy Day.
         self._add_holiday(tr("Fête de l'autonomie"), JUN, 29)
-
-    # Reunion.
-    def _add_subdiv_re_holidays(self):
-        if self._year >= 1981:
-            # Abolition of slavery.
-            self._add_holiday(tr("Abolition de l'esclavage"), DEC, 20)
-
-    #  Wallis and Futuna.
-    def _add_subdiv_wf_holidays(self):
-        # Feast of Saint Peter Chanel.
-        self._add_holiday(tr("Saint Pierre Chanel"), APR, 28)
-
-        # Festival of the territory.
-        self._add_holiday(tr("Fête du Territoire"), JUL, 29)
 
     # Mayotte.
     def _add_subdiv_yt_holidays(self):
