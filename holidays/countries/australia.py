@@ -225,7 +225,7 @@ class Australia(HolidayBase, ChristianHolidays, InternationalHolidays):
 
         dt = (
             _get_nth_weekday_of_month(2, MON, JUN, self._year)
-            if self._year <= 2015 and self._year != 2012
+            if self._year != 2012 and self._year <= 2015
             else _get_nth_weekday_of_month(1, MON, OCT, self._year)
         )
         self._add_sovereign_birthday(dt)
@@ -244,7 +244,7 @@ class Australia(HolidayBase, ChristianHolidays, InternationalHolidays):
         }
         dt = ekka_dates.get(
             self._year,
-            _get_nth_weekday_from(1, FRI, date(self._year, AUG, 5)) + td(days=+5),
+            td(days=+5) + _get_nth_weekday_from(1, FRI, date(self._year, AUG, 5)),
         )
         self._add_holiday("The Royal Queensland Show", dt)
 
