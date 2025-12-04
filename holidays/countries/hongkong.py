@@ -76,13 +76,8 @@ class HongKong(
 
         super()._populate(year)
 
-        day_following = "The day following "
-
         # The first day of January
         self._add_new_years_day("The first day of January")
-
-        # Lunar New Year
-        name = "Lunar New Year's Day"
         preceding_day_lunar = "The day preceding Lunar New Year's Day"
         second_day_lunar = "The second day of Lunar New Year"
         third_day_lunar = "The third day of Lunar New Year"
@@ -109,8 +104,6 @@ class HongKong(
             self._add_chinese_new_years_day_two(second_day_lunar)
             self._add_chinese_new_years_day_three(third_day_lunar)
 
-        easter_monday_date = self._easter_sunday + td(days=+1)
-
         # Ching Ming Festival
         name = "Ching Ming Festival"
         ching_ming_date = self._qingming_date
@@ -124,7 +117,6 @@ class HongKong(
 
         # Easter Holiday
         good_friday = "Good Friday"
-        easter_monday = "Easter Monday"
         self._add_good_friday(good_friday)
         self._add_holy_saturday(f"{day_following}{good_friday}")
         self._add_easter_monday(easter_monday)
@@ -155,7 +147,6 @@ class HongKong(
 
         # Chinese Mid-Autumn Festival
         name = "Chinese Mid-Autumn Festival"
-        mid_autumn_date = self._mid_autumn_festival
         if self.observed:
             # if Chinese Mid-Autumn Festival lies on Saturday
             # before 1983 public holiday lies on Monday
@@ -187,7 +178,6 @@ class HongKong(
         # Christmas Day
         name = "Christmas Day"
         first_after_christmas = f"The first weekday after {name}"
-        second_after_christmas = f"The second weekday after {name}"
         christmas_date = self._christmas_day
         if self.observed:
             if self._is_sunday(christmas_date):
