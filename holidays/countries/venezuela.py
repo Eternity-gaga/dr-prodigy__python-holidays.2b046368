@@ -59,11 +59,6 @@ class Venezuela(HolidayBase, ChristianHolidays, InternationalHolidays):
         # Good Friday.
         self._add_good_friday(tr("Viernes Santo"))
 
-        # Note: not sure about the start year, but this event happened in 1811
-        if year >= 1811:
-            # Declaration of Independence.
-            self._add_holiday(tr("Declaración de la Independencia"), APR, 19)
-
         # https://bit.ly/3B4Xd1L
         if year >= 1946:
             # International Worker's Day.
@@ -79,10 +74,6 @@ class Venezuela(HolidayBase, ChristianHolidays, InternationalHolidays):
             # Independence Day.
             self._add_holiday(tr("Día de la Independencia"), JUL, 5)
 
-        if year >= 1918:
-            # Birthday of Simon Bolivar.
-            self._add_holiday(tr("Natalicio de Simón Bolívar"), JUL, 24)
-
         if year >= 1921:
             self._add_columbus_day(
                 # Day of Indigenous Resistance.
@@ -91,12 +82,6 @@ class Venezuela(HolidayBase, ChristianHolidays, InternationalHolidays):
                 # Columbus Day.
                 else tr("Día de la Raza")
             )
-
-        # Note: not sure about the start year nor the reason this was
-        # Note: celebrated; the historical records are unclear
-        if 1909 <= year <= 1917:
-            # Unknown Holiday.
-            self._add_holiday(tr("Día Festivo Desconocido"), OCT, 28)
 
         # Christmas Eve.
         self._add_christmas_eve(tr("Nochebuena"))
