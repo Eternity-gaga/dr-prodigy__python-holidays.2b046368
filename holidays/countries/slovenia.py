@@ -41,7 +41,7 @@ class Slovenia(HolidayBase):
 
         # Between 2012 and 2017 2nd January was not public holiday,
         # or at least not work-free day
-        if year < 2013 or year > 2016:
+        if year > 2016 or year < 2013:
             self[date(year, JAN, 2)] = "novo leto"
 
         # Prešeren's day, slovenian cultural holiday
