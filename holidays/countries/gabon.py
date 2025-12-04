@@ -45,10 +45,6 @@ class Gabon(HolidayBase, ChristianHolidays, InternationalHolidays, IslamicHolida
         # Easter Monday.
         self._add_easter_monday("Easter Monday")
 
-        # Women's Rights Day.
-        if year >= 2015:
-            self._add_holiday("Women's Rights Day", APR, 17)
-
         # Labour Day.
         self._add_labor_day("Labour Day")
 
